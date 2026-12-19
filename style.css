@@ -2756,3 +2756,83 @@ body:not(.dark-mode) #authNavArea .auth-btn.ghost{background:#eaf4ff!important;c
 @media(max-width:1050px){.nav-actions{flex-wrap:wrap;justify-content:flex-end}#authNavArea{gap:6px}}
 @media(max-width:760px){.santa-decoration{right:8px;bottom:8px;font-size:35px}.santa-decoration::after{font-size:8px}.nav-actions{flex-wrap:wrap}#authNavArea{gap:5px}}
 @media(prefers-reduced-motion:reduce){.santa-decoration{animation:none!important}}
+
+
+/* ISHTOP WINTER FINAL OVERRIDES — strictly blue, no green palette */
+:root{
+ --green:#397fe0;--green-dark:#174a96;--green-light:#132b49;
+ --accent:#4f9bff;--accent-strong:#2469c8;
+ --text:#eaf3ff;--muted:#a9bfdc;--border:rgba(150,194,247,.22);
+ --bg:#07162b;--white:#102641;
+ --shadow:0 16px 38px rgba(0,0,0,.28);
+}
+body,body.dark-mode{
+ color:#eaf3ff!important;
+ background-color:#061326!important;
+ background-image:
+   radial-gradient(ellipse at 12% 4%,rgba(38,104,196,.25),transparent 34%),
+   radial-gradient(ellipse at 90% 18%,rgba(72,132,218,.16),transparent 28%),
+   radial-gradient(ellipse at 50% 100%,rgba(12,39,76,.45),transparent 45%),
+   linear-gradient(135deg,#061326,#0a1c35 55%,#07152a)!important;
+}
+body:not(.dark-mode){
+ --text:#eaf3ff;--muted:#b2c7e3;--border:rgba(148,193,246,.25);
+ --bg:#0a1c35;--white:#102641;
+ color:#eaf3ff!important;
+ background-color:#061326!important;
+ background-image:
+   radial-gradient(ellipse at 12% 4%,rgba(38,104,196,.25),transparent 34%),
+   radial-gradient(ellipse at 90% 18%,rgba(72,132,218,.16),transparent 28%),
+   linear-gradient(135deg,#061326,#0a1c35 55%,#07152a)!important;
+}
+.topline,body:not(.dark-mode) .topline{background:linear-gradient(90deg,#061020,#10294a,#071326)!important;color:#dcecff!important}
+.site-header,body:not(.dark-mode) .site-header{background:rgba(5,17,34,.92)!important;border-color:rgba(148,193,246,.22)!important}
+nav a,body:not(.dark-mode) nav a{color:#d5e7ff!important}
+nav a:hover{color:#8fc4ff!important}
+.brand-dot{color:#8fc4ff!important}
+.hero,body:not(.dark-mode) .hero{background:radial-gradient(circle at 86% 12%,rgba(54,119,210,.24),transparent 32%),linear-gradient(120deg,#08172c,#10294a)!important}
+.hero h1 em,.kicker,.field-icon,.job-salary,.career-more-btn span{color:#8fc4ff!important}
+.eyebrow,.live-label{background:rgba(40,94,163,.22)!important;border-color:rgba(143,196,255,.3)!important;color:#c6e1ff!important}
+.search-panel,.search-field,.stat,.career-card,.region-card,.source-card,.guide-card,.smart-card,.job-card,.results-intro,.art-window,.float-pill,
+body:not(.dark-mode) .search-panel,body:not(.dark-mode) .search-field,body:not(.dark-mode) .stat,body:not(.dark-mode) .career-card,body:not(.dark-mode) .region-card,body:not(.dark-mode) .source-card,body:not(.dark-mode) .guide-card,body:not(.dark-mode) .smart-card,body:not(.dark-mode) .job-card,body:not(.dark-mode) .results-intro,body:not(.dark-mode) .art-window,body:not(.dark-mode) .float-pill{
+ background:rgba(13,32,57,.94)!important;border-color:rgba(139,184,239,.24)!important;color:#eaf3ff!important;
+}
+.hero-lead,.section-head p,.career-card small,.job-company,.trust-row,.field-content small{color:#b0c5e0!important}
+.search-field input,.search-field select,.smart-form-grid input,.smart-label textarea,.admin-form input,.admin-form select,
+body:not(.dark-mode) .search-field input,body:not(.dark-mode) .search-field select{background:#07172b!important;color:#f0f7ff!important;border-color:#29496f!important}
+.search-submit,.auth-btn.primary,.resume-nav-btn{background:linear-gradient(135deg,#438fff,#174d9b)!important;border-color:#6aabff!important;box-shadow:0 5px 0 #0a2b59,0 12px 28px rgba(30,100,190,.28)!important}
+.auth-btn.ghost,.theme-toggle,.language-control,.career-more-btn,.smart-btn,.admin-mini-btn,
+body:not(.dark-mode) .auth-btn.ghost,body:not(.dark-mode) .theme-toggle,body:not(.dark-mode) .language-control,body:not(.dark-mode) .career-more-btn,body:not(.dark-mode) .smart-btn,body:not(.dark-mode) .admin-mini-btn{
+ background:#102844!important;color:#eaf3ff!important;border-color:#365b84!important
+}
+.career-card:hover,.source-card:hover,.guide-card:hover,.region-card:hover,.job-card:hover{border-color:#83bdff!important;box-shadow:0 18px 42px rgba(0,0,0,.35)!important}
+.hh{background:#321f35!important}.olx,.ishbor{background:#142f50!important;color:#9dceff!important}.national{background:#142f50!important;color:#9dceff!important}.ishkop{background:#2b2b46!important;color:#c5c7ff!important}
+#authNavArea .auth-btn.primary{background:linear-gradient(135deg,#438fff,#174d9b)!important;border-color:#6aabff!important}
+#authNavArea .auth-btn.ghost{background:#102844!important;color:#eaf3ff!important;border-color:#365b84!important}
+
+/* Fine snow dust on the whole viewport, drifting continuously */
+body::before{
+ content:"";position:fixed;inset:-100px 0 0;z-index:997;pointer-events:none;
+ background-image:
+  radial-gradient(2px 2px at 22px 31px,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 71px 87px,#dceeff 98%,transparent),
+  radial-gradient(2px 2px at 139px 44px,#fff 98%,transparent),
+  radial-gradient(1px 1px at 188px 119px,#cfe6ff 98%,transparent),
+  radial-gradient(2px 2px at 243px 72px,#fff 98%,transparent);
+ background-size:270px 150px;opacity:.55;
+ animation:ishtop-snow-drift 9s linear infinite;
+}
+@keyframes ishtop-snow-drift{from{background-position:0 -150px}to{background-position:70px 100vh}}
+/* A visible soft snow cap along the top edge of the main controls */
+.auth-btn,.resume-nav-btn,.search-submit,.smart-btn,.career-more-btn,.theme-toggle,.admin-mini-btn,.language-control,.career-card,.job-card{
+ position:relative;overflow:visible;
+}
+.auth-btn::before,.resume-nav-btn::before,.search-submit::before,.smart-btn::before,.career-more-btn::before,.theme-toggle::before,.admin-mini-btn::before,.career-card::before,.job-card::before{
+ content:"";position:absolute;left:8px;right:8px;top:-3px;height:7px;z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse at 12% 100%,#fff 0 4px,transparent 4.5px),radial-gradient(ellipse at 36% 100%,#f5fbff 0 5px,transparent 5.5px),radial-gradient(ellipse at 65% 100%,#fff 0 4px,transparent 4.5px),radial-gradient(ellipse at 88% 100%,#e6f4ff 0 5px,transparent 5.5px);
+ filter:drop-shadow(0 1px 3px rgba(160,211,255,.6));
+}
+.auth-btn.primary::after{content:"❄"!important;position:absolute;top:-10px;right:7px;color:#fff;font-size:12px;text-shadow:0 0 8px #9fd4ff;pointer-events:none}
+.snowflake{color:#fff!important;text-shadow:0 0 8px #d6edff,0 0 15px #80baff!important;opacity:.92!important}
+.santa-decoration{z-index:998}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
