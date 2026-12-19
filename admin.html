@@ -57,6 +57,11 @@
 </section>
 </div>
 </main>
+<script>
+if (sessionStorage.getItem("ishtop_admin_demo_access") !== "1") {
+  window.location.replace("index.html?admin=1");
+}
+</script>
 <script src="script.js?v=ishtop-admin-separate-1" defer></script>
 </body>
 </html>
