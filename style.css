@@ -2836,3 +2836,77 @@ body::before{
 .snowflake{color:#fff!important;text-shadow:0 0 8px #d6edff,0 0 15px #80baff!important;opacity:.92!important}
 .santa-decoration{z-index:998}
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
+
+/* WINTER LIGHT MODE: high contrast and readable text, never green */
+body:not(.dark-mode){
+ color:#142b49!important;
+ background:#edf5ff!important;
+ background-image:linear-gradient(135deg,#edf5ff 0%,#f8fbff 52%,#e9f1ff 100%)!important;
+ --text:#142b49;--muted:#425a78;--border:rgba(35,76,128,.18);--bg:#edf5ff;--white:#ffffff;
+}
+body:not(.dark-mode) .hero{
+ background:radial-gradient(ellipse at 85% 20%,rgba(77,142,230,.16),transparent 32%),linear-gradient(120deg,#edf5ff,#f8fbff 60%,#e8f1ff)!important;
+ color:#142b49!important;
+}
+body:not(.dark-mode) .hero h1,
+body:not(.dark-mode) .hero h2,
+body:not(.dark-mode) .section-head h2,
+body:not(.dark-mode) .section-title,
+body:not(.dark-mode) h1,body:not(.dark-mode) h2,body:not(.dark-mode) h3,
+body:not(.dark-mode) .career-card strong,body:not(.dark-mode) .job-card h3,
+body:not(.dark-mode) .results-intro h2{color:#102744!important;text-shadow:0 1px 0 rgba(255,255,255,.8)!important}
+body:not(.dark-mode) .hero-lead,
+body:not(.dark-mode) .section-head p,
+body:not(.dark-mode) .career-card small,
+body:not(.dark-mode) .job-company,
+body:not(.dark-mode) .trust-row,
+body:not(.dark-mode) .field-content small,
+body:not(.dark-mode) p,body:not(.dark-mode) label,
+body:not(.dark-mode) .stat,body:not(.dark-mode) .career-card,
+body:not(.dark-mode) .job-card,body:not(.dark-mode) .region-card,
+body:not(.dark-mode) .source-card,body:not(.dark-mode) .guide-card,
+body:not(.dark-mode) .smart-card,body:not(.dark-mode) .results-intro,
+body:not(.dark-mode) .float-pill{color:#263f5e!important}
+body:not(.dark-mode) .search-panel,
+body:not(.dark-mode) .search-field,
+body:not(.dark-mode) .stat,
+body:not(.dark-mode) .career-card,
+body:not(.dark-mode) .region-card,
+body:not(.dark-mode) .source-card,
+body:not(.dark-mode) .guide-card,
+body:not(.dark-mode) .smart-card,
+body:not(.dark-mode) .job-card,
+body:not(.dark-mode) .results-intro,
+body:not(.dark-mode) .art-window,
+body:not(.dark-mode) .float-pill{
+ background:rgba(255,255,255,.94)!important;
+ color:#183251!important;
+ border-color:rgba(42,88,145,.19)!important;
+ box-shadow:0 12px 30px rgba(26,64,112,.10)!important;
+}
+body:not(.dark-mode) .search-field input,
+body:not(.dark-mode) .search-field select,
+body:not(.dark-mode) .smart-form-grid input,
+body:not(.dark-mode) .smart-label textarea,
+body:not(.dark-mode) .admin-form input,
+body:not(.dark-mode) .admin-form select{
+ background:#fff!important;color:#142b49!important;border-color:#b6c9e2!important;
+}
+body:not(.dark-mode) .search-field input::placeholder,
+body:not(.dark-mode) input::placeholder,
+body:not(.dark-mode) textarea::placeholder{color:#667d99!important;opacity:1!important}
+body:not(.dark-mode) .kicker,
+body:not(.dark-mode) .hero h1 em,
+body:not(.dark-mode) .job-salary,
+body:not(.dark-mode) .career-more-btn span{color:#245da8!important}
+body:not(.dark-mode) .eyebrow,
+body:not(.dark-mode) .live-label{background:#e3efff!important;color:#1c4c87!important;border-color:#c0d7f7!important}
+body:not(.dark-mode) .career-card:hover,
+body:not(.dark-mode) .source-card:hover,
+body:not(.dark-mode) .guide-card:hover,
+body:not(.dark-mode) .region-card:hover,
+body:not(.dark-mode) .job-card:hover{border-color:#6199df!important;box-shadow:0 16px 34px rgba(24,73,133,.16)!important}
+body:not(.dark-mode) .snowflake{color:#fff!important}
+body:not(.dark-mode) .hero h1 em{color:#2767b6!important}
+@media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
