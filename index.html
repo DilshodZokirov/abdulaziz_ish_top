@@ -45,7 +45,7 @@
         <a href="#regions">Hududlar</a>
         <a href="#guide">Maslahatlar</a>
         <a href="#smartTools">Smart AI</a>
-        <a href="#adminPanel" id="openAdminPanel">Admin demo</a>
+        <a href="#adminPanel" id="openAdminPanel">Admin panel ↗</a>
       </nav>
 
       <div class="nav-actions">
@@ -432,24 +432,36 @@
             </div>
           </div>
 
-          <div class="smart-form-grid">
-            <label>Ism-familiya<input id="cvName" placeholder="Masalan: Ali Valiyev"></label>
-            <label>Kasb / lavozim<input id="cvRole" placeholder="Masalan: Frontend dasturchi"></label>
-            <label>Ko‘nikmalar<input id="cvSkills" placeholder="HTML, CSS, JavaScript"></label>
-            <label>Tajriba<input id="cvExperience" placeholder="Masalan: 1 yil, 2 ta loyiha"></label>
+          <div class="smart-form-grid resume-fields">
+            <label>Ism-familiya<input id="cvName" required placeholder="Masalan: Ali Valiyev"></label>
+            <label>Kasb / lavozim<input id="cvRole" required placeholder="Masalan: Frontend dasturchi"></label>
+            <label>Telefon<input id="cvPhone" type="tel" placeholder="+998 90 123 45 67"></label>
+            <label>Email<input id="cvEmail" type="email" placeholder="ali@example.com"></label>
+            <label>Shahar / manzil<input id="cvLocation" placeholder="Toshkent, O‘zbekiston"></label>
+            <label>Portfolio / LinkedIn<input id="cvLinks" placeholder="linkedin.com/in/... yoki portfolio URL"></label>
+            <label>Ko‘nikmalar<input id="cvSkills" required placeholder="HTML, CSS, JavaScript"></label>
+            <label>Tillar<input id="cvLanguages" placeholder="O‘zbek — ona tili, Ingliz — B2"></label>
+            <label>Sertifikatlar / kurslar<input id="cvCertificates" placeholder="Kurs nomi, sertifikat"></label>
           </div>
-
-          <label class="smart-label">Ta’lim va qo‘shimcha ma’lumot
-            <textarea id="cvEducation" rows="2" placeholder="Ta’limingiz, kurslar, tillar..."></textarea>
+          <label class="smart-label">Kasbiy profil / maqsad
+            <textarea id="cvSummary" rows="3" placeholder="O‘zingiz, kuchli tomonlaringiz va maqsadingiz haqida..."></textarea>
           </label>
-
-          <label class="smart-label">Vakansiya matni
-            <textarea id="cvVacancy" rows="3" placeholder="Ish e’lonidagi talab va vazifalarni shu yerga joylang..."></textarea>
+          <label class="smart-label">Ish tajribasi
+            <textarea id="cvExperience" rows="4" placeholder="Lavozim — kompaniya — davr; vazifalar va natijalar..."></textarea>
           </label>
-
+          <label class="smart-label">Ta’lim
+            <textarea id="cvEducation" rows="3" placeholder="O‘quv muassasasi, yo‘nalish, yillar..."></textarea>
+          </label>
+          <label class="smart-label">Loyihalar va yutuqlar
+            <textarea id="cvProjects" rows="3" placeholder="Loyiha nomi, rolingiz, erishilgan natijalar..."></textarea>
+          </label>
+          <label class="smart-label">Vakansiya matni (ixtiyoriy)
+            <textarea id="cvVacancy" rows="3" placeholder="Ish e’lonidagi talab va vazifalarni kiriting..."></textarea>
+          </label>
           <div class="smart-actions">
-            <button class="smart-btn" id="buildCvBtn" type="button">CV + Cover Letter yaratish</button>
-            <button class="smart-btn secondary" id="copyCvBtn" type="button">Natijani nusxalash</button>
+            <button class="smart-btn" id="buildCvBtn" type="button">Rezyume yaratish</button>
+            <button class="smart-btn secondary" id="downloadCvPdfBtn" type="button">PDF qilib chiqarish</button>
+            <button class="smart-btn secondary" id="copyCvBtn" type="button">Matnni nusxalash</button>
           </div>
 
           <pre class="smart-output" id="cvOutput">Tayyorlangan CV va motivatsion xat shu yerda ko‘rinadi.</pre>
