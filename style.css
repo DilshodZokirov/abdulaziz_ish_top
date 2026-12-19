@@ -2430,3 +2430,86 @@ body.dark-mode .topline { background: #071c11; }
   .language-control select { width: 78px; font-size: 11px; }
   .language-icon { font-size: 15px; width: 18px; flex-basis: 18px; }
 }
+
+
+/* IshTop signature icon system: translucent 3D glass, not flat emoji tiles */
+:root {
+  --glass-green: rgba(27, 181, 112, .13);
+  --glass-violet: rgba(132, 105, 240, .13);
+  --glass-edge: rgba(255, 255, 255, .76);
+}
+.career-emoji, .smart-icon, .field-icon, .results-symbol, .art-icon,
+.stat > span, .region-card > span, .map-pin, .source-logo {
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.78);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255,255,255,.98), transparent 32%),
+    linear-gradient(145deg, rgba(255,255,255,.76), rgba(226,255,239,.25) 42%, rgba(125,218,174,.19));
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.95),
+    inset 0 -8px 16px rgba(42,160,105,.08),
+    0 9px 20px rgba(24,110,71,.11),
+    0 2px 4px rgba(22,70,49,.08);
+  backdrop-filter: blur(14px) saturate(145%);
+  -webkit-backdrop-filter: blur(14px) saturate(145%);
+  transform: translateZ(0);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.career-emoji::before, .smart-icon::before, .field-icon::before,
+.results-symbol::before, .art-icon::before, .stat > span::before,
+.region-card > span::before, .map-pin::before, .source-logo::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255,255,255,.64), transparent 38%, rgba(99,225,164,.08) 74%, rgba(255,255,255,.2));
+  z-index: -1;
+}
+.career-emoji { width: 64px; height: 64px; border-radius: 21px; font-size: 27px; color: #087f50; }
+.career-card:hover .career-emoji, .region-card:hover > span {
+  transform: translateY(-5px) rotateX(9deg) rotateY(-8deg);
+  box-shadow: inset 0 1px 0 #fff, 0 18px 30px rgba(17,128,77,.2);
+}
+.smart-icon { width: 54px; height: 54px; flex: 0 0 54px; border-radius: 18px; font-size: 25px; }
+.smart-card:hover .smart-icon { transform: translateY(-3px) rotate(-3deg); }
+.field-icon { width: 40px; height: 40px; flex: 0 0 40px; border-radius: 14px; font-size: 23px; color: #087f50; }
+.results-symbol { width: 52px; height: 52px; flex: 0 0 52px; border-radius: 18px; font-size: 27px; color: #087f50; }
+.stat > span { width: 48px; height: 48px; flex: 0 0 48px; border-radius: 16px; font-size: 23px; color: #087f50; }
+.region-card > span { width: 54px; height: 54px; border-radius: 18px; font-size: 27px; }
+.map-pin { width: 44px; height: 44px; border-radius: 15px; font-size: 24px; color: #087f50; }
+.art-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 15px; font-size: 23px; color: #087f50; }
+.art-icon.violet { color: #7961db; background: radial-gradient(circle at 28% 18%, #fff, transparent 35%), linear-gradient(145deg, rgba(243,239,255,.9), rgba(170,151,255,.28)); }
+.source-logo { width: 48px; height: 48px; border-radius: 16px; font-weight: 800; }
+.career-card, .region-card, .source-card, .smart-card, .stat {
+  transform-style: preserve-3d;
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+.career-card:hover, .source-card:hover, .smart-card:hover {
+  transform: translateY(-4px);
+}
+body.dark-mode .career-emoji,
+body.dark-mode .smart-icon,
+body.dark-mode .field-icon,
+body.dark-mode .results-symbol,
+body.dark-mode .art-icon,
+body.dark-mode .stat > span,
+body.dark-mode .region-card > span,
+body.dark-mode .map-pin,
+body.dark-mode .source-logo {
+  color: #9aefc3;
+  border-color: rgba(190,255,220,.22);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(255,255,255,.24), transparent 34%),
+    linear-gradient(145deg, rgba(42,105,76,.58), rgba(42,61,83,.28));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.24), 0 10px 24px rgba(0,0,0,.24);
+}
+body.dark-mode .art-icon.violet { color: #c9bcff; }
+@media (prefers-reduced-motion: reduce) {
+  .career-emoji, .smart-icon, .field-icon, .results-symbol, .art-icon,
+  .stat > span, .region-card > span, .map-pin, .source-logo { transition: none; }
+}
