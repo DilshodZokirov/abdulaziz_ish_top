@@ -1104,3 +1104,134 @@ byId("notifyBtn").addEventListener("click", () => {
     "\n\nOgohlantirish: demo rejimida yoqildi. Hozircha Telegram xabari yuborilmaydi."
   );
 });
+
+/* =========================
+   16. ISHTOP PRO LOCALIZATION
+   Uzbek default; Russian and English UI translations.
+   ========================= */
+(() => {
+  const languageSelect = document.getElementById("languageSelect");
+  if (!languageSelect) return;
+
+  const translations = {
+    ru: {
+      "Bosh sahifa":"Главная", "Vakansiyalar":"Вакансии", "Kasblar":"Профессии",
+      "Hududlar":"Регионы", "Maslahatlar":"Советы", "Kirish":"Войти",
+      "Ro‘yxatdan o‘tish":"Регистрация", "Keyingi ishingizni":"Следующую работу",
+      "bugun":"сегодня", "Ish qidirish":"Найти работу", "Barcha hududlar":"Все регионы",
+      "Qidiruv natijalari":"Результаты поиска", "Qaysi sohada ishlamoqchisiz?":"В какой сфере хотите работать?",
+      "Qaysi shaharda ish izlaysiz?":"В каком городе ищете работу?",
+      "Vakansiyalar joylashtiriladigan saytlar":"Сайты с вакансиями",
+      "Ish qidirishda nimalarga e’tibor berish kerak?":"На что обратить внимание при поиске работы?",
+      "Ish topish uchun aqlli yordamchilar":"Умные помощники для поиска работы",
+      "Avto-moslashuvchi rezyume":"Адаптивное резюме", "CV + Cover Letter yaratish":"Создать резюме и сопроводительное письмо",
+      "Natijani nusxalash":"Копировать результат", "Moslik foizi va maosh bahosi":"Оценка соответствия и зарплаты",
+      "Moslikni hisoblash":"Рассчитать соответствие", "Xaritani ochish ↗":"Открыть карту ↗",
+      "Siz uchun":"ДЛЯ ВАС", "Hududni tanlang":"Выберите регион", "Tajriba darajasi":"Уровень опыта",
+      "Hudud":"Регион", "Vakansiya nomi":"Название вакансии", "Sizning ko‘nikmalaringiz":"Ваши навыки",
+      "Kunduzgi rejim":"Светлая тема", "Tungi rejim":"Тёмная тема",
+      "Kasb nomini yuqoridagi qidiruvga yozing":"Введите профессию в поиске выше",
+      "Ish qidirish bepul":"Поиск работы бесплатный", "Yangi imkoniyatlar sari":"Навстречу новым возможностям",
+      "Karyerangiz uchun yangi imkoniyat":"Новые возможности для вашей карьеры",
+      "Kasb va hududni kiriting. IshTop sizga vakansiya joylashtirilgan":"Введите профессию и регион. IshTop покажет ссылки на платформы, где размещены вакансии.",
+      "Ommabop:":"Популярное:", "Dasturchi":"Разработчик", "Sotuvchi":"Продавец",
+      "Buxgalter":"Бухгалтер", "Operator":"Оператор", "Bepul qidiruv":"Бесплатный поиск",
+      "Manbaga bevosita o‘tish":"Переход к источнику", "Hudud bo‘yicha saralash":"Фильтр по региону",
+      "Tashqi manbalar bilan qidiruv":"Поиск по внешним источникам",
+      "CV yaratish":"Создать резюме", "Hisob yaratish":"Создать аккаунт",
+      "Chiqish":"Выйти", "Xush kelibsiz!":"Добро пожаловать!",
+      "Yangi hisob yarating":"Создайте новый аккаунт", "Hisobingizga kiring.":"Войдите в аккаунт.",
+      "Parol":"Пароль", "Ism va familiya":"Имя и фамилия", "Email yoki telefon":"Email или телефон",
+      "Hisob turi":"Тип аккаунта", "Ish izlovchi":"Соискатель", "Ish beruvchi":"Работодатель",
+      "Kompaniya nomi":"Название компании", "Lavozimingiz":"Ваша должность",
+      "Ismingiz":"Ваше имя", "Kamida 6 ta belgi":"Не менее 6 символов",
+      "Karyera":"Карьера", "Interaktiv demo funksiyalar":"Интерактивные демо-функции",
+      "Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.":"Диапазон зарплаты — демонстрационная оценка, а не реальное предложение или рыночная статистика."
+    },
+    en: {
+      "Bosh sahifa":"Home", "Vakansiyalar":"Jobs", "Kasblar":"Careers",
+      "Hududlar":"Regions", "Maslahatlar":"Advice", "Kirish":"Log in",
+      "Ro‘yxatdan o‘tish":"Sign up", "Ish qidirish":"Find jobs", "Barcha hududlar":"All regions",
+      "Qidiruv natijalari":"Search results", "Qaysi sohada ishlamoqchisiz?":"Which field do you want to work in?",
+      "Qaysi shaharda ish izlaysiz?":"Which city are you searching in?",
+      "Vakansiyalar joylashtiriladigan saytlar":"Job listing platforms",
+      "Ish qidirishda nimalarga e’tibor berish kerak?":"What should you consider when job hunting?",
+      "Ish topish uchun aqlli yordamchilar":"Smart assistants for your job search",
+      "Avto-moslashuvchi rezyume":"Resume builder", "CV + Cover Letter yaratish":"Create CV + cover letter",
+      "Natijani nusxalash":"Copy result", "Moslik foizi va maosh bahosi":"Match score and salary estimate",
+      "Moslikni hisoblash":"Calculate match", "Xaritani ochish ↗":"Open map ↗",
+      "Siz uchun":"FOR YOU", "Tajriba darajasi":"Experience level", "Hudud":"Region",
+      "Vakansiya nomi":"Job title", "Sizning ko‘nikmalaringiz":"Your skills",
+      "Kunduzgi rejim":"Light mode", "Tungi rejim":"Dark mode",
+      "Ish qidirish bepul":"Free job search", "Yangi imkoniyatlar sari":"Towards new opportunities",
+      "Karyerangiz uchun yangi imkoniyat":"A new opportunity for your career",
+      "Ommabop:":"Popular:", "Dasturchi":"Developer", "Sotuvchi":"Salesperson",
+      "Buxgalter":"Accountant", "Operator":"Operator", "Bepul qidiruv":"Free search",
+      "Manbaga bevosita o‘tish":"Direct source links", "Hudud bo‘yicha saralash":"Filter by region",
+      "Tashqi manbalar bilan qidiruv":"Search external sources",
+      "Chiqish":"Log out", "Xush kelibsiz!":"Welcome!",
+      "Yangi hisob yarating":"Create an account", "Hisobingizga kiring.":"Log in to your account.",
+      "Parol":"Password", "Ism va familiya":"Full name", "Email yoki telefon":"Email or phone",
+      "Hisob turi":"Account type", "Ish izlovchi":"Job seeker", "Ish beruvchi":"Employer",
+      "Kompaniya nomi":"Company name", "Lavozimingiz":"Your position",
+      "Ismingiz":"Your name", "Kamida 6 ta belgi":"At least 6 characters",
+      "Interaktiv demo funksiyalar":"Interactive demo features",
+      "Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.":"Salary ranges are demo estimates, not real offers or market statistics."
+    }
+  };
+
+  const originalText = new WeakMap();
+  const originalAttrs = new WeakMap();
+  const translatableAttributes = ["placeholder", "aria-label", "title"];
+  const normalize = value => value.replace(/\\s+/g, " ").trim();
+
+  function applyLanguage(language) {
+    const dictionary = translations[language] || {};
+    document.documentElement.lang = language;
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parent = node.parentElement;
+      if (!parent || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(parent.tagName)) continue;
+      if (!originalText.has(node)) originalText.set(node, node.nodeValue);
+      const original = originalText.get(node);
+      const key = normalize(original);
+      if (!key) continue;
+      if (dictionary[key]) {
+        const leading = original.match(/^\\s*/)?.[0] || "";
+        const trailing = original.match(/\\s*$/)?.[0] || "";
+        node.nodeValue = leading + dictionary[key] + trailing;
+      } else {
+        node.nodeValue = original;
+      }
+    }
+
+    document.querySelectorAll("input, textarea, select, button, a").forEach(element => {
+      if (!originalAttrs.has(element)) {
+        const values = {};
+        translatableAttributes.forEach(attr => {
+          if (element.hasAttribute(attr)) values[attr] = element.getAttribute(attr);
+        });
+        originalAttrs.set(element, values);
+      }
+      const values = originalAttrs.get(element);
+      translatableAttributes.forEach(attr => {
+        if (values[attr] !== undefined) {
+          element.setAttribute(attr, dictionary[values[attr]] || values[attr]);
+        }
+      });
+    });
+
+    try { localStorage.setItem("ishtop_language", language); } catch (_) {}
+  }
+
+  let initial = "uz";
+  try {
+    const saved = localStorage.getItem("ishtop_language");
+    if (saved && ["uz", "ru", "en"].includes(saved)) initial = saved;
+  } catch (_) {}
+  languageSelect.value = initial;
+  languageSelect.addEventListener("change", () => applyLanguage(languageSelect.value));
+  applyLanguage(initial);
+})();
