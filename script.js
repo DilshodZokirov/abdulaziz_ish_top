@@ -179,6 +179,10 @@ const ADMIN_JOBS_KEY="ishtop_admin_jobs_demo_v1";
 function getAdminJobs(){try{return JSON.parse(localStorage.getItem(ADMIN_JOBS_KEY)||"[]")}catch{return []}}
 function getAllJobs(){return [...getAdminJobs(),...SAMPLE_JOBS]}
 function renderAdminJobs(){const list=$("#adminJobsList");if(!list)return;const jobs=getAdminJobs();$("#adminJobCount").textContent=jobs.length+" ta";list.innerHTML=jobs.length?"":'<p class="smart-note">Hozircha vakansiya yo‘q.</p>';jobs.forEach(job=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(job.title)+'</b><small>'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+' · '+escapeHTML(job.category)+'</small></div><button type="button" class="admin-delete" data-delete-job="'+escapeHTML(job.id)+'">O‘chirish</button>';list.appendChild(row);});}
+if(document.body.classList.contains("admin-page")&&$("#adminPanel")){
+ $("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");
+ renderAdminJobs();
+}
 function openAdminPanel(){$("#adminPanel").hidden=false;$("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 $("#openAdminPanel")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#footerAdminLink")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
@@ -1431,4 +1435,4 @@ $("#adminMiniBtn")?.addEventListener("click",openAdminCodeModal);
 $("#closeAdminCodeModal")?.addEventListener("click",closeAdminCodeModal);
 adminCodeModal?.addEventListener("click",event=>{if(event.target===adminCodeModal)closeAdminCodeModal();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&adminCodeModal?.classList.contains("open"))closeAdminCodeModal();});
-$("#adminCodeForm")?.addEventListener("submit",event=>{event.preventDefault();if(adminCodeInput?.value.trim()!=="alfa2026"){if(adminCodeError)adminCodeError.hidden=false;adminCodeInput?.select();return;}closeAdminCodeModal();window.location.href="admin.html";});
+$("#adminCodeForm")?.addEventListener("submit",event=>{event.preventDefault();if(adminCodeInput?.value.trim()!=="alfa2026"){if(adminCodeError)adminCodeError.hidden=false;adminCodeInput?.select();return;}closeAdminCodeModal();sessionStorage.setItem("ishtop_admin_demo_access","1");window.location.href="admin.html";});
