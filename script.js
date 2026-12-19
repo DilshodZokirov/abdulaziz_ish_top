@@ -1183,7 +1183,7 @@ byId("notifyBtn").addEventListener("click", () => {
   const originalText = new WeakMap();
   const originalAttrs = new WeakMap();
   const translatableAttributes = ["placeholder", "aria-label", "title"];
-  const normalize = value => value.replace(/\\s+/g, " ").trim();
+  const normalize = value => value.replace(/\s+/g, " ").trim();
 
   function applyLanguage(language) {
     const dictionary = translations[language] || {};
@@ -1199,8 +1199,8 @@ byId("notifyBtn").addEventListener("click", () => {
       const key = normalize(original);
       if (!key) continue;
       if (dictionary[key]) {
-        const leading = original.match(/^\\s*/)?.[0] || "";
-        const trailing = original.match(/\\s*$/)?.[0] || "";
+        const leading = original.match(/^\s*/)?.[0] || "";
+        const trailing = original.match(/\s*$/)?.[0] || "";
         node.nodeValue = leading + dictionary[key] + trailing;
       } else {
         node.nodeValue = original;
