@@ -831,8 +831,9 @@ function collectCvData() {
     location: readValue("cvLocation"), links: readValue("cvLinks"),
     skills: readValue("cvSkills").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean),
     languages: readValue("cvLanguages"), certificates: readValue("cvCertificates"),
-    summary: readValue("cvSummary"), experience: readValue("cvExperience"),
+    summary: readValue("cvSummary"), experienceYears: readValue("cvExperienceYears"), experience: readValue("cvExperience"),
     education: readValue("cvEducation"), projects: readValue("cvProjects"),
+    extraSections: [...document.querySelectorAll(".cv-extra-section")].map(section=>({title:section.querySelector(".cv-extra-title")?.value.trim()||"",body:section.querySelector(".cv-extra-body")?.value.trim()||""})).filter(section=>section.title&&section.body),
     vacancy: readValue("cvVacancy")
   };
 }
@@ -850,6 +851,8 @@ function cvHtml(data) {
   '*{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#1b2922;font:14px/1.55 Arial,sans-serif}.page{max-width:850px;min-height:1100px;margin:28px auto;background:#fff;box-shadow:0 12px 45px #13251b20;padding:48px 58px}.hero{margin:-48px -58px 28px;padding:42px 58px 32px;background:#103b2d;color:#f4fff8;border-bottom:5px solid #39c28a}.hero h1{font-size:34px;line-height:1.12;margin:0 0 9px;letter-spacing:-.7px}.hero .role{font-size:17px;color:#8ff0c2;font-weight:700;margin-bottom:14px}.contact{font-size:11px;color:#d1e7dc;overflow-wrap:anywhere}.intro{font-size:13px;color:#3c5046;margin:0 0 24px}section{margin:23px 0;break-inside:avoid}h2{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#14764f;border-bottom:1px solid #d9e8df;padding-bottom:7px;margin:0 0 10px}p{margin:0;white-space:normal;overflow-wrap:anywhere}.skills{display:flex;flex-wrap:wrap;gap:7px}.skill{display:inline-block;border:1px solid #cce8d9;background:#f0faf4;color:#205f43;border-radius:18px;padding:5px 10px;font-size:11px}.footer{border-top:1px solid #e1eae4;margin-top:35px;padding-top:10px;color:#809087;font-size:10px}@page{size:A4;margin:0} @media print{body{background:white}.page{max-width:none;min-height:0;margin:0;box-shadow:none;padding:35px 42px}.hero{margin:-35px -42px 24px;padding:32px 42px 25px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.skill{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}} @media(max-width:600px){.page{margin:0;padding:24px}.hero{margin:-24px -24px 20px;padding:26px 24px}.hero h1{font-size:28px}}'+
   '</style></head><body><main class="page"><header class="hero"><h1>'+escapeCvHtml(data.name||"Ism-familiya")+'</h1><div class="role">'+escapeCvHtml(data.role||"Kasbiy yo‘nalish")+'</div><div class="contact">'+(contact||"Aloqa ma’lumotlari kiritilmagan")+'</div></header>'+
   cvSection("Kasbiy profil",data.summary)+
+  (data.experienceYears?cvSection("Ish tajribasi (yil)",data.experienceYears+" yil"): "")+
+  (data.extraSections||[]).map(section=>cvSection(section.title,section.body)).join("")+
   (data.skills.length?'<section><h2>Asosiy ko‘nikmalar</h2><div class="skills">'+skills+'</div></section>':"")+
   cvSection("Ish tajribasi",data.experience)+cvSection("Ta’lim",data.education)+cvSection("Loyihalar va yutuqlar",data.projects)+cvSection("Tillar",data.languages)+cvSection("Sertifikatlar va kurslar",data.certificates)+
   (data.vacancy?cvSection("Maqsadli vakansiya",data.vacancy):"")+
@@ -857,8 +860,18 @@ function cvHtml(data) {
 }
 function buildCvText(data) {
  return ["REZYUME",data.name,data.role,[data.phone,data.email,data.location,data.links].filter(Boolean).join(" · "),
- "KASBIY PROFIL",data.summary,"KO‘NIKMALAR",data.skills.join(", "),"ISH TAJRIBASI",data.experience,"TA’LIM",data.education,"LOYIHALAR VA YUTUQLAR",data.projects,"TILLAR",data.languages,"SERTIFIKATLAR VA KURSLAR",data.certificates].filter(Boolean).join("\n\n");
+ "KASBIY PROFIL",data.summary,"ISH TAJRIBASI (YIL)",data.experienceYears?data.experienceYears+" yil":"",...(data.extraSections||[]).flatMap(section=>[section.title,section.body]),"KO‘NIKMALAR",data.skills.join(", "),"ISH TAJRIBASI",data.experience,"TA’LIM",data.education,"LOYIHALAR VA YUTUQLAR",data.projects,"TILLAR",data.languages,"SERTIFIKATLAR VA KURSLAR",data.certificates].filter(Boolean).join("\n\n");
 }
+let cvExtraSectionCount=0;
+byId("addCvSectionBtn")?.addEventListener("click",()=>{
+ const container=byId("cvExtraSections");if(!container)return;
+ if(cvExtraSectionCount>=8){showToast("Ko‘pi bilan 8 ta qo‘shimcha bo‘lim qo‘shishingiz mumkin.");return;}
+ cvExtraSectionCount++;
+ const section=document.createElement("div");section.className="cv-extra-section";
+ section.innerHTML='<label class="smart-label">Bo‘lim nomi<input class="cv-extra-title" placeholder="Masalan: Qo‘shimcha ma’lumot"></label><label class="smart-label">Bo‘lim mazmuni<textarea class="cv-extra-body" rows="3" placeholder="Ma’lumotlaringizni kiriting..."></textarea></label><button type="button" class="smart-btn secondary cv-extra-remove">Bo‘limni olib tashlash</button>';
+ section.querySelector(".cv-extra-remove").addEventListener("click",()=>section.remove());
+ container.appendChild(section);section.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
 byId("buildCvBtn")?.addEventListener("click", () => {
  const data=collectCvData();
  if(!data.name||!data.role||!data.skills.length){showToast("Rezyume uchun ism, kasb va ko‘nikmalarni kiriting.");return;}
