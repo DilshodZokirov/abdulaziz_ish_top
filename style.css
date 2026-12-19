@@ -2935,3 +2935,30 @@ body.dark-mode .resume-extra-toolbar{background:#10243d;color:#eaf3ff;border-col
 .cv-extra-section{margin:12px 0;padding:14px;border:1px solid #a9c0dc;border-radius:14px;background:#f5f9ff;display:grid;gap:10px}
 body.dark-mode .cv-extra-section{background:#0b1b30;border-color:#385b80}
 .cv-extra-remove{justify-self:start}
+
+
+/* WIDE DESKTOP LAYOUT + LARGER, EASIER-TO-CLICK CONTROLS */
+.wrap{width:min(1440px,calc(100% - 64px));margin-inline:auto}
+.nav{gap:clamp(14px,1.5vw,26px)}
+nav{gap:clamp(12px,1.35vw,22px)}
+.nav-actions{gap:12px}
+.auth-btn,.resume-nav-btn,.admin-mini-btn,.theme-toggle,.language-control{
+ min-height:46px;padding:12px 17px;font-size:13px;border-radius:12px
+}
+.search-submit,.smart-btn,.auth-submit,.career-more-btn{
+ min-height:46px;padding:13px 20px;font-size:13px;border-radius:12px
+}
+.career-card,.job-card,.source-card,.guide-card,.region-card{
+ padding:clamp(18px,1.7vw,26px)
+}
+.search-field input,.search-field select,.smart-form-grid input,.smart-label textarea,.smart-label input,.smart-label select{
+ min-height:46px;font-size:14px
+}
+@media(min-width:1500px){
+ .wrap{width:min(1520px,calc(100% - 80px))}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 28px)}
+ .auth-btn,.resume-nav-btn,.admin-mini-btn,.theme-toggle,.language-control{min-height:42px;padding:10px 12px;font-size:12px}
+ .search-submit,.smart-btn,.auth-submit,.career-more-btn{min-height:44px;padding:11px 15px}
+}
