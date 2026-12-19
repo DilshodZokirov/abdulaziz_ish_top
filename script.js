@@ -624,7 +624,7 @@ $$(".toggle-pass").forEach(button => {
   });
 });
 
-// Ro‘yxatdan o‘tish
+// Boshlash
 registerForm.addEventListener("submit", event => {
   event.preventDefault();
 
@@ -742,7 +742,7 @@ function renderAccount() {
       </button>
 
       <button class="auth-btn primary" type="button" data-auth="register">
-        Ro‘yxatdan o‘tish
+        Boshlash
       </button>
     `;
 
@@ -1140,7 +1140,7 @@ byId("notifyBtn").addEventListener("click", () => {
     ru: {
       "Bosh sahifa":"Главная", "Vakansiyalar":"Вакансии", "Kasblar":"Профессии",
       "Hududlar":"Регионы", "Maslahatlar":"Советы", "Kirish":"Войти",
-      "Ro‘yxatdan o‘tish":"Регистрация", "Keyingi ishingizni":"Следующую работу",
+      "Boshlash":"Регистрация", "Keyingi ishingizni":"Следующую работу",
       "bugun":"сегодня", "Ish qidirish":"Найти работу", "Barcha hududlar":"Все регионы",
       "Qidiruv natijalari":"Результаты поиска", "Qaysi sohada ishlamoqchisiz?":"В какой сфере хотите работать?",
       "Qaysi shaharda ish izlaysiz?":"В каком городе ищете работу?",
@@ -1239,7 +1239,7 @@ byId("notifyBtn").addEventListener("click", () => {
     en: {
       "Bosh sahifa":"Home", "Vakansiyalar":"Jobs", "Kasblar":"Careers",
       "Hududlar":"Regions", "Maslahatlar":"Advice", "Kirish":"Log in",
-      "Ro‘yxatdan o‘tish":"Sign up", "Ish qidirish":"Find jobs", "Barcha hududlar":"All regions",
+      "Boshlash":"Sign up", "Ish qidirish":"Find jobs", "Barcha hududlar":"All regions",
       "Qidiruv natijalari":"Search results", "Qaysi sohada ishlamoqchisiz?":"Which field do you want to work in?",
       "Qaysi shaharda ish izlaysiz?":"Which city are you searching in?",
       "Vakansiyalar joylashtiriladigan saytlar":"Job listing platforms",
@@ -1396,5 +1396,5 @@ $("#openResumeBtn")?.addEventListener("click",()=>{if(!getCurrentUser()){openAut
 $("#closeResumeBtn")?.addEventListener("click",()=>{resumeModal.classList.remove("open");resumeModal.setAttribute("aria-hidden","true");});
 resumeModal?.addEventListener("click",e=>{if(e.target===resumeModal){resumeModal.classList.remove("open");resumeModal.setAttribute("aria-hidden","true");}});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&resumeModal){resumeModal.classList.remove("open");resumeModal.setAttribute("aria-hidden","true");}});
-(function addWinterSnow(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const layer=document.createElement("div");layer.className="snow-layer";layer.setAttribute("aria-hidden","true");for(let i=0;i<34;i++){const flake=document.createElement("span");flake.className="snowflake";flake.textContent=["❄","❅","·","✧"][i%4];flake.style.left=(i*37%100)+"%";flake.style.fontSize=(8+(i%5)*3)+"px";flake.style.animationDuration=(9+(i%11))+"s";flake.style.animationDelay=(-((i*3)%18))+"s";flake.style.setProperty("--drift",((i%2?1:-1)*(12+i%45))+"px");layer.appendChild(flake);}document.body.appendChild(layer);})();
+(function addWinterSnow(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const layer=document.createElement("div");layer.className="snow-layer";layer.setAttribute("aria-hidden","true");for(let i=0;i<34;i++){const flake=document.createElement("span");flake.className="snowflake";flake.textContent=["❄","❅","·","✧"][i%4];flake.style.left=(i*37%100)+"%";flake.style.fontSize=(8+(i%5)*3)+"px";flake.style.animationDuration=(9+(i%11))+"s";flake.style.animationDelay=(-((i*3)%18))+"s";flake.style.setProperty("--drift",((i%2?1:-1)*(12+i%45))+"px");layer.appendChild(flake);}const santa=document.createElement("div");santa.className="santa-decoration";santa.setAttribute("aria-hidden","true");santa.textContent="🎅";document.body.appendChild(layer);document.body.appendChild(santa);})();
 $("#adminMiniBtn")?.addEventListener("click",()=>{const code=window.prompt("Admin demo kodi:");if(code===null)return;if(code.trim()!=="ISH-2026"){showToast("Admin kodi noto‘g‘ri.");return;}const panel=$("#adminPanel");if(!panel){showToast("Admin panel topilmadi.");return;}panel.hidden=false;$("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");renderAdminJobs();panel.scrollIntoView({behavior:"smooth",block:"start"});});
