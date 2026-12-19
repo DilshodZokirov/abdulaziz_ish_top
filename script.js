@@ -315,6 +315,13 @@ function searchJobs(query, region) {
 
 // Qidiruv formasi
 $("#searchForm").addEventListener("submit", event => {
+  if (!getCurrentUser()) {
+    event.preventDefault();
+    sessionStorage.setItem("ishtop_pending_search", JSON.stringify({query:$("#jobQuery").value,region:$("#regionSelect").value}));
+    openAuthModal("login");
+    showToast("Qidiruvdan foydalanish uchun avval hisobingizga kiring.");
+    return;
+  }
   event.preventDefault();
 
   const query = $("#jobQuery").value.trim();
@@ -679,6 +686,8 @@ registerForm.addEventListener("submit", event => {
 
   closeAuthModal();
   showToast("Hisob yaratildi. Xush kelibsiz!");
+  const pendingSearch=sessionStorage.getItem("ishtop_pending_search");
+  if(pendingSearch){sessionStorage.removeItem("ishtop_pending_search");try{const request=JSON.parse(pendingSearch);$("#jobQuery").value=request.query||"";$("#regionSelect").value=request.region||"";$("#searchForm").requestSubmit();}catch(error){console.warn("Pending search restore failed",error);}}
 });
 
 // Hisobga kirish
@@ -713,8 +722,9 @@ loginForm.addEventListener("submit", event => {
 
   loginForm.reset();
   closeAuthModal();
-
   showToast("Hisobga muvaffaqiyatli kirdingiz.");
+  const pendingSearch=sessionStorage.getItem("ishtop_pending_search");
+  if(pendingSearch){sessionStorage.removeItem("ishtop_pending_search");try{const request=JSON.parse(pendingSearch);$("#jobQuery").value=request.query||"";$("#regionSelect").value=request.region||"";$("#searchForm").requestSubmit();}catch(error){console.warn("Pending search restore failed",error);}}
 });
 
 // Foydalanuvchi paneli
@@ -1380,3 +1390,11 @@ byId("notifyBtn").addEventListener("click", () => {
   const languageObserver = new MutationObserver(() => applyLanguage(languageSelect.value));
   languageObserver.observe(document.body, { childList: true, subtree: true });
 })();
+
+const resumeModal=$("#resumeModal");
+$("#openResumeBtn")?.addEventListener("click",()=>{if(!getCurrentUser()){openAuthModal("login");showToast("Rezyume yaratish uchun avval tizimga kiring.");return;}resumeModal.classList.add("open");resumeModal.setAttribute("aria-hidden","false");});
+$("#closeResumeBtn")?.addEventListener("click",()=>{resumeModal.classList.remove("open");resumeModal.setAttribute("aria-hidden","true");});
+resumeModal?.addEventListener("click",e=>{if(e.target===resumeModal){resumeModal.classList.remove("open");resumeModal.setAttribute("aria-hidden","true");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&resumeModal){resumeModal.classList.remove("open");resumeModal.setAttribute("aria-hidden","true");}});
+(function addWinterSnow(){if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;const layer=document.createElement("div");layer.className="snow-layer";layer.setAttribute("aria-hidden","true");for(let i=0;i<34;i++){const flake=document.createElement("span");flake.className="snowflake";flake.textContent=["❄","❅","·","✧"][i%4];flake.style.left=(i*37%100)+"%";flake.style.fontSize=(8+(i%5)*3)+"px";flake.style.animationDuration=(9+(i%11))+"s";flake.style.animationDelay=(-((i*3)%18))+"s";flake.style.setProperty("--drift",((i%2?1:-1)*(12+i%45))+"px");layer.appendChild(flake);}document.body.appendChild(layer);})();
+$("#adminMiniBtn")?.addEventListener("click",()=>{const code=window.prompt("Admin demo kodi:");if(code===null)return;if(code.trim()!=="ISH-2026"){showToast("Admin kodi noto‘g‘ri.");return;}const panel=$("#adminPanel");if(!panel){showToast("Admin panel topilmadi.");return;}panel.hidden=false;$("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");renderAdminJobs();panel.scrollIntoView({behavior:"smooth",block:"start"});});
