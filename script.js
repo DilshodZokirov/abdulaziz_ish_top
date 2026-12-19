@@ -802,79 +802,60 @@ const setOutput = (id, value) => {
   }
 };
 
-// CV yaratish
-byId("buildCvBtn").addEventListener("click", () => {
-  const name = readValue("cvName");
-  const role = readValue("cvRole");
-  const skills = readValue("cvSkills");
-  const experience = readValue("cvExperience");
-  const education = readValue("cvEducation");
-
-  if (!name || !role || !skills) {
-    showToast("Ism, kasb va ko‘nikmalarni kiriting.");
-    return;
-  }
-
-  const skillList = skills
-    .split(/[,;]+/)
-    .map(item => item.trim())
-    .filter(Boolean);
-
-  const result = `
-REZYUME
-
-Ism-familiya: ${name}
-
-Maqsadli lavozim: ${role}
-
-ASOSIY KO‘NIKMALAR:
-${skillList.map((skill, index) => `${index + 1}. ${skill}`).join("\n")}
-
-TAJRIBA:
-${experience || "Ma’lumot kiritilmagan"}
-
-TA’LIM VA QO‘SHIMCHA MA’LUMOT:
-${education || "Ma’lumot kiritilmagan"}
-
-
-MOTIVATSION XAT
-
-Assalomu alaykum!
-
-Men ${role} lavozimiga qiziqish bildirmoqchiman.
-
-Menda quyidagi ko‘nikmalar mavjud:
-${skillList.join(", ")}.
-
-${experience ? "Tajribam: " + experience : ""}
-
-Jamoangizga o‘z hissamni qo‘shishga tayyorman.
-Suhbatda o‘z bilim va ko‘nikmalarim haqida batafsil aytib berishdan mamnun bo‘laman.
-
-Hurmat bilan,
-${name}
-`;
-
-  setOutput("cvOutput", result);
-
-  showToast("CV va motivatsion xat tayyorlandi.");
+// To‘liq rezyume va PDF chiqarish
+function collectCvData() {
+  return {
+    name: readValue("cvName"), role: readValue("cvRole"),
+    phone: readValue("cvPhone"), email: readValue("cvEmail"),
+    location: readValue("cvLocation"), links: readValue("cvLinks"),
+    skills: readValue("cvSkills").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean),
+    languages: readValue("cvLanguages"), certificates: readValue("cvCertificates"),
+    summary: readValue("cvSummary"), experience: readValue("cvExperience"),
+    education: readValue("cvEducation"), projects: readValue("cvProjects"),
+    vacancy: readValue("cvVacancy")
+  };
+}
+function escapeCvHtml(value) {
+  return String(value || "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function cvSection(title, value) {
+  if (!String(value || "").trim()) return "";
+  return '<section><h2>'+escapeCvHtml(title)+'</h2><p>'+escapeCvHtml(value).replace(/\n/g,"<br>")+'</p></section>';
+}
+function cvHtml(data) {
+  const contact=[data.phone,data.email,data.location,data.links].filter(Boolean).map(escapeCvHtml).join("　•　");
+  const skills=data.skills.map(s=>'<span class="skill">'+escapeCvHtml(s)+'</span>').join("");
+  return '<!doctype html><html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rezyume — '+escapeCvHtml(data.name)+'</title><style>'+
+  '*{box-sizing:border-box}body{margin:0;background:#eef2ef;color:#1b2922;font:14px/1.55 Arial,sans-serif}.page{max-width:850px;min-height:1100px;margin:28px auto;background:#fff;box-shadow:0 12px 45px #13251b20;padding:48px 58px}.hero{margin:-48px -58px 28px;padding:42px 58px 32px;background:#103b2d;color:#f4fff8;border-bottom:5px solid #39c28a}.hero h1{font-size:34px;line-height:1.12;margin:0 0 9px;letter-spacing:-.7px}.hero .role{font-size:17px;color:#8ff0c2;font-weight:700;margin-bottom:14px}.contact{font-size:11px;color:#d1e7dc;overflow-wrap:anywhere}.intro{font-size:13px;color:#3c5046;margin:0 0 24px}section{margin:23px 0;break-inside:avoid}h2{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#14764f;border-bottom:1px solid #d9e8df;padding-bottom:7px;margin:0 0 10px}p{margin:0;white-space:normal;overflow-wrap:anywhere}.skills{display:flex;flex-wrap:wrap;gap:7px}.skill{display:inline-block;border:1px solid #cce8d9;background:#f0faf4;color:#205f43;border-radius:18px;padding:5px 10px;font-size:11px}.footer{border-top:1px solid #e1eae4;margin-top:35px;padding-top:10px;color:#809087;font-size:10px}@page{size:A4;margin:0} @media print{body{background:white}.page{max-width:none;min-height:0;margin:0;box-shadow:none;padding:35px 42px}.hero{margin:-35px -42px 24px;padding:32px 42px 25px;print-color-adjust:exact;-webkit-print-color-adjust:exact}.skill{print-color-adjust:exact;-webkit-print-color-adjust:exact}section{break-inside:avoid}} @media(max-width:600px){.page{margin:0;padding:24px}.hero{margin:-24px -24px 20px;padding:26px 24px}.hero h1{font-size:28px}}'+
+  '</style></head><body><main class="page"><header class="hero"><h1>'+escapeCvHtml(data.name||"Ism-familiya")+'</h1><div class="role">'+escapeCvHtml(data.role||"Kasbiy yo‘nalish")+'</div><div class="contact">'+(contact||"Aloqa ma’lumotlari kiritilmagan")+'</div></header>'+
+  cvSection("Kasbiy profil",data.summary)+
+  (data.skills.length?'<section><h2>Asosiy ko‘nikmalar</h2><div class="skills">'+skills+'</div></section>':"")+
+  cvSection("Ish tajribasi",data.experience)+cvSection("Ta’lim",data.education)+cvSection("Loyihalar va yutuqlar",data.projects)+cvSection("Tillar",data.languages)+cvSection("Sertifikatlar va kurslar",data.certificates)+
+  (data.vacancy?cvSection("Maqsadli vakansiya",data.vacancy):"")+
+  '<div class="footer">IshTop.uz · Rezyume egasi tomonidan taqdim etilgan ma’lumotlar asosida yaratildi.</div></main><script>window.addEventListener("load",()=>setTimeout(()=>window.print(),350));<\/script></body></html>';
+}
+function buildCvText(data) {
+ return ["REZYUME",data.name,data.role,[data.phone,data.email,data.location,data.links].filter(Boolean).join(" · "),
+ "KASBIY PROFIL",data.summary,"KO‘NIKMALAR",data.skills.join(", "),"ISH TAJRIBASI",data.experience,"TA’LIM",data.education,"LOYIHALAR VA YUTUQLAR",data.projects,"TILLAR",data.languages,"SERTIFIKATLAR VA KURSLAR",data.certificates].filter(Boolean).join("\n\n");
+}
+byId("buildCvBtn")?.addEventListener("click", () => {
+ const data=collectCvData();
+ if(!data.name||!data.role||!data.skills.length){showToast("Rezyume uchun ism, kasb va ko‘nikmalarni kiriting.");return;}
+ setOutput("cvOutput",buildCvText(data));
+ showToast("Rezyume tayyor. PDF tugmasi orqali faylga chiqarishingiz mumkin.");
 });
-
-// CV nusxalash
-byId("copyCvBtn").addEventListener("click", async () => {
-  const text = byId("cvOutput").textContent;
-
-  if (text.startsWith("Tayyorlangan")) {
-    showToast("Avval CV yarating.");
-    return;
-  }
-
-  try {
-    await navigator.clipboard.writeText(text);
-    showToast("CV nusxalandi.");
-  } catch {
-    showToast("Matnni belgilang va nusxalang.");
-  }
+byId("downloadCvPdfBtn")?.addEventListener("click", () => {
+ const data=collectCvData();
+ if(!data.name||!data.role||!data.skills.length){showToast("Avval ism, kasb va kamida bitta ko‘nikmani kiriting.");return;}
+ const win=window.open("","_blank");
+ if(!win){showToast("PDF oynasi bloklandi. Brauzerda pop-up oynalarga ruxsat bering.");return;}
+ win.document.open();win.document.write(cvHtml(data));win.document.close();
+});
+byId("copyCvBtn")?.addEventListener("click", async () => {
+ const text=byId("cvOutput").textContent;
+ if(text.startsWith("Tayyorlangan")){showToast("Avval rezyume yarating.");return;}
+ try{await navigator.clipboard.writeText(text);showToast("Rezyume matni nusxalandi.");}
+ catch{showToast("Matnni belgilang va nusxalang.");}
 });
 
 /* =========================
