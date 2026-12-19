@@ -162,8 +162,19 @@ function renderCareerCategories(){
  const grid=$(".career-grid"); if(!grid)return;
  const existing=new Set([...grid.querySelectorAll("[data-query]")].map(el=>normalize(el.dataset.query)));
  CAREER_CATEGORIES.forEach((cat,i)=>{if(existing.has(normalize(cat.query)))return;const b=document.createElement("button");b.type="button";b.className="career-card";b.dataset.query=cat.query;b.innerHTML='<span class="career-emoji">'+["⌘","◈","▱","▦","▤","⚙","⇄","✚"][i%8]+'</span><b>'+escapeHTML(cat.title)+'</b><small>Shu yo‘nalishdagi ishlarni qidiring</small><span class="card-arrow">↗</span>';grid.appendChild(b);});
+ const cards=[...grid.querySelectorAll(".career-card")];
+ cards.forEach((card,i)=>{card.classList.toggle("career-card-extra",i>=10);});
+ const more=$("#careerMoreBtn"), count=$("#careerMoreCount");
+ if(more){more.hidden=cards.length<=10;more.setAttribute("aria-expanded","false");}
+ if(count)count.textContent=Math.max(0,cards.length-10)+" ta soha";
 }
 renderCareerCategories();
+$("#careerMoreBtn")?.addEventListener("click",()=>{
+ const grid=$("#careerGrid"),button=$("#careerMoreBtn");if(!grid||!button)return;
+ const expanded=grid.classList.toggle("career-grid-expanded");
+ button.setAttribute("aria-expanded",String(expanded));
+ button.innerHTML=expanded?'Kamroq <span aria-hidden="true">−</span><small>Ro‘yxatni yig‘ish</small>':'Yana <span aria-hidden="true">＋</span><small id="careerMoreCount">'+Math.max(0,grid.querySelectorAll(".career-card").length-10)+' ta soha</small>';
+});
 const ADMIN_JOBS_KEY="ishtop_admin_jobs_demo_v1";
 function getAdminJobs(){try{return JSON.parse(localStorage.getItem(ADMIN_JOBS_KEY)||"[]")}catch{return []}}
 function getAllJobs(){return [...getAdminJobs(),...SAMPLE_JOBS]}
