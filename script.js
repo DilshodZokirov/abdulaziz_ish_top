@@ -1184,7 +1184,34 @@ byId("notifyBtn").addEventListener("click", () => {
       "Parolingiz":"Ваш пароль", "Masalan: HR menejer":"Например: HR-менеджер",
       "Barcha hududlar":"Все регионы", "Sizning ko‘nikmalaringiz":"Ваши навыки",
       "Ish qidirish":"Поиск работы", "O‘rganish rejasi":"План обучения",
-      "Ish topish uchun aqlli yordamchilar":"Умные помощники для поиска работы"
+      "Ish topish uchun aqlli yordamchilar":"Умные помощники для поиска работы",
+      "Bir nechta platforma":"Несколько платформ", "Turli manbalardan qidiring":"Ищите на разных ресурсах",
+      "O‘zbekiston bo‘ylab":"По всему Узбекистану", "Hududni o‘zingiz tanlang":"Выберите регион самостоятельно",
+      "Saqlangan manbalar":"Сохранённые ресурсы", "Kerakli saytlarni belgilang":"Отметьте нужные сайты",
+      "Bevosita havolalar":"Прямые ссылки", "Asl e’longa o‘ting":"Перейдите к исходному объявлению",
+      "Kasbni qidiring — e’lon qaysi platformada joylanganini ko‘ring.":"Найдите профессию и посмотрите, на каких платформах размещены объявления.",
+      "Kasb nomini yuqoridagi qidiruvga yozing":"Введите профессию в поле поиска выше",
+      "Muhim: IshTop hozircha tashqi saytlardan vakansiyalarni avtomatik yuklamaydi.":"Важно: IshTop пока не загружает вакансии автоматически с внешних сайтов.",
+      "Ko‘rsatilgan namunaviy kartalar misol uchun; haqiqiy vakansiya, oylik va ish beruvchini manba saytida tekshiring.":"Карточки приведены как примеры; проверяйте вакансии, зарплату и работодателя на сайте-источнике.",
+      "Taxminiy moslik":"Предполагаемое соответствие", "Lavozim:":"Должность:", "Tajriba:":"Опыт:",
+      "Taxminiy maosh diapazoni:":"Предполагаемый диапазон зарплаты:", "Tavsiyalar:":"Рекомендации:",
+      "Eslatma: bu faqat demo hisob-kitob. Haqiqiy maosh ish beruvchi va vakansiyaga bog‘liq.":"Примечание: это демонстрационный расчёт. Реальная зарплата зависит от работодателя и вакансии.",
+      "kun:":"день:", "uchun":"для", "bo‘yicha":"по", "reja:":"план:",
+      "O‘rganmoqchi bo‘lgan ko‘nikmani kiriting.":"Введите навык, который хотите изучить.",
+      "Kasb nomini kiriting.":"Введите название профессии.", "Kompaniya nomini kiriting.":"Введите название компании.",
+      "Kompaniya uchun tekshiruv ro‘yxati:":"Список проверки компании:", "Tekshirish ro‘yxati":"Список проверки",
+      "Eslatma:":"Примечание:", "Maslahat:":"Совет:", "Moslik natijasi shu yerda chiqadi.":"Результат соответствия появится здесь.",
+      "Tayyorlangan CV va motivatsion xat shu yerda ko‘rinadi.":"Готовое резюме и мотивационное письмо появятся здесь.",
+      "14 kunlik reja shu yerda paydo bo‘ladi.":"Здесь появится план на 14 дней.",
+      "Suhbat savollari shu yerda chiqadi.":"Здесь появятся вопросы для собеседования.",
+      "Kompaniya haqida mustaqil tekshiruv uchun savollar shu yerda.":"Здесь появятся вопросы для самостоятельной проверки компании.",
+      "Filtrlarni tanlab, mos namunaviy vakansiyalarni ko‘ring.":"Выберите фильтры и просмотрите подходящие примеры вакансий.",
+      "Frontend dasturchi":"Frontend-разработчик", "SMM mutaxassisi":"SMM-специалист",
+      "Savdo menejeri":"Менеджер по продажам", "Grafik dizayner":"Графический дизайнер",
+      "Toshkent shahri":"город Ташкент", "Toshkent viloyati":"Ташкентская область", "Samarqand":"Самарканд",
+      "Buxoro":"Бухара", "Andijon":"Андижан", "Farg‘ona":"Фергана", "Namangan":"Наманган",
+      "Qashqadaryo":"Кашкадарья", "Surxondaryo":"Сурхандарья", "Jizzax":"Джизак",
+      "Sirdaryo":"Сырдарья", "Navoiy":"Навои", "Xorazm":"Хорезм", "Qoraqalpog‘iston":"Каракалпакстан"
     },
     en: {
       "Bosh sahifa":"Home", "Vakansiyalar":"Jobs", "Kasblar":"Careers",
@@ -1252,7 +1279,34 @@ byId("notifyBtn").addEventListener("click", () => {
       "Ish topish uchun aqlli yordamchilar":"Smart job-search assistants",
       "Barcha hududlar":"All regions", "Moslikni hisoblash":"Calculate match",
       "Hudud bo‘yicha saralash":"Filter by region", "Yangi imkoniyatlar sari":"Towards new opportunities",
-      "Karyera":"Career", "Karyerangiz uchun yangi imkoniyat":"A new opportunity for your career"
+      "Karyera":"Career", "Karyerangiz uchun yangi imkoniyat":"A new opportunity for your career",
+      "Bir nechta platforma":"Multiple platforms", "Turli manbalardan qidiring":"Search across different sources",
+      "O‘zbekiston bo‘ylab":"Across Uzbekistan", "Hududni o‘zingiz tanlang":"Choose your own region",
+      "Saqlangan manbalar":"Saved sources", "Kerakli saytlarni belgilang":"Save the websites you need",
+      "Bevosita havolalar":"Direct links", "Asl e’longa o‘ting":"Open the original listing",
+      "Kasbni qidiring — e’lon qaysi platformada joylanganini ko‘ring.":"Search a profession to see which platforms have relevant listings.",
+      "Kasb nomini yuqoridagi qidiruvga yozing":"Enter a profession in the search field above",
+      "Muhim: IshTop hozircha tashqi saytlardan vakansiyalarni avtomatik yuklamaydi.":"Important: IshTop does not yet automatically import vacancies from external websites.",
+      "Ko‘rsatilgan namunaviy kartalar misol uchun; haqiqiy vakansiya, oylik va ish beruvchini manba saytida tekshiring.":"Sample cards are examples; verify real vacancies, salaries, and employers on the source website.",
+      "Taxminiy moslik":"Estimated match", "Lavozim:":"Position:", "Tajriba:":"Experience:",
+      "Taxminiy maosh diapazoni:":"Estimated salary range:", "Tavsiyalar:":"Recommendations:",
+      "Eslatma: bu faqat demo hisob-kitob. Haqiqiy maosh ish beruvchi va vakansiyaga bog‘liq.":"Note: this is a demo estimate. Actual pay depends on the employer and vacancy.",
+      "kun:":"Day:", "uchun":"for", "bo‘yicha":"for", "reja:":"plan:",
+      "O‘rganmoqchi bo‘lgan ko‘nikmani kiriting.":"Enter the skill you want to learn.",
+      "Kasb nomini kiriting.":"Enter a job title.", "Kompaniya nomini kiriting.":"Enter a company name.",
+      "Kompaniya uchun tekshiruv ro‘yxati:":"Company verification checklist:", "Tekshirish ro‘yxati":"Verification checklist",
+      "Eslatma:":"Note:", "Maslahat:":"Tip:", "Moslik natijasi shu yerda chiqadi.":"Your match result will appear here.",
+      "Tayyorlangan CV va motivatsion xat shu yerda ko‘rinadi.":"Your generated CV and cover letter will appear here.",
+      "14 kunlik reja shu yerda paydo bo‘ladi.":"Your 14-day plan will appear here.",
+      "Suhbat savollari shu yerda chiqadi.":"Interview questions will appear here.",
+      "Kompaniya haqida mustaqil tekshiruv uchun savollar shu yerda.":"Questions for independently checking a company will appear here.",
+      "Filtrlarni tanlab, mos namunaviy vakansiyalarni ko‘ring.":"Choose filters to view matching sample vacancies.",
+      "Frontend dasturchi":"Frontend developer", "SMM mutaxassisi":"SMM specialist",
+      "Savdo menejeri":"Sales manager", "Grafik dizayner":"Graphic designer",
+      "Toshkent shahri":"Tashkent city", "Toshkent viloyati":"Tashkent region", "Samarqand":"Samarkand",
+      "Buxoro":"Bukhara", "Andijon":"Andijan", "Farg‘ona":"Fergana", "Namangan":"Namangan",
+      "Qashqadaryo":"Kashkadarya", "Surxondaryo":"Surkhandarya", "Jizzax":"Jizzakh",
+      "Sirdaryo":"Syrdarya", "Navoiy":"Navoi", "Xorazm":"Khorezm", "Qoraqalpog‘iston":"Karakalpakstan"
     }
   };
 
@@ -1272,15 +1326,13 @@ byId("notifyBtn").addEventListener("click", () => {
       if (!parent || ["SCRIPT", "STYLE", "NOSCRIPT"].includes(parent.tagName)) continue;
       if (!originalText.has(node)) originalText.set(node, node.nodeValue);
       const original = originalText.get(node);
-      const key = normalize(original);
-      if (!key) continue;
-      if (dictionary[key]) {
-        const leading = original.match(/^\s*/)?.[0] || "";
-        const trailing = original.match(/\s*$/)?.[0] || "";
-        node.nodeValue = leading + dictionary[key] + trailing;
-      } else {
-        node.nodeValue = original;
+      if (!normalize(original)) continue;
+      let translated = original;
+      const entries = Object.entries(dictionary).sort((a, b) => b[0].length - a[0].length);
+      for (const [source, target] of entries) {
+        if (source && translated.includes(source)) translated = translated.split(source).join(target);
       }
+      node.nodeValue = translated;
     }
 
     document.querySelectorAll("input, textarea, select, button, a").forEach(element => {
