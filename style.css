@@ -2671,3 +2671,14 @@ input:focus-visible, textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   h1, h2, h3, .brand { text-shadow: none; }
 }
+
+.admin-panel{border:1px solid var(--border);border-radius:24px;background:var(--bg)}
+.admin-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:20px;border:1px solid var(--border);border-radius:18px;background:var(--white)}
+.admin-form label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:11px;font-weight:700}
+.admin-form input,.admin-form select{width:100%;min-width:0;border:1px solid var(--border);border-radius:10px;padding:11px;color:var(--text);background:var(--bg)}
+.admin-url-field{grid-column:span 2}.admin-list-head{display:flex;justify-content:space-between;margin:24px 0 12px}.admin-jobs-list{display:grid;gap:8px}
+.admin-job-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 15px;border:1px solid var(--border);border-radius:12px;background:var(--white)}
+.admin-job-row b,.admin-job-row small{display:block}.admin-job-row small{color:var(--muted);font-size:11px;margin-top:3px}
+.admin-delete{border:1px solid #f0c9c9;color:#a82d2d;background:#fff7f7;padding:8px 11px;border-radius:9px;font-size:11px;font-weight:700}
+body.dark-mode .admin-form,body.dark-mode .admin-job-row{background:#14241b}body.dark-mode .admin-form input,body.dark-mode .admin-form select{background:#0f1d15;color:#eaf7ef}
+@media(max-width:850px){.admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.admin-form{grid-template-columns:1fr}.admin-url-field{grid-column:auto}}
