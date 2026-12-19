@@ -2910,3 +2910,28 @@ body:not(.dark-mode) .job-card:hover{border-color:#6199df!important;box-shadow:0
 body:not(.dark-mode) .snowflake{color:#fff!important}
 body:not(.dark-mode) .hero h1 em{color:#2767b6!important}
 @media(prefers-reduced-motion:reduce){body::before{animation:none!important}}
+
+
+/* Resume builder controls: strong contrast in both theme modes */
+.resume-modal-card .resume-card,.resume-modal-card .smart-card-head{background:var(--white,#fff);color:var(--text,#142b49)}
+.resume-fields input,.resume-fields select,.resume-modal-card .smart-label input,.resume-modal-card .smart-label textarea{
+ width:100%;box-sizing:border-box;background:#fff;color:#142b49;border:1px solid #9bb4d4;border-radius:10px;padding:12px 13px;
+}
+.resume-fields input::placeholder,.resume-modal-card input::placeholder,.resume-modal-card textarea::placeholder{color:#637995;opacity:1}
+.resume-fields select option{background:#fff;color:#142b49}
+.resume-modal-card .smart-btn{background:#1e4f87;color:#fff;border:1px solid #4e80b8;box-shadow:0 4px 0 #12345a,0 8px 18px rgba(10,35,68,.18)}
+.resume-modal-card .smart-btn.secondary{background:#e6effb;color:#15365d;border-color:#9bb8dc;box-shadow:0 4px 0 #c3d4e9}
+body.dark-mode .resume-modal-card .resume-card,
+body.dark-mode .resume-modal-card .smart-card-head{background:#10243d;color:#edf5ff}
+body.dark-mode .resume-fields input,body.dark-mode .resume-fields select,
+body.dark-mode .resume-modal-card .smart-label input,body.dark-mode .resume-modal-card .smart-label textarea{
+ background:#07172b;color:#f0f6ff;border-color:#45678e;
+}
+body.dark-mode .resume-fields input::placeholder,body.dark-mode .resume-modal-card input::placeholder,body.dark-mode .resume-modal-card textarea::placeholder{color:#a5bad4}
+body.dark-mode .resume-modal-card .smart-btn{background:#274e7d;color:#fff;border-color:#6793c7;box-shadow:0 4px 0 #0a1b31,0 8px 18px #0005}
+body.dark-mode .resume-modal-card .smart-btn.secondary{background:#dceaff;color:#16365e;border-color:#aec9ed;box-shadow:0 4px 0 #7896bc}
+.resume-extra-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 10px;padding:12px 14px;border:1px solid #b4c8e2;border-radius:12px;background:#eaf2fd;color:#16365e;font-weight:700}
+body.dark-mode .resume-extra-toolbar{background:#10243d;color:#eaf3ff;border-color:#355577}
+.cv-extra-section{margin:12px 0;padding:14px;border:1px solid #a9c0dc;border-radius:14px;background:#f5f9ff;display:grid;gap:10px}
+body.dark-mode .cv-extra-section{background:#0b1b30;border-color:#385b80}
+.cv-extra-remove{justify-self:start}
