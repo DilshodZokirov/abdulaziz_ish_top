@@ -174,7 +174,8 @@ function searchJobs(query, region) {
       job.title + " " + job.company + " " + job.region
     );
 
-    const matchesQuery = !q || jobText.includes(q);
+    const queryWords = q.split(" ").filter(Boolean);
+    const matchesQuery = !q || queryWords.some(word => jobText.includes(word));
     const matchesRegion = !r || normalize(job.region).includes(r);
 
     return matchesQuery && matchesRegion;
@@ -1060,12 +1061,14 @@ byId("applySmartFilter").addEventListener("click", () => {
       !type || normalize(job.type) === type;
 
     const matchesSalary = salary >= minSalary;
+    const matchesLanguage = !noEnglish || job.requiresEnglish === false;
 
     return (
       matchesQuery &&
       matchesRegion &&
       matchesType &&
-      matchesSalary
+      matchesSalary &&
+      matchesLanguage
     );
   });
 
