@@ -2978,3 +2978,12 @@ nav{gap:clamp(12px,1.35vw,22px)}
 .admin-code-card .auth-submit{width:100%;margin-top:16px;min-height:48px;background:linear-gradient(135deg,#438fff,#174d9b)!important;color:#fff!important;border:1px solid #77b4ff!important;box-shadow:0 5px 0 #09284e}
 .admin-code-error{color:#ffb9c0!important;background:#4a1c2a;border:1px solid #a94b60;border-radius:9px;padding:10px 12px;margin:10px 0 0}
 .admin-code-error[hidden]{display:none}
+
+
+/* Public homepage: user-posted jobs */
+.my-jobs-block{margin-top:30px;padding:clamp(18px,2.4vw,32px);border:1px solid rgba(93,145,204,.35);border-radius:22px;background:rgba(9,28,50,.58)}
+body:not(.dark-mode) .my-jobs-block{background:rgba(255,255,255,.9);border-color:#c6d9ef}
+.my-jobs-heading{margin-bottom:18px}
+.my-jobs-heading h3{font-size:clamp(21px,2vw,28px);margin:8px 0}
+.my-jobs-empty{color:#a9bfd9;padding:16px 0}
+body:not(.dark-mode) .my-jobs-empty{color:#425a78}
