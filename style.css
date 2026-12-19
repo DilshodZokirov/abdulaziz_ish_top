@@ -2687,3 +2687,12 @@ body.dark-mode .admin-form,body.dark-mode .admin-job-row{background:#14241b}body
 .resume-fields label{min-width:0}
 @media(max-width:850px){.resume-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.resume-fields{grid-template-columns:1fr}}
+
+/* Career categories: first ten visible, the rest open on demand */
+.career-more-wrap{display:flex;justify-content:flex-end;margin-top:18px}
+.career-more-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;border:1px solid rgba(65,190,132,.45);border-radius:14px;padding:11px 17px;background:linear-gradient(145deg,rgba(63,191,132,.16),rgba(255,255,255,.04));color:var(--text);font-weight:800;box-shadow:0 5px 0 rgba(19,94,61,.16),0 10px 24px rgba(13,68,45,.08);transition:transform .18s,box-shadow .18s,border-color .18s}
+.career-more-btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 rgba(19,94,61,.14),0 14px 28px rgba(13,68,45,.13);border-color:#42c58b}
+.career-more-btn:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(19,94,61,.14)}
+.career-more-btn span{font-size:18px;color:#35b77c}.career-more-btn small{flex-basis:100%;font-size:10px;color:var(--muted);font-weight:600}
+.career-card-extra{display:none!important}
+.career-grid-expanded .career-card-extra{display:flex!important}
