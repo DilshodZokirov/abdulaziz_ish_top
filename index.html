@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=ishtop-winter-6">
+  <link rel="stylesheet" href="style.css?v=ishtop-admin-separate-1">
   <script src="script.js?v=ishtop-santa-4" defer></script>
 </head>
 
@@ -222,6 +222,15 @@
 
       <div class="results-grid" id="resultsGrid" aria-live="polite"></div>
 
+      <div class="my-jobs-block" id="myJobsBlock">
+        <div class="section-head my-jobs-heading">
+          <div><span class="kicker">ISHTOP HAMJAMIYATI</span><h3>Men joylashtirgan ishlar</h3><p>Admin panel orqali qo‘shilgan vakansiyalar shu yerda ko‘rinadi.</p></div>
+          <a class="auth-btn ghost" href="admin.html">Ishlarimni boshqarish ↗</a>
+        </div>
+        <div class="results-grid" id="myJobsGrid" aria-live="polite"></div>
+        <p class="my-jobs-empty" id="myJobsEmpty">Hozircha ish joylashtirilmagan.</p>
+      </div>
+
       <p class="disclaimer">
         Muhim: IshTop hozircha tashqi saytlardan vakansiyalarni avtomatik yuklamaydi.
         Ko‘rsatilgan namunaviy kartalar misol uchun; haqiqiy vakansiya, oylik va
@@ -302,14 +311,7 @@
       </div>
     </section>
 
-    <section class="section wrap admin-panel" id="adminPanel" hidden>
-<div class="section-head"><div><span class="kicker">ISHTOP ADMIN · DEMO</span><h2>Vakansiyalarni boshqarish</h2><p>Demo: ishlar ushbu brauzerda saqlanadi.</p></div><button class="auth-btn ghost" id="closeAdminPanel" type="button">Yopish</button></div>
-<form class="admin-form" id="adminJobForm">
-<label>Lavozim<input id="adminTitle" required maxlength="120" placeholder="Frontend dasturchi"></label><label>Kompaniya<input id="adminCompany" required maxlength="120"></label><label>Hudud<input id="adminRegion" required maxlength="80" placeholder="Toshkent shahri"></label>
-<label>Ish turi<select id="adminType"><option>To‘liq stavka</option><option>Yarim stavka</option><option>Masofaviy</option><option>Shartnoma asosida</option></select></label><label>Oylik<input id="adminSalary" maxlength="80" placeholder="Kelishiladi"></label><label>Kategoriya<select id="adminCategory" required><option value="">Tanlang</option></select></label>
-<label class="admin-url-field">Asl e’lon havolasi<input id="adminUrl" type="url" placeholder="https://..."></label><label>Manba<select id="adminSource"><option value="hh">HeadHunter</option><option value="olx">OLX</option><option value="national">Milliy baza</option><option value="ishkop">Ishkop</option><option value="ishbor">Ishbor</option></select></label><button class="search-submit" type="submit">Vakansiyani saqlash +</button></form>
-<div class="admin-list-head"><h3>Qo‘shilgan vakansiyalar</h3><span id="adminJobCount">0 ta</span></div><div id="adminJobsList" class="admin-jobs-list"></div>
-<p class="smart-note">Bu himoyalangan haqiqiy admin emas: ma’lumot faqat shu brauzerda saqlanadi. Ko‘p foydalanuvchili sayt uchun server, admin login va ma’lumotlar bazasi zarur.</p></section>
+
     <section class="section wrap" id="regions">
       <div class="section-head">
         <div>
