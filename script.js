@@ -189,6 +189,20 @@ $("#adminJobsList")?.addEventListener("click",e=>{const b=e.target.closest("[dat
    3. QIDIRUV FUNKSIYASI
 ========================= */
 
+function renderMyJobs(){
+ const grid=$("#myJobsGrid"),empty=$("#myJobsEmpty");if(!grid)return;
+ let jobs=[];try{jobs=JSON.parse(localStorage.getItem(ADMIN_JOBS_KEY)||"[]")}catch{jobs=[]}
+ grid.innerHTML="";
+ jobs.forEach(job=>{
+  const card=document.createElement("article");card.className="job-card";
+  const source=SOURCES[job.source]||SOURCES.hh;
+  card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>'+escapeHTML(source.name)+'</span></div><span class="job-badge">ISHTOP E’LONI</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><div class="job-actions"><small>'+escapeHTML(job.category||"Umumiy")+'</small><a href="'+escapeHTML(job.url||source.search(job.title))+'" target="_blank" rel="noopener noreferrer">Vakansiyani ko‘rish ↗</a></div>';
+  grid.appendChild(card);
+ });
+ if(empty)empty.hidden=jobs.length>0;
+ const block=$("#myJobsBlock");if(block)block.hidden=jobs.length===0;
+}
+renderMyJobs();
 function searchJobs(query, region) {
   const grid = $("#resultsGrid");
   const intro = $("#resultsIntro");
@@ -1417,4 +1431,4 @@ $("#adminMiniBtn")?.addEventListener("click",openAdminCodeModal);
 $("#closeAdminCodeModal")?.addEventListener("click",closeAdminCodeModal);
 adminCodeModal?.addEventListener("click",event=>{if(event.target===adminCodeModal)closeAdminCodeModal();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&adminCodeModal?.classList.contains("open"))closeAdminCodeModal();});
-$("#adminCodeForm")?.addEventListener("submit",event=>{event.preventDefault();if(adminCodeInput?.value.trim()!=="alfa2026"){if(adminCodeError)adminCodeError.hidden=false;adminCodeInput?.select();return;}closeAdminCodeModal();const panel=$("#adminPanel");if(!panel){showToast("Admin panel topilmadi.");return;}panel.hidden=false;$("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");renderAdminJobs();panel.scrollIntoView({behavior:"smooth",block:"start"});});
+$("#adminCodeForm")?.addEventListener("submit",event=>{event.preventDefault();if(adminCodeInput?.value.trim()!=="alfa2026"){if(adminCodeError)adminCodeError.hidden=false;adminCodeInput?.select();return;}closeAdminCodeModal();window.location.href="admin.html";});
