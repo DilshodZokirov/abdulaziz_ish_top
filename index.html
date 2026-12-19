@@ -691,6 +691,22 @@
 
 </div></div>
 
+  <div class="modal admin-code-modal" id="adminCodeModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="adminCodeTitle">
+    <div class="modal-card admin-code-card">
+      <button class="modal-close" id="closeAdminCodeModal" type="button" aria-label="Yopish">×</button>
+      <div class="admin-code-icon">⚙</div>
+      <span class="kicker">ISHTOP ADMIN</span>
+      <h2 id="adminCodeTitle">Admin panelga kirish</h2>
+      <p>Davom etish uchun maxsus kirish kodini kiriting.</p>
+      <form id="adminCodeForm">
+        <label for="adminAccessCode">Admin kodi</label>
+        <input id="adminAccessCode" type="password" autocomplete="off" placeholder="Kodni kiriting" required>
+        <p class="admin-code-error" id="adminCodeError" hidden>Kod noto‘g‘ri. Qayta urinib ko‘ring.</p>
+        <button class="auth-submit" type="submit">Admin panelga kirish</button>
+      </form>
+    </div>
+  </div>
+
   <div class="modal" id="authModal" aria-hidden="true">
     <div class="modal-card">
       <button class="modal-close" id="closeAuthModal" type="button" aria-label="Yopish">×</button>
