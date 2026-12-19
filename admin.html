@@ -27,6 +27,32 @@
 .admin-page .admin-job-row small{display:block;color:#a9bfd9;margin-top:6px}
 .admin-page .admin-delete{background:#713347;color:#fff;border:1px solid #b25b72;padding:10px 14px;border-radius:10px;cursor:pointer}
 .admin-page .admin-notice{border:1px solid #43648a;background:#0b1b30;color:#b9cee7;border-radius:14px;padding:14px 16px;margin-top:22px;line-height:1.6}
+
+/* Contrast repair: neutralize public-site heading/form styles on admin page */
+.admin-page{color:#edf5ff!important}
+.admin-page .admin-page-top h1,
+.admin-page .section-head h2,
+.admin-page .section-head h3,
+.admin-page .admin-list-head h3{color:#f4f8ff!important;-webkit-text-fill-color:#f4f8ff!important;-webkit-text-stroke:0!important;text-shadow:0 2px 14px rgba(0,0,0,.28)!important;opacity:1!important}
+.admin-page .admin-page-top .kicker,
+.admin-page .section-head .kicker{color:#75b4ff!important;-webkit-text-fill-color:#75b4ff!important}
+.admin-page .admin-page-top p,
+.admin-page .section-head p,
+.admin-page .admin-notice,
+.admin-page .admin-job-row,
+.admin-page .admin-job-row small{opacity:1!important}
+.admin-page .admin-panel{background:linear-gradient(150deg,#10243b,#0b1d32)!important}
+.admin-page .admin-form{background:transparent!important;background-color:transparent!important;padding:0!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+.admin-page .admin-form label{color:#e1edfc!important;-webkit-text-fill-color:#e1edfc!important}
+.admin-page .admin-form input,
+.admin-page .admin-form select{background:#07172b!important;background-color:#07172b!important;color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important;border-color:#47688c!important;box-shadow:inset 0 1px 3px #0005!important}
+.admin-page .admin-form input::placeholder{color:#9cb3ce!important;-webkit-text-fill-color:#9cb3ce!important;opacity:1!important}
+.admin-page .admin-form select option{background:#07172b!important;color:#f3f8ff!important}
+.admin-page .admin-form button{color:#fff!important;-webkit-text-fill-color:#fff!important}
+.admin-page .admin-list-head span{color:#c6d9f1!important}
+.admin-page .admin-notice{background:#091a2d!important;color:#d1e0f2!important}
+.admin-page .admin-page-top .auth-btn{color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important}
+
 @media(max-width:850px){.admin-page .admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.admin-page-shell{width:calc(100% - 24px)}.admin-page-top{align-items:flex-start;flex-direction:column}.admin-page .admin-panel{padding:18px}.admin-page .admin-form{grid-template-columns:1fr}}
 </style>
