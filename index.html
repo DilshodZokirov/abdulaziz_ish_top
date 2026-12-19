@@ -14,15 +14,15 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=ishtop-admin-demo-1">
-  <script src="script.js?v=ishtop-admin-demo-1" defer></script>
+  <link rel="stylesheet" href="style.css?v=ishtop-winter-resume-2">
+  <script src="script.js?v=ishtop-winter-resume-2" defer></script>
 </head>
 
 <body>
 
   <div class="topline">
     <div class="wrap topline-inner">
-      <span>🇺🇿 O‘zbekiston bo‘ylab ish imkoniyatlari</span>
+      <span>❄️ 🇺🇿 O‘zbekiston bo‘ylab yangi imkoniyatlar</span>
       <span>Ish qidirish bepul <i>•</i> IshTop — imkoniyatlar bir joyda</span>
     </div>
   </div>
@@ -45,10 +45,11 @@
         <a href="#regions">Hududlar</a>
         <a href="#guide">Maslahatlar</a>
         <a href="#smartTools">Smart AI</a>
-        <a href="#adminPanel" id="openAdminPanel">Admin panel ↗</a>
+        
       </nav>
 
       <div class="nav-actions">
+        <button class="resume-nav-btn" id="openResumeBtn" type="button"><span aria-hidden="true">✦</span> Resume yaratish</button>
 
         <label class="language-control" aria-label="Tilni tanlash">
           <span class="language-icon" aria-hidden="true">🌐</span>
@@ -59,7 +60,8 @@
           </select>
         </label>
 
-        <button class="theme-toggle" id="themeToggle" type="button">🌙</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Mavzuni almashtirish">🌙</button>
+        <button class="admin-mini-btn" id="adminMiniBtn" type="button" aria-label="Admin panel" title="Admin demo">⚙</button>
 
         <div id="authNavArea">
           <button class="auth-btn ghost" type="button" data-auth="login">Kirish</button>
@@ -426,50 +428,6 @@
 
       <div class="smart-grid">
 
-        <article class="smart-card smart-wide">
-          <div class="smart-card-head">
-            <span class="smart-icon">📄</span>
-            <div>
-              <h3>Avto-moslashuvchi rezyume</h3>
-              <p>Ma’lumotlaringizni kiriting va vakansiyaga mos CV hamda motivatsion xat tayyorlang.</p>
-            </div>
-          </div>
-
-          <div class="smart-form-grid resume-fields">
-            <label>Ism-familiya<input id="cvName" required placeholder="Masalan: Ali Valiyev"></label>
-            <label>Kasb / lavozim<input id="cvRole" required placeholder="Masalan: Frontend dasturchi"></label>
-            <label>Telefon<input id="cvPhone" type="tel" placeholder="+998 90 123 45 67"></label>
-            <label>Email<input id="cvEmail" type="email" placeholder="ali@example.com"></label>
-            <label>Shahar / manzil<input id="cvLocation" placeholder="Toshkent, O‘zbekiston"></label>
-            <label>Portfolio / LinkedIn<input id="cvLinks" placeholder="linkedin.com/in/... yoki portfolio URL"></label>
-            <label>Ko‘nikmalar<input id="cvSkills" required placeholder="HTML, CSS, JavaScript"></label>
-            <label>Tillar<input id="cvLanguages" placeholder="O‘zbek — ona tili, Ingliz — B2"></label>
-            <label>Sertifikatlar / kurslar<input id="cvCertificates" placeholder="Kurs nomi, sertifikat"></label>
-          </div>
-          <label class="smart-label">Kasbiy profil / maqsad
-            <textarea id="cvSummary" rows="3" placeholder="O‘zingiz, kuchli tomonlaringiz va maqsadingiz haqida..."></textarea>
-          </label>
-          <label class="smart-label">Ish tajribasi
-            <textarea id="cvExperience" rows="4" placeholder="Lavozim — kompaniya — davr; vazifalar va natijalar..."></textarea>
-          </label>
-          <label class="smart-label">Ta’lim
-            <textarea id="cvEducation" rows="3" placeholder="O‘quv muassasasi, yo‘nalish, yillar..."></textarea>
-          </label>
-          <label class="smart-label">Loyihalar va yutuqlar
-            <textarea id="cvProjects" rows="3" placeholder="Loyiha nomi, rolingiz, erishilgan natijalar..."></textarea>
-          </label>
-          <label class="smart-label">Vakansiya matni (ixtiyoriy)
-            <textarea id="cvVacancy" rows="3" placeholder="Ish e’lonidagi talab va vazifalarni kiriting..."></textarea>
-          </label>
-          <div class="smart-actions">
-            <button class="smart-btn" id="buildCvBtn" type="button">Rezyume yaratish</button>
-            <button class="smart-btn secondary" id="downloadCvPdfBtn" type="button">PDF qilib chiqarish</button>
-            <button class="smart-btn secondary" id="copyCvBtn" type="button">Matnni nusxalash</button>
-          </div>
-
-          <pre class="smart-output" id="cvOutput">Tayyorlangan CV va motivatsion xat shu yerda ko‘rinadi.</pre>
-        </article>
-
         <article class="smart-card">
           <div class="smart-card-head">
             <span class="smart-icon">🎯</span>
@@ -682,6 +640,52 @@
   </footer>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal resume-modal" id="resumeModal" aria-hidden="true"><div class="modal-card resume-modal-card"><button class="modal-close" id="closeResumeBtn" type="button" aria-label="Yopish">×</button><div class="resume-modal-heading"><span class="kicker">ISHTOP CAREER STUDIO</span><h2>Professional rezyume yarating</h2><p>Ma’lumotlaringizni kiriting va rezyumeni PDF sifatida saqlang.</p></div>        <article class="smart-card smart-wide resume-card">
+          <div class="smart-card-head">
+            <span class="smart-icon">📄</span>
+            <div>
+              <h3>Avto-moslashuvchi rezyume</h3>
+              <p>Ma’lumotlaringizni kiriting va vakansiyaga mos CV hamda motivatsion xat tayyorlang.</p>
+            </div>
+          </div>
+
+          <div class="smart-form-grid resume-fields">
+            <label>Ism-familiya<input id="cvName" required placeholder="Masalan: Ali Valiyev"></label>
+            <label>Kasb / lavozim<input id="cvRole" required placeholder="Masalan: Frontend dasturchi"></label>
+            <label>Telefon<input id="cvPhone" type="tel" placeholder="+998 90 123 45 67"></label>
+            <label>Email<input id="cvEmail" type="email" placeholder="ali@example.com"></label>
+            <label>Shahar / manzil<input id="cvLocation" placeholder="Toshkent, O‘zbekiston"></label>
+            <label>Portfolio / LinkedIn<input id="cvLinks" placeholder="linkedin.com/in/... yoki portfolio URL"></label>
+            <label>Ko‘nikmalar<input id="cvSkills" required placeholder="HTML, CSS, JavaScript"></label>
+            <label>Tillar<input id="cvLanguages" placeholder="O‘zbek — ona tili, Ingliz — B2"></label>
+            <label>Sertifikatlar / kurslar<input id="cvCertificates" placeholder="Kurs nomi, sertifikat"></label>
+          </div>
+          <label class="smart-label">Kasbiy profil / maqsad
+            <textarea id="cvSummary" rows="3" placeholder="O‘zingiz, kuchli tomonlaringiz va maqsadingiz haqida..."></textarea>
+          </label>
+          <label class="smart-label">Ish tajribasi
+            <textarea id="cvExperience" rows="4" placeholder="Lavozim — kompaniya — davr; vazifalar va natijalar..."></textarea>
+          </label>
+          <label class="smart-label">Ta’lim
+            <textarea id="cvEducation" rows="3" placeholder="O‘quv muassasasi, yo‘nalish, yillar..."></textarea>
+          </label>
+          <label class="smart-label">Loyihalar va yutuqlar
+            <textarea id="cvProjects" rows="3" placeholder="Loyiha nomi, rolingiz, erishilgan natijalar..."></textarea>
+          </label>
+          <label class="smart-label">Vakansiya matni (ixtiyoriy)
+            <textarea id="cvVacancy" rows="3" placeholder="Ish e’lonidagi talab va vazifalarni kiriting..."></textarea>
+          </label>
+          <div class="smart-actions">
+            <button class="smart-btn" id="buildCvBtn" type="button">Rezyume yaratish</button>
+            <button class="smart-btn secondary" id="downloadCvPdfBtn" type="button">PDF qilib chiqarish</button>
+            <button class="smart-btn secondary" id="copyCvBtn" type="button">Matnni nusxalash</button>
+          </div>
+
+          <pre class="smart-output" id="cvOutput">Tayyorlangan CV va motivatsion xat shu yerda ko‘rinadi.</pre>
+        </article>
+
+</div></div>
 
   <div class="modal" id="authModal" aria-hidden="true">
     <div class="modal-card">
