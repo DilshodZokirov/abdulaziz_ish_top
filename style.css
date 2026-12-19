@@ -2682,3 +2682,8 @@ input:focus-visible, textarea:focus-visible {
 .admin-delete{border:1px solid #f0c9c9;color:#a82d2d;background:#fff7f7;padding:8px 11px;border-radius:9px;font-size:11px;font-weight:700}
 body.dark-mode .admin-form,body.dark-mode .admin-job-row{background:#14241b}body.dark-mode .admin-form input,body.dark-mode .admin-form select{background:#0f1d15;color:#eaf7ef}
 @media(max-width:850px){.admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.admin-form{grid-template-columns:1fr}.admin-url-field{grid-column:auto}}
+
+.resume-fields{grid-template-columns:repeat(3,minmax(0,1fr))}
+.resume-fields label{min-width:0}
+@media(max-width:850px){.resume-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.resume-fields{grid-template-columns:1fr}}
