@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#087f50">
+  <meta name="description" content="IshTop.uz — O‘zbekiston bo‘ylab ish va vakansiyalarni qidirish platformasi.">
+  <title>IshTop.uz — O‘zbekistonda ish toping</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <span>🇺🇿 O‘zbekiston bo‘ylab ish imkoniyatlari</span>
+      <span>Ish qidirish bepul <i>•</i> IshTop — imkoniyatlar bir joyda</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home">
+        <span class="brand-mark">IT</span>
+        <span>IshTop<span class="brand-dot">.uz</span>
+          <small>Yangi imkoniyatlar sari</small>
+        </span>
+      </a>
+
+      <button class="mobile-menu" id="mobileMenu" aria-label="Menyuni ochish" aria-expanded="false">☰</button>
+
+      <nav id="mainNav">
+        <a href="#home">Bosh sahifa</a>
+        <a href="#jobs">Vakansiyalar</a>
+        <a href="#career">Kasblar</a>
+        <a href="#regions">Hududlar</a>
+        <a href="#guide">Maslahatlar</a>
+        <a href="#smartTools">Smart AI</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" type="button">🌙</button>
+
+        <div id="authNavArea">
+          <button class="auth-btn ghost" type="button" data-auth="login">Kirish</button>
+          <button class="auth-btn primary" type="button" data-auth="register">Ro‘yxatdan o‘tish</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="pulse"></span>
+            Karyerangiz uchun yangi imkoniyat
+          </div>
+
+          <h1>Keyingi ishingizni <em>bugun</em> toping.</h1>
+
+          <p class="hero-lead">
+            Kasb va hududni kiriting. IshTop sizga vakansiya joylashtirilgan
+            platformalarga to‘g‘ridan-to‘g‘ri havolalarni ko‘rsatadi.
+          </p>
+
+          <form class="search-panel" id="searchForm">
+            <label class="search-field">
+              <span class="field-icon">⌕</span>
+              <span class="field-content">
+                <small>QANDAY ISH QIDIRYAPSIZ?</small>
+                <input id="jobQuery" type="search" placeholder="Masalan: dasturchi" autocomplete="off">
+              </span>
+            </label>
+
+            <label class="search-field region-field">
+              <span class="field-icon">⌖</span>
+              <span class="field-content">
+                <small>HUDUD</small>
+                <select id="regionSelect">
+                  <option value="">Barcha hududlar</option>
+                  <option>Toshkent shahri</option>
+                  <option>Toshkent viloyati</option>
+                  <option>Samarqand</option>
+                  <option>Buxoro</option>
+                  <option>Andijon</option>
+                  <option>Farg‘ona</option>
+                  <option>Namangan</option>
+                  <option>Qashqadaryo</option>
+                  <option>Surxondaryo</option>
+                  <option>Jizzax</option>
+                  <option>Sirdaryo</option>
+                  <option>Navoiy</option>
+                  <option>Xorazm</option>
+                  <option>Qoraqalpog‘iston</option>
+                </select>
+              </span>
+            </label>
+
+            <button class="search-submit" type="submit">
+              Ish qidirish <span>→</span>
+            </button>
+          </form>
+
+          <div class="popular">
+            <b>Ommabop:</b>
+            <button type="button" data-query="Dasturchi">Dasturchi</button>
+            <button type="button" data-query="Sotuvchi">Sotuvchi</button>
+            <button type="button" data-query="Buxgalter">Buxgalter</button>
+            <button type="button" data-query="Operator">Operator</button>
+          </div>
+
+          <div class="trust-row">
+            <span>✓ Bepul qidiruv</span>
+            <span>✓ Manbaga bevosita o‘tish</span>
+            <span>✓ Hudud bo‘yicha saralash</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+
+          <div class="hero-panel-art">
+            <div class="art-window">
+              <div class="window-bar">
+                <i></i><i></i><i></i>
+                <span>ishtop.uz</span>
+              </div>
+
+              <div class="art-heading">Sizga mos imkoniyat</div>
+              <div class="art-line wide"></div>
+              <div class="art-line"></div>
+
+              <div class="art-job">
+                <span class="art-icon">⌘</span>
+                <span>
+                  <b>Frontend dasturchi</b>
+                  <small>Toshkent · IT kompaniya</small>
+                </span>
+                <strong>12 mln</strong>
+              </div>
+
+              <div class="art-job second">
+                <span class="art-icon violet">✦</span>
+                <span>
+                  <b>Marketing mutaxassisi</b>
+                  <small>Masofaviy · Full-time</small>
+                </span>
+                <strong>8 mln</strong>
+              </div>
+
+              <div class="art-foot">✓ Yangi ish imkoniyatlari</div>
+            </div>
+
+            <div class="float-pill pill-top">✦ 14 ta hudud</div>
+            <div class="float-pill pill-bottom">↗ Ish beruvchi manbasi</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap stats">
+      <div class="stat">
+        <span>⌕</span>
+        <div><b>Bir nechta platforma</b><small>Turli manbalardan qidiring</small></div>
+      </div>
+      <div class="stat">
+        <span>⌖</span>
+        <div><b>O‘zbekiston bo‘ylab</b><small>Hududni o‘zingiz tanlang</small></div>
+      </div>
+      <div class="stat">
+        <span>♡</span>
+        <div><b>Saqlangan manbalar</b><small>Kerakli saytlarni belgilang</small></div>
+      </div>
+      <div class="stat">
+        <span>↗</span>
+        <div><b>Bevosita havolalar</b><small>Asl e’longa o‘ting</small></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="jobs">
+      <div class="section-head">
+        <div>
+          <span class="kicker">SIZ UCHUN</span>
+          <h2>Qidiruv natijalari</h2>
+          <p>Kasbni qidiring — e’lon qaysi platformada joylanganini ko‘ring.</p>
+        </div>
+        <span class="live-label">Tashqi manbalar bilan qidiruv</span>
+      </div>
+
+      <div class="results-intro" id="resultsIntro">
+        <span class="results-symbol">⌕</span>
+        <div>
+          <b>Kasb nomini yuqoridagi qidiruvga yozing</b>
+          <small>Masalan, “dasturchi” deb qidirsangiz, HeadHunter va OLX kabi saytlarda shu kasb bo‘yicha qidiruv havolalari chiqadi.</small>
+        </div>
+      </div>
+
+      <div class="results-grid" id="resultsGrid" aria-live="polite"></div>
+
+      <p class="disclaimer">
+        Muhim: IshTop hozircha tashqi saytlardan vakansiyalarni avtomatik yuklamaydi.
+        Ko‘rsatilgan namunaviy kartalar misol uchun; haqiqiy vakansiya, oylik va
+        ish beruvchini manba saytida tekshiring.
+      </p>
+    </section>
+
+    <section class="section career-section" id="career">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">YO‘NALISHNI TANLANG</span>
+            <h2>Qaysi sohada ishlamoqchisiz?</h2>
+            <p>Kasb yo‘nalishini tanlang va tegishli e’lonlarni qidiring.</p>
+          </div>
+        </div>
+
+        <div class="career-grid">
+          <button class="career-card" type="button" data-query="Dasturchi">
+            <span class="career-emoji">⌘</span>
+            <b>IT va dasturlash</b>
+            <small>Dasturchi, tester, texnik yordam</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="Marketing SMM">
+            <span class="career-emoji">◈</span>
+            <b>Marketing</b>
+            <small>SMM, reklama, kontent</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="Sotuvchi">
+            <span class="career-emoji">▱</span>
+            <b>Savdo</b>
+            <small>Sotuvchi, menejer, konsultant</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="Buxgalter">
+            <span class="career-emoji">▦</span>
+            <b>Moliya va hisob</b>
+            <small>Buxgalter, auditor, kassir</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="O‘qituvchi">
+            <span class="career-emoji">▤</span>
+            <b>Ta’lim</b>
+            <small>O‘qituvchi, repetitor, trener</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="Muhandis">
+            <span class="career-emoji">⚙</span>
+            <b>Muhandislik</b>
+            <small>Texnik, muhandis, ishlab chiqarish</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="Logistika haydovchi">
+            <span class="career-emoji">⇄</span>
+            <b>Logistika</b>
+            <small>Ombor, ta’minot, transport</small>
+            <span class="card-arrow">↗</span>
+          </button>
+
+          <button class="career-card" type="button" data-query="Tibbiyot">
+            <span class="career-emoji">✚</span>
+            <b>Tibbiyot</b>
+            <small>Tibbiy va farmatsevtika ishlari</small>
+            <span class="card-arrow">↗</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="regions">
+      <div class="section-head">
+        <div>
+          <span class="kicker">HUDUDLAR</span>
+          <h2>Qaysi shaharda ish izlaysiz?</h2>
+          <p>Hududni tanlang — qidiruvga avtomatik qo‘shiladi.</p>
+        </div>
+      </div>
+
+      <div class="region-grid">
+        <button class="region-card" data-region="Toshkent shahri"><span>🏙️</span><b>Toshkent</b><small>Poytaxt</small></button>
+        <button class="region-card" data-region="Samarqand"><span>🏛️</span><b>Samarqand</b><small>Viloyat</small></button>
+        <button class="region-card" data-region="Buxoro"><span>🕌</span><b>Buxoro</b><small>Viloyat</small></button>
+        <button class="region-card" data-region="Andijon"><span>🌳</span><b>Andijon</b><small>Viloyat</small></button>
+        <button class="region-card" data-region="Farg‘ona"><span>🌄</span><b>Farg‘ona</b><small>Viloyat</small></button>
+        <button class="region-card" data-region="Namangan"><span>🌿</span><b>Namangan</b><small>Viloyat</small></button>
+        <button class="region-card" data-region="Qarshi"><span>☀️</span><b>Qarshi</b><small>Qashqadaryo</small></button>
+        <button class="region-card" data-region="Nukus"><span>🌅</span><b>Nukus</b><small>Qoraqalpog‘iston</small></button>
+      </div>
+
+      <div class="map-strip">
+        <div>
+          <span class="map-pin">⌖</span>
+          <div>
+            <b>Ish joyini xaritada tekshiring</b>
+            <small>Tanlangan hududdagi ish joylarini Google Maps orqali qidiring.</small>
+          </div>
+        </div>
+        <a id="mapLink" href="https://www.google.com/maps/search/jobs+in+Uzbekistan/" target="_blank" rel="noopener noreferrer">Xaritani ochish ↗</a>
+      </div>
+    </section>
+
+    <section class="section source-section" id="platforms">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">ISH QIDIRISH MANBALARI</span>
+            <h2>Vakansiyalar joylashtiriladigan saytlar</h2>
+            <p>Kerakli platformaga o‘tib, e’lonlarni ko‘rib chiqing.</p>
+          </div>
+        </div>
+
+        <div class="sources-grid" id="sourcesGrid">
+          <a class="source-card" data-source="hh" href="https://hh.uz/vacancies" target="_blank" rel="noopener noreferrer">
+            <span class="source-logo hh">hh</span>
+            <b>HeadHunter</b>
+            <small>Vakansiyalar va ish beruvchilar</small>
+          </a>
+
+          <a class="source-card" data-source="olx" href="https://www.olx.uz/rabota/" target="_blank" rel="noopener noreferrer">
+            <span class="source-logo olx">OLX</span>
+            <b>OLX Ish</b>
+            <small>Turli yo‘nalishdagi ishlar</small>
+          </a>
+
+          <a class="source-card" data-source="national" href="https://ish.mehnat.uz/" target="_blank" rel="noopener noreferrer">
+            <span class="source-logo national">ish</span>
+            <b>Milliy vakansiyalar bazasi</b>
+            <small>Rasmiy ish e’lonlari</small>
+          </a>
+
+          <a class="source-card" data-source="ishkop" href="https://ishkop.uz/" target="_blank" rel="noopener noreferrer">
+            <span class="source-logo ishkop">IK</span>
+            <b>Ishkop</b>
+            <small>Ish qidirish platformasi</small>
+          </a>
+
+          <a class="source-card" data-source="ishbor" href="https://ishbor.uz/" target="_blank" rel="noopener noreferrer">
+            <span class="source-logo ishbor">IB</span>
+            <b>Ishbor</b>
+            <small>Vakansiyalar va ish imkoniyatlari</small>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="guide">
+      <div class="section-head">
+        <div>
+          <span class="kicker">FOYDALI MASLAHATLAR</span>
+          <h2>Ish qidirishda nimalarga e’tibor berish kerak?</h2>
+        </div>
+      </div>
+
+      <div class="guide-grid">
+        <article class="guide-card">
+          <span>01</span>
+          <h3>Rezyumeni tayyorlang</h3>
+          <p>Ta’limingiz, ko‘nikmalaringiz va tajribangizni aniq yozing.</p>
+        </article>
+
+        <article class="guide-card">
+          <span>02</span>
+          <h3>Shartlarni tekshiring</h3>
+          <p>Oylik, ish vaqti, manzil va vazifalarni ish beruvchi bilan aniqlashtiring.</p>
+        </article>
+
+        <article class="guide-card">
+          <span>03</span>
+          <h3>Manbani tekshiring</h3>
+          <p>Ish taklifining haqiqiyligini va kompaniya ma’lumotlarini tekshirib oling.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- SMART AI FUNKSIYALARI -->
+    <section class="section wrap smart-tools" id="smartTools">
+      <div class="section-head">
+        <div>
+          <span class="kicker">ISHTOP SMART AI</span>
+          <h2>Ish topish uchun aqlli yordamchilar</h2>
+          <p>Rezyume, moslik, tayyorgarlik va suhbat — barchasi bir joyda.</p>
+        </div>
+        <span class="live-label">Interaktiv demo funksiyalar</span>
+      </div>
+
+      <div class="smart-grid">
+
+        <article class="smart-card smart-wide">
+          <div class="smart-card-head">
+            <span class="smart-icon">📄</span>
+            <div>
+              <h3>Avto-moslashuvchi rezyume</h3>
+              <p>Ma’lumotlaringizni kiriting va vakansiyaga mos CV hamda motivatsion xat tayyorlang.</p>
+            </div>
+          </div>
+
+          <div class="smart-form-grid">
+            <label>Ism-familiya<input id="cvName" placeholder="Masalan: Ali Valiyev"></label>
+            <label>Kasb / lavozim<input id="cvRole" placeholder="Masalan: Frontend dasturchi"></label>
+            <label>Ko‘nikmalar<input id="cvSkills" placeholder="HTML, CSS, JavaScript"></label>
+            <label>Tajriba<input id="cvExperience" placeholder="Masalan: 1 yil, 2 ta loyiha"></label>
+          </div>
+
+          <label class="smart-label">Ta’lim va qo‘shimcha ma’lumot
+            <textarea id="cvEducation" rows="2" placeholder="Ta’limingiz, kurslar, tillar..."></textarea>
+          </label>
+
+          <label class="smart-label">Vakansiya matni
+            <textarea id="cvVacancy" rows="3" placeholder="Ish e’lonidagi talab va vazifalarni shu yerga joylang..."></textarea>
+          </label>
+
+          <div class="smart-actions">
+            <button class="smart-btn" id="buildCvBtn" type="button">CV + Cover Letter yaratish</button>
+            <button class="smart-btn secondary" id="copyCvBtn" type="button">Natijani nusxalash</button>
+          </div>
+
+          <pre class="smart-output" id="cvOutput">Tayyorlangan CV va motivatsion xat shu yerda ko‘rinadi.</pre>
+        </article>
+
+        <article class="smart-card">
+          <div class="smart-card-head">
+            <span class="smart-icon">🎯</span>
+            <div>
+              <h3>Moslik foizi va maosh bahosi</h3>
+              <p>Kasb, tajriba va ko‘nikmalarga asoslangan taxminiy tahlil.</p>
+            </div>
+          </div>
+
+          <label class="smart-label">Vakansiya nomi
+            <input id="matchRole" placeholder="Masalan: Grafik dizayner">
+          </label>
+
+          <label class="smart-label">Sizning ko‘nikmalaringiz
+            <input id="matchSkills" placeholder="Figma, Photoshop, UI">
+          </label>
+
+          <label class="smart-label">Tajriba darajasi
+            <select id="matchLevel">
+              <option>Junior</option>
+              <option>Middle</option>
+              <option>Senior</option>
+            </select>
+          </label>
+
+          <label class="smart-label">Hudud
+            <select id="matchRegion">
+              <option>Toshkent</option>
+              <option>Samarqand</option>
+              <option>Boshqa hudud</option>
+              <option>Masofaviy</option>
+            </select>
+          </label>
+
+          <button class="smart-btn" id="matchBtn" type="button">Moslikni hisoblash</button>
+          <div class="match-result" id="matchOutput">Moslik natijasi shu yerda chiqadi.</div>
+          <small class="smart-note">Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.</small>
+        </article>
+
+        <article class="smart-card">
+          <div class="smart-card-head">
+            <span class="smart-icon">🧩</span>
+            <div>
+              <h3>Skill Gap — 14 kunlik reja</h3>
+              <p>Yetishmayotgan ko‘nikmani belgilang va tayyorgarlik rejasini oling.</p>
+            </div>
+          </div>
+
+          <label class="smart-label">O‘rganmoqchi bo‘lgan ko‘nikma
+            <input id="gapSkill" placeholder="Masalan: Docker">
+          </label>
+
+          <label class="smart-label">Yo‘nalish
+            <input id="gapRole" placeholder="Masalan: Backend dasturchi">
+          </label>
+
+          <button class="smart-btn" id="gapBtn" type="button">Reja tuzish</button>
+          <div class="smart-output plan-output" id="gapOutput">14 kunlik reja shu yerda paydo bo‘ladi.</div>
+        </article>
+
+        <article class="smart-card">
+          <div class="smart-card-head">
+            <span class="smart-icon">🎤</span>
+            <div>
+              <h3>Tezkor AI suhbat</h3>
+              <p>Vakansiya uchun ehtimoliy savollar va javob berish bo‘yicha maslahatlar.</p>
+            </div>
+          </div>
+
+          <label class="smart-label">Vakansiya / kasb
+            <input id="interviewRole" placeholder="Masalan: Sotuv menejeri">
+          </label>
+
+          <label class="smart-label">Vakansiya talablari
+            <textarea id="interviewNeeds" rows="2" placeholder="Muloqot, Excel, tajriba..."></textarea>
+          </label>
+
+          <button class="smart-btn" id="interviewBtn" type="button">5 ta savol tayyorlash</button>
+          <div class="smart-output plan-output" id="interviewOutput">Suhbat savollari shu yerda chiqadi.</div>
+        </article>
+
+        <article class="smart-card">
+          <div class="smart-card-head">
+            <span class="smart-icon">🏢</span>
+            <div>
+              <h3>Kompaniya muhiti radari</h3>
+              <p>Ish beruvchini tekshirish uchun ehtiyotkorlik ro‘yxati.</p>
+            </div>
+          </div>
+
+          <label class="smart-label">Kompaniya nomi
+            <input id="companyName" placeholder="Kompaniya nomini kiriting">
+          </label>
+
+          <button class="smart-btn" id="companyCheckBtn" type="button">Tekshirish ro‘yxatini ko‘rsatish</button>
+          <div class="smart-output plan-output" id="companyOutput">Kompaniya haqida mustaqil tekshiruv uchun savollar shu yerda.</div>
+          <small class="smart-note">IshTop kompaniyalarning ichki reytingi yoki anonim sharhlarini hozircha yig‘maydi.</small>
+        </article>
+
+        <article class="smart-card smart-wide">
+          <div class="smart-card-head">
+            <span class="smart-icon">⚡</span>
+            <div>
+              <h3>Aqlli filtrlar va yangi ish ogohlantirishi</h3>
+              <p>O‘zingizga mos ish turini belgilang. Demo natijalar namunaviy vakansiyalar bilan ishlaydi.</p>
+            </div>
+          </div>
+
+          <div class="smart-form-grid">
+            <label>Qidiruv kasbi
+              <input id="filterRole" placeholder="Masalan: dasturchi">
+            </label>
+
+            <label>Hudud
+              <select id="filterRegion">
+                <option value="">Barcha hududlar</option>
+                <option>Toshkent shahri</option>
+                <option>Samarqand</option>
+                <option>Buxoro</option>
+                <option>Farg‘ona</option>
+              </select>
+            </label>
+
+            <label>Ish turi
+              <select id="filterType">
+                <option value="">Barchasi</option>
+                <option>Masofaviy</option>
+                <option>To‘liq stavka</option>
+                <option>Yarim stavka</option>
+              </select>
+            </label>
+
+            <label>Minimal oylik (mln so‘m)
+              <input id="filterSalary" type="number" min="0" placeholder="Masalan: 5">
+            </label>
+          </div>
+
+          <label class="smart-check">
+            <input type="checkbox" id="filterNoEnglish">
+            Ingliz tili shart bo‘lmagan ishlar
+          </label>
+
+          <div class="smart-actions">
+            <button class="smart-btn" id="applySmartFilter" type="button">Filtrni qo‘llash</button>
+            <button class="smart-btn secondary" id="notifyBtn" type="button">Ogohlantirishni yoqish</button>
+          </div>
+
+          <div class="smart-output" id="filterOutput">Filtrlarni tanlab, mos namunaviy vakansiyalarni ko‘ring.</div>
+          <small class="smart-note">Telegram xabarnomasi uchun server va Telegram bot ulanishi kerak; bu demo brauzer ichida ishlaydi.</small>
+        </article>
+
+      </div>
+
+      <div class="pro-banner">
+        <div>
+          <span class="kicker">ISHTOP PRO</span>
+          <h3>Keyingi bosqich — tezroq va aniqroq ish qidirish</h3>
+          <p>Bepul: asosiy qidiruv va rezyume vositalari. PRO konsepsiyasi: cheksiz AI CV, tezkor ogohlantirishlar va suhbat tayyorgarligi. Ish beruvchilar uchun: mos nomzodlar va ajratilgan vakansiya.</p>
+        </div>
+        <span class="pro-tag">PRO · DEMO</span>
+      </div>
+    </section>
+
+  </main>
+
+  <section class="employer-view wrap" id="employerView" hidden>
+    <div class="employer-heading">
+      <span class="kicker">ISH BERUVCHI PANELI</span>
+      <h1>Xush kelibsiz!</h1>
+      <p id="employerWelcome"></p>
+    </div>
+
+    <div class="employer-info">
+      <h2>Vakansiya joylashtirish platformalari</h2>
+      <p>Quyidagi saytlarga o‘tib, kompaniyangiz uchun ish e’lonini joylashtirishingiz mumkin.</p>
+    </div>
+
+    <div class="employer-platforms">
+      <a href="https://hh.uz/employer" target="_blank" rel="noopener noreferrer">
+        <b>HeadHunter</b><span>Vakansiya joylashtirish ↗</span>
+      </a>
+      <a href="https://www.olx.uz/" target="_blank" rel="noopener noreferrer">
+        <b>OLX Uzbekistan</b><span>E’lon joylashtirish ↗</span>
+      </a>
+      <a href="https://ish.mehnat.uz/" target="_blank" rel="noopener noreferrer">
+        <b>Milliy vakansiyalar</b><span>Platformani ochish ↗</span>
+      </a>
+      <a href="https://ishkop.uz/" target="_blank" rel="noopener noreferrer">
+        <b>Ishkop</b><span>Platformani ochish ↗</span>
+      </a>
+    </div>
+
+    <p class="employer-note">
+      Eslatma: vakansiyalar ushbu tashqi platformalarning o‘zida joylashtiriladi. IshTop hozircha
+      ularni boshqaruvchi rasmiy ish beruvchi kabinetiga ulanmagan.
+    </p>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <a class="brand footer-brand" href="#home">
+        <span class="brand-mark">IT</span>
+        <span>IshTop<span class="brand-dot">.uz</span><small>Yangi imkoniyatlar sari</small></span>
+      </a>
+
+      <p>© <span id="year"></span> IshTop.uz — O‘zbekistonda ish topish platformasi.</p>
+      <a href="#home">Yuqoriga ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="authModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeAuthModal" type="button" aria-label="Yopish">×</button>
+
+      <div class="modal-brand">
+        <span class="brand-mark">IT</span>
+        <b>IshTop<span class="brand-dot">.uz</span></b>
+      </div>
+
+      <h2 id="authModalTitle">Xush kelibsiz!</h2>
+      <p id="authModalSubtitle">Hisobingizga kiring yoki yangi hisob yarating.</p>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="active">Kirish</button>
+        <button type="button" id="tabRegister">Ro‘yxatdan o‘tish</button>
+      </div>
+
+      <form id="loginForm">
+        <label>Email yoki telefon
+          <input id="loginEmail" type="text" required autocomplete="username" placeholder="Email yoki telefon">
+        </label>
+
+        <label>Parol
+          <span class="password-wrap">
+            <input id="loginPassword" type="password" required autocomplete="current-password" placeholder="Parolingiz">
+            <button type="button" class="toggle-pass" data-target="loginPassword">👁</button>
+          </span>
+        </label>
+
+        <p class="form-error" id="loginError" hidden></p>
+        <button class="auth-submit" type="submit">Kirish</button>
+
+        <p class="form-switch">
+          Hisobingiz yo‘qmi?
+          <button type="button" id="switchToRegisterLink">Ro‘yxatdan o‘ting</button>
+        </p>
+      </form>
+
+      <form id="registerForm" hidden>
+        <label>Ism va familiya
+          <input id="regName" type="text" required placeholder="Ismingiz">
+        </label>
+
+        <label>Email yoki telefon
+          <input id="regContact" type="text" required autocomplete="username" placeholder="Email yoki telefon">
+        </label>
+
+        <label>Hisob turi
+          <select id="regRole" required>
+            <option value="Ish izlovchi">Ish izlovchi</option>
+            <option value="Ish beruvchi">Ish beruvchi</option>
+          </select>
+        </label>
+
+        <div id="employerFields" hidden>
+          <label>Kompaniya nomi
+            <input id="regCompany" type="text" placeholder="Kompaniya nomi">
+          </label>
+
+          <label>Lavozimingiz
+            <input id="regPosition" type="text" placeholder="Masalan: HR menejer">
+          </label>
+        </div>
+
+        <label>Parol
+          <span class="password-wrap">
+            <input id="regPassword" type="password" required minlength="6" autocomplete="new-password" placeholder="Kamida 6 ta belgi">
+            <button type="button" class="toggle-pass" data-target="regPassword">👁</button>
+          </span>
+        </label>
+
+        <p class="form-error" id="registerError" hidden></p>
+        <button class="auth-submit" type="submit">Hisob yaratish</button>
+      </form>
+
+      <p class="demo-warning">
+        Demo versiya: hisob ma’lumotlari faqat shu brauzerda saqlanadi. Haqiqiy sayt uchun xavfsiz server kerak.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,1106 @@
+/* =========================
+   ISHTOP.UZ — JAVASCRIPT
+========================= */
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+
+const toast = $("#toast");
+
+function showToast(message) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(showToast.timer);
+
+  showToast.timer = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2800);
+}
+
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/ʻ|’|‘|`/g, "'")
+    .trim();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
+
+/* =========================
+   1. ISH QIDIRISH MANBALARI
+========================= */
+
+const SOURCES = {
+  hh: {
+    name: "HeadHunter",
+    logo: "hh",
+    cls: "hh",
+    search: (query) =>
+      `https://hh.uz/search/vacancy/?text=${encodeURIComponent(query)}`
+  },
+
+  olx: {
+    name: "OLX Ish",
+    logo: "OLX",
+    cls: "olx",
+    search: (query) =>
+      `https://www.olx.uz/rabota/q-${encodeURIComponent(query)}/`
+  },
+
+  national: {
+    name: "Milliy vakansiyalar bazasi",
+    logo: "ish",
+    cls: "national",
+    search: () => "https://ish.mehnat.uz/"
+  },
+
+  ishkop: {
+    name: "Ishkop",
+    logo: "IK",
+    cls: "ishkop",
+    search: (query) =>
+      `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishkop.uz")}`
+  },
+
+  ishbor: {
+    name: "Ishbor",
+    logo: "IB",
+    cls: "ishbor",
+    search: (query) =>
+      `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishbor.uz")}`
+  }
+};
+
+/* =========================
+   2. NAMUNAVIY VAKANSIYALAR
+========================= */
+
+// Bular haqiqiy jonli vakansiyalar emas.
+// Haqiqiy vakansiyalar uchun tashqi platformalarga o'ting.
+
+const SAMPLE_JOBS = [
+  {
+    title: "Frontend dasturchi",
+    company: "IT Solutions",
+    region: "Toshkent shahri",
+    type: "To‘liq stavka",
+    salary: "8–12 mln so‘m",
+    source: "hh"
+  },
+  {
+    title: "SMM mutaxassisi",
+    company: "Digital Group",
+    region: "Samarqand",
+    type: "To‘liq stavka",
+    salary: "5–8 mln so‘m",
+    source: "olx"
+  },
+  {
+    title: "Buxgalter",
+    company: "Finance Plus",
+    region: "Buxoro",
+    type: "To‘liq stavka",
+    salary: "6–9 mln so‘m",
+    source: "hh"
+  },
+  {
+    title: "Savdo menejeri",
+    company: "Market Center",
+    region: "Andijon",
+    type: "To‘liq stavka",
+    salary: "4–7 mln so‘m",
+    source: "olx"
+  },
+  {
+    title: "Operator",
+    company: "Call Center",
+    region: "Toshkent shahri",
+    type: "Yarim stavka",
+    salary: "3–5 mln so‘m",
+    source: "ishkop"
+  },
+  {
+    title: "Grafik dizayner",
+    company: "Creative Studio",
+    region: "Farg‘ona",
+    type: "Masofaviy",
+    salary: "5–8 mln so‘m",
+    source: "ishbor"
+  },
+  {
+    title: "O‘qituvchi",
+    company: "Education Center",
+    region: "Namangan",
+    type: "To‘liq stavka",
+    salary: "4–6 mln so‘m",
+    source: "national"
+  },
+  {
+    title: "Logistika menejeri",
+    company: "Transport Service",
+    region: "Toshkent viloyati",
+    type: "To‘liq stavka",
+    salary: "7–10 mln so‘m",
+    source: "hh"
+  }
+];
+
+/* =========================
+   3. QIDIRUV FUNKSIYASI
+========================= */
+
+function searchJobs(query, region) {
+  const grid = $("#resultsGrid");
+  const intro = $("#resultsIntro");
+
+  if (!grid || !intro) return;
+
+  const q = normalize(query);
+  const r = normalize(region);
+
+  const filtered = SAMPLE_JOBS.filter(job => {
+    const jobText = normalize(
+      job.title + " " + job.company + " " + job.region
+    );
+
+    const matchesQuery = !q || jobText.includes(q);
+    const matchesRegion = !r || normalize(job.region).includes(r);
+
+    return matchesQuery && matchesRegion;
+  });
+
+  intro.innerHTML = `
+    <span class="results-symbol">✓</span>
+    <div>
+      <b>“${escapeHTML(query || "Barcha ishlar")}” bo‘yicha qidiruv</b>
+      <small>
+        ${escapeHTML(region || "Barcha hududlar")} ·
+        ${filtered.length} ta namunaviy natija
+      </small>
+    </div>
+  `;
+
+  grid.innerHTML = "";
+
+  // Namunaviy vakansiyalar
+  filtered.forEach(job => {
+    const source = SOURCES[job.source];
+
+    const card = document.createElement("article");
+    card.className = "job-card";
+
+    card.innerHTML = `
+      <div class="job-top">
+        <div class="job-source">
+          <span class="source-logo ${source.cls}">
+            ${source.logo}
+          </span>
+          <span>${source.name}</span>
+        </div>
+
+        <span class="job-badge">NAMUNA</span>
+      </div>
+
+      <h3>${escapeHTML(job.title)}</h3>
+
+      <div class="job-company">
+        ${escapeHTML(job.company)}
+      </div>
+
+      <div class="job-details">
+        <span>⌖ ${escapeHTML(job.region)}</span>
+        <span>◷ ${escapeHTML(job.type)}</span>
+      </div>
+
+      <div class="job-salary">
+        ${escapeHTML(job.salary)}
+        <small>/ oy (namunaviy)</small>
+      </div>
+
+      <div class="job-actions">
+        <small>Namunaviy ma’lumot</small>
+        <a href="${source.search(query || job.title)}"
+           target="_blank"
+           rel="noopener noreferrer">
+          Manbada ko‘rish ↗
+        </a>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  // Tashqi platformalardagi qidiruv havolalari
+  Object.entries(SOURCES).forEach(([key, source]) => {
+    const link = document.createElement("a");
+
+    link.className = "job-card platform-result";
+    link.href = source.search(query || "vakansiyalar");
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.innerHTML = `
+      <div class="job-top">
+        <div class="job-source">
+          <span class="source-logo ${source.cls}">
+            ${source.logo}
+          </span>
+          <span>${source.name}</span>
+        </div>
+
+        <span class="job-badge">TASHQI SAYT</span>
+      </div>
+
+      <h3>${escapeHTML(query || "Barcha vakansiyalar")}</h3>
+
+      <div class="job-company">
+        ${escapeHTML(region || "Barcha hududlar")} bo‘yicha qidiruv
+      </div>
+
+      <div class="job-actions">
+        <small>Asl e’lonni saytda tekshiring</small>
+        <strong>Qidiruvni ochish ↗</strong>
+      </div>
+    `;
+
+    grid.appendChild(link);
+  });
+
+  $("#jobs").scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// Qidiruv formasi
+$("#searchForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const query = $("#jobQuery").value.trim();
+  const region = $("#regionSelect").value;
+
+  if (!query && !region) {
+    showToast("Kasb yoki hududni kiriting.");
+    $("#jobQuery").focus();
+    return;
+  }
+
+  searchJobs(query, region);
+});
+
+// Ommabop kasblar va kategoriyalar
+$$("[data-query]").forEach(button => {
+  button.addEventListener("click", () => {
+    const query = button.dataset.query;
+
+    $("#jobQuery").value = query;
+
+    searchJobs(
+      query,
+      $("#regionSelect").value
+    );
+  });
+});
+
+// Hudud tanlash
+$$(".region-card").forEach(card => {
+  card.addEventListener("click", () => {
+    $$(".region-card").forEach(item => {
+      item.classList.remove("selected");
+    });
+
+    card.classList.add("selected");
+
+    const region = card.dataset.region;
+
+    $("#regionSelect").value = region;
+
+    $("#mapLink").href =
+      `https://www.google.com/maps/search/jobs+in+${encodeURIComponent(region + ", Uzbekistan")}/`;
+
+    searchJobs($("#jobQuery").value, region);
+  });
+});
+
+/* =========================
+   4. MOBIL MENYU
+========================= */
+
+$("#mobileMenu").addEventListener("click", () => {
+  const nav = $("#mainNav");
+
+  nav.classList.toggle("open");
+
+  $("#mobileMenu").setAttribute(
+    "aria-expanded",
+    nav.classList.contains("open") ? "true" : "false"
+  );
+});
+
+$$("#mainNav a").forEach(link => {
+  link.addEventListener("click", () => {
+    $("#mainNav").classList.remove("open");
+    $("#mobileMenu").setAttribute("aria-expanded", "false");
+  });
+});
+
+/* =========================
+   5. KUNDUZGI / TUNGI REJIM
+========================= */
+
+const themeToggle = $("#themeToggle");
+const savedTheme = localStorage.getItem("ishtop_theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+function updateThemeButton() {
+  if (!themeToggle) return;
+
+  const dark = document.body.classList.contains("dark-mode");
+
+  themeToggle.textContent = dark ? "☀️" : "🌙";
+  themeToggle.title = dark ? "Kunduzgi rejim" : "Tungi rejim";
+}
+
+updateThemeButton();
+
+themeToggle.addEventListener("click", () => {
+  document.body.classList.toggle("dark-mode");
+
+  const dark = document.body.classList.contains("dark-mode");
+
+  localStorage.setItem(
+    "ishtop_theme",
+    dark ? "dark" : "light"
+  );
+
+  updateThemeButton();
+
+  showToast(
+    dark ? "Tungi rejim yoqildi." : "Kunduzgi rejim yoqildi."
+  );
+});
+
+/* =========================
+   6. MANBALARNI SAQLASH
+========================= */
+
+const SAVED_KEY = "ishtop_saved_sources_v2";
+
+function getSavedSources() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+$$(".source-card").forEach(card => {
+  const key = card.dataset.source;
+
+  const button = document.createElement("button");
+
+  button.type = "button";
+  button.className = "save-source";
+
+  function updateSaveButton() {
+    const saved = getSavedSources().includes(key);
+
+    button.textContent = saved
+      ? "♥ Saqlangan"
+      : "♡ Saqlash";
+  }
+
+  button.style.cssText = `
+    border:0;
+    background:transparent;
+    color:#07864f;
+    font-size:10px;
+    font-weight:800;
+    padding-top:10px;
+    text-align:left;
+  `;
+
+  updateSaveButton();
+
+  button.addEventListener("click", () => {
+    let saved = getSavedSources();
+
+    if (saved.includes(key)) {
+      saved = saved.filter(item => item !== key);
+      showToast("Manba saqlanganlardan olindi.");
+    } else {
+      saved.push(key);
+      showToast("Manba saqlandi.");
+    }
+
+    localStorage.setItem(SAVED_KEY, JSON.stringify(saved));
+
+    updateSaveButton();
+  });
+
+  card.appendChild(button);
+});
+
+/* =========================
+   7. LOGIN VA REGISTRATSIYA
+========================= */
+
+// Bu faqat demo hisob tizimi.
+// Haqiqiy sayt uchun xavfsiz backend kerak.
+
+const USERS_KEY = "ishtop_users_demo_v2";
+const SESSION_KEY = "ishtop_session_demo_v2";
+
+const modal = $("#authModal");
+const loginForm = $("#loginForm");
+const registerForm = $("#registerForm");
+const roleSelect = $("#regRole");
+
+function getUsers() {
+  try {
+    return JSON.parse(localStorage.getItem(USERS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+function getCurrentUser() {
+  try {
+    return JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+  } catch {
+    return null;
+  }
+}
+
+function saveSession(user) {
+  if (user) {
+    localStorage.setItem(SESSION_KEY, JSON.stringify(user));
+  } else {
+    localStorage.removeItem(SESSION_KEY);
+  }
+
+  renderAccount();
+}
+
+function switchAuthTab(mode) {
+  const isLogin = mode === "login";
+
+  $("#tabLogin").classList.toggle("active", isLogin);
+  $("#tabRegister").classList.toggle("active", !isLogin);
+
+  loginForm.hidden = !isLogin;
+  registerForm.hidden = isLogin;
+
+  $("#authModalTitle").textContent =
+    isLogin ? "Xush kelibsiz!" : "Yangi hisob yarating";
+
+  $("#authModalSubtitle").textContent =
+    isLogin
+      ? "Hisobingizga kiring."
+      : "Ish izlovchi yoki ish beruvchi sifatida ro‘yxatdan o‘ting.";
+
+  $("#loginError").hidden = true;
+  $("#registerError").hidden = true;
+}
+
+function openAuthModal(mode) {
+  switchAuthTab(mode);
+
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+}
+
+function closeAuthModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+// Kirish / ro‘yxatdan o‘tish tugmalari
+function bindAuthButtons() {
+  $$("[data-auth]").forEach(button => {
+    button.addEventListener("click", () => {
+      openAuthModal(button.dataset.auth);
+    });
+  });
+}
+
+bindAuthButtons();
+
+$("#tabLogin").addEventListener("click", () => {
+  switchAuthTab("login");
+});
+
+$("#tabRegister").addEventListener("click", () => {
+  switchAuthTab("register");
+});
+
+$("#switchToRegisterLink").addEventListener("click", () => {
+  switchAuthTab("register");
+});
+
+$("#closeAuthModal").addEventListener("click", closeAuthModal);
+
+modal.addEventListener("click", event => {
+  if (event.target === modal) {
+    closeAuthModal();
+  }
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") {
+    closeAuthModal();
+  }
+});
+
+// Ish beruvchi tanlanganda kompaniya maydonlari
+roleSelect.addEventListener("change", () => {
+  const isEmployer = roleSelect.value === "Ish beruvchi";
+
+  $("#employerFields").hidden = !isEmployer;
+  $("#regCompany").required = isEmployer;
+});
+
+// Parolni ko‘rsatish / yashirish
+$$(".toggle-pass").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.target);
+
+    input.type =
+      input.type === "password" ? "text" : "password";
+
+    button.textContent =
+      input.type === "password" ? "👁" : "🙈";
+  });
+});
+
+// Ro‘yxatdan o‘tish
+registerForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const error = $("#registerError");
+  error.hidden = true;
+
+  const name = $("#regName").value.trim();
+  const contact = $("#regContact").value.trim().toLowerCase();
+  const role = roleSelect.value;
+  const password = $("#regPassword").value;
+  const company = $("#regCompany").value.trim();
+  const position = $("#regPosition").value.trim();
+
+  if (password.length < 6) {
+    error.textContent = "Parol kamida 6 ta belgidan iborat bo‘lsin.";
+    error.hidden = false;
+    return;
+  }
+
+  if (role === "Ish beruvchi" && !company) {
+    error.textContent = "Kompaniya nomini kiriting.";
+    error.hidden = false;
+    return;
+  }
+
+  const users = getUsers();
+
+  if (users.some(user => user.contact === contact)) {
+    error.textContent = "Bu email yoki telefon avval ro‘yxatdan o‘tgan.";
+    error.hidden = false;
+    return;
+  }
+
+  const user = {
+    id: Date.now(),
+    name,
+    contact,
+    role,
+    password,
+    company,
+    position
+  };
+
+  users.push(user);
+
+  localStorage.setItem(USERS_KEY, JSON.stringify(users));
+
+  saveSession({
+    id: user.id,
+    name,
+    contact,
+    role,
+    company,
+    position
+  });
+
+  registerForm.reset();
+  $("#employerFields").hidden = true;
+
+  closeAuthModal();
+  showToast("Hisob yaratildi. Xush kelibsiz!");
+});
+
+// Hisobga kirish
+loginForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  const error = $("#loginError");
+  error.hidden = true;
+
+  const contact = $("#loginEmail").value.trim().toLowerCase();
+  const password = $("#loginPassword").value;
+
+  const user = getUsers().find(item =>
+    item.contact === contact &&
+    item.password === password
+  );
+
+  if (!user) {
+    error.textContent = "Email/telefon yoki parol noto‘g‘ri.";
+    error.hidden = false;
+    return;
+  }
+
+  saveSession({
+    id: user.id,
+    name: user.name,
+    contact: user.contact,
+    role: user.role,
+    company: user.company,
+    position: user.position
+  });
+
+  loginForm.reset();
+  closeAuthModal();
+
+  showToast("Hisobga muvaffaqiyatli kirdingiz.");
+});
+
+// Foydalanuvchi paneli
+function renderAccount() {
+  const user = getCurrentUser();
+
+  const area = $("#authNavArea");
+  const employerView = $("#employerView");
+  const main = document.querySelector("main");
+
+  if (!user) {
+    area.innerHTML = `
+      <button class="auth-btn ghost" type="button" data-auth="login">
+        Kirish
+      </button>
+
+      <button class="auth-btn primary" type="button" data-auth="register">
+        Ro‘yxatdan o‘tish
+      </button>
+    `;
+
+    employerView.hidden = true;
+    main.hidden = false;
+
+    bindAuthButtons();
+    return;
+  }
+
+  const initials = user.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map(part => part[0])
+    .join("")
+    .toUpperCase();
+
+  area.innerHTML = `
+    <div class="user-chip">
+      <span class="user-avatar">${escapeHTML(initials)}</span>
+
+      <span class="user-meta">
+        <b>${escapeHTML(user.name)}</b>
+        <small>${escapeHTML(user.role)}</small>
+      </span>
+
+      <button class="logout-btn" id="logoutBtn" type="button">
+        Chiqish
+      </button>
+    </div>
+  `;
+
+  if (user.role === "Ish beruvchi") {
+    main.hidden = true;
+    employerView.hidden = false;
+
+    $("#employerWelcome").textContent =
+      `${user.company || user.name} — ${user.position || "Ish beruvchi"}. Vakansiya joylashtirish uchun platformani tanlang.`;
+  } else {
+    main.hidden = false;
+    employerView.hidden = true;
+  }
+
+  $("#logoutBtn").addEventListener("click", () => {
+    saveSession(null);
+
+    showToast("Hisobdan chiqdingiz.");
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+  });
+}
+
+renderAccount();
+
+/* =========================
+   8. FOOTER YILI
+========================= */
+
+$("#year").textContent = new Date().getFullYear();
+
+/* =========================
+   9. SMART CV GENERATOR
+========================= */
+
+const byId = id => document.getElementById(id);
+
+const readValue = id =>
+  String(byId(id)?.value || "").trim();
+
+const setOutput = (id, value) => {
+  const element = byId(id);
+
+  if (element) {
+    element.textContent = value;
+  }
+};
+
+// CV yaratish
+byId("buildCvBtn").addEventListener("click", () => {
+  const name = readValue("cvName");
+  const role = readValue("cvRole");
+  const skills = readValue("cvSkills");
+  const experience = readValue("cvExperience");
+  const education = readValue("cvEducation");
+
+  if (!name || !role || !skills) {
+    showToast("Ism, kasb va ko‘nikmalarni kiriting.");
+    return;
+  }
+
+  const skillList = skills
+    .split(/[,;]+/)
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  const result = `
+REZYUME
+
+Ism-familiya: ${name}
+
+Maqsadli lavozim: ${role}
+
+ASOSIY KO‘NIKMALAR:
+${skillList.map((skill, index) => `${index + 1}. ${skill}`).join("\n")}
+
+TAJRIBA:
+${experience || "Ma’lumot kiritilmagan"}
+
+TA’LIM VA QO‘SHIMCHA MA’LUMOT:
+${education || "Ma’lumot kiritilmagan"}
+
+
+MOTIVATSION XAT
+
+Assalomu alaykum!
+
+Men ${role} lavozimiga qiziqish bildirmoqchiman.
+
+Menda quyidagi ko‘nikmalar mavjud:
+${skillList.join(", ")}.
+
+${experience ? "Tajribam: " + experience : ""}
+
+Jamoangizga o‘z hissamni qo‘shishga tayyorman.
+Suhbatda o‘z bilim va ko‘nikmalarim haqida batafsil aytib berishdan mamnun bo‘laman.
+
+Hurmat bilan,
+${name}
+`;
+
+  setOutput("cvOutput", result);
+
+  showToast("CV va motivatsion xat tayyorlandi.");
+});
+
+// CV nusxalash
+byId("copyCvBtn").addEventListener("click", async () => {
+  const text = byId("cvOutput").textContent;
+
+  if (text.startsWith("Tayyorlangan")) {
+    showToast("Avval CV yarating.");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("CV nusxalandi.");
+  } catch {
+    showToast("Matnni belgilang va nusxalang.");
+  }
+});
+
+/* =========================
+   10. MOSLIK VA MAOSH
+========================= */
+
+byId("matchBtn").addEventListener("click", () => {
+  const role = readValue("matchRole");
+  const skills = readValue("matchSkills");
+  const level = readValue("matchLevel");
+  const region = readValue("matchRegion");
+
+  if (!role || !skills) {
+    showToast("Kasb va ko‘nikmalarni kiriting.");
+    return;
+  }
+
+  const skillList = skills
+    .split(/[,;]+/)
+    .map(item => item.trim())
+    .filter(Boolean);
+
+  let score = 45 + skillList.length * 9;
+
+  if (level === "Middle") score += 7;
+  if (level === "Senior") score += 12;
+
+  score = Math.min(score, 96);
+
+  let salary;
+
+  if (level === "Junior") {
+    salary = [3, 6];
+  } else if (level === "Middle") {
+    salary = [6, 12];
+  } else {
+    salary = [10, 20];
+  }
+
+  let multiplier = 1;
+
+  if (region === "Masofaviy") {
+    multiplier = 1.05;
+  } else if (region === "Boshqa hudud") {
+    multiplier = 0.88;
+  }
+
+  const low = (salary[0] * multiplier).toFixed(1);
+  const high = (salary[1] * multiplier).toFixed(1);
+
+  setOutput(
+    "matchOutput",
+    `Taxminiy moslik: ${score}%
+
+Lavozim: ${role}
+Tajriba: ${level}
+Hudud: ${region}
+
+Taxminiy maosh diapazoni:
+${low}–${high} mln so‘m / oy
+
+Tavsiyalar:
+• Vakansiya talablarini diqqat bilan o‘qing.
+• Yetishmayotgan ko‘nikmalarni o‘rganing.
+• CVga haqiqiy loyihalaringizni kiriting.
+• Tajribangizni misollar bilan ko‘rsating.
+
+Eslatma: bu faqat demo hisob-kitob. Haqiqiy maosh ish beruvchi va vakansiyaga bog‘liq.`
+  );
+});
+
+/* =========================
+   11. 14 KUNLIK O‘QUV REJASI
+========================= */
+
+byId("gapBtn").addEventListener("click", () => {
+  const skill = readValue("gapSkill");
+  const role = readValue("gapRole");
+
+  if (!skill) {
+    showToast("O‘rganmoqchi bo‘lgan ko‘nikmani kiriting.");
+    return;
+  }
+
+  const tasks = [
+    `${skill} nima ekanini va qayerda ishlatilishini o‘rganing.`,
+    "Asosiy atamalar va muhit bilan tanishing.",
+    "Boshlang‘ich darsni ko‘rib, oddiy mashq bajaring.",
+    "Eng muhim funksiyalarni amalda sinang.",
+    "Kichik topshiriqni mustaqil bajaring.",
+    "Bepul rasmiy hujjat yoki qo‘llanmadan foydalaning.",
+    "O‘rganganlaringizni takrorlang va xatolarni yozing.",
+    `${skill} bo‘yicha kichik loyiha boshlang.`,
+    "Loyihaga yana bitta foydali imkoniyat qo‘shing.",
+    "Natijani tekshiring va kamchiliklarni tuzating.",
+    "Loyihani tartibga keltirib, izoh yozing.",
+    "Ish e’lonlaridagi talablar bilan bilimlaringizni solishtiring.",
+    "CVga faqat bajargan ishingizni kiriting.",
+    "O‘rganganlaringizni takrorlang va keyingi reja tuzing."
+  ];
+
+  const plan = tasks
+    .map((task, index) => `${index + 1}-kun:\n${task}`)
+    .join("\n\n");
+
+  setOutput(
+    "gapOutput",
+    `${role || "Tanlangan yo‘nalish"} uchun ${skill} bo‘yicha 14 kunlik reja:\n\n${plan}\n\nTavsiya: har kuni o‘rgangan narsangizni amalda sinab ko‘ring.`
+  );
+});
+
+/* =========================
+   12. SUHBAT SAVOLLARI
+========================= */
+
+byId("interviewBtn").addEventListener("click", () => {
+  const role = readValue("interviewRole");
+  const needs = readValue("interviewNeeds");
+
+  if (!role) {
+    showToast("Kasb nomini kiriting.");
+    return;
+  }
+
+  const questions = [
+    `${role} lavozimiga nima uchun qiziqyapsiz?`,
+    "O‘zingiz haqingizda qisqacha aytib bering.",
+    `Quyidagi talablar bo‘yicha tajribangiz qanday: ${needs || "vakansiyada ko‘rsatilgan ko‘nikmalar"}?`,
+    "Qiyin vaziyat yoki muammoni qanday hal qilgansiz?",
+    "Jamoada ishlash va yangi narsani o‘rganish uslubingiz qanday?"
+  ];
+
+  const result = questions
+    .map((question, index) => {
+      return `${index + 1}. ${question}\nMaslahat: aniq misol va natijani ayting.`;
+    })
+    .join("\n\n");
+
+  setOutput("interviewOutput", result);
+});
+
+/* =========================
+   13. KOMPANIYANI TEKSHIRISH
+========================= */
+
+byId("companyCheckBtn").addEventListener("click", () => {
+  const company = readValue("companyName");
+
+  if (!company) {
+    showToast("Kompaniya nomini kiriting.");
+    return;
+  }
+
+  const result = `
+${company} uchun tekshiruv ro‘yxati:
+
+✓ Rasmiy sayt va ma’lumotlarini tekshiring.
+
+✓ Vakansiya sanasi va vazifalarini aniqlashtiring.
+
+✓ Maosh, ish vaqti va sinov muddatini so‘rang.
+
+✓ Suhbat bosqichlari haqida ma’lumot oling.
+
+✓ Ishga kirish uchun oldindan pul so‘rashsa, ehtiyot bo‘ling.
+
+✓ Xodimlar sharhlarini mustaqil manbalardan solishtiring.
+
+✓ Ish shartlarini yozma ravishda aniqlashtiring.
+
+Eslatma:
+IshTop ushbu kompaniya haqida tasdiqlangan reyting yoki anonim sharhlarga ega emas.
+`;
+
+  setOutput("companyOutput", result);
+});
+
+/* =========================
+   14. AQILLI FILTRLAR
+========================= */
+
+byId("applySmartFilter").addEventListener("click", () => {
+  const query = normalize(readValue("filterRole"));
+  const region = normalize(readValue("filterRegion"));
+  const type = normalize(readValue("filterType"));
+  const minSalary = Number(readValue("filterSalary") || 0);
+
+  const noEnglish = byId("filterNoEnglish").checked;
+
+  const matches = SAMPLE_JOBS.filter(job => {
+    const title = normalize(job.title + " " + job.company);
+
+    const salaryNumbers = job.salary.match(/[0-9]+/g) || ["0"];
+    const salary = Number(salaryNumbers[0]);
+
+    const matchesQuery = !query || title.includes(query);
+
+    const matchesRegion =
+      !region || normalize(job.region).includes(region);
+
+    const matchesType =
+      !type || normalize(job.type) === type;
+
+    const matchesSalary = salary >= minSalary;
+
+    return (
+      matchesQuery &&
+      matchesRegion &&
+      matchesType &&
+      matchesSalary
+    );
+  });
+
+  const lines = matches.map(job => {
+    return `• ${job.title} — ${job.region} — ${job.type} — ${job.salary}`;
+  });
+
+  setOutput(
+    "filterOutput",
+    `${matches.length} ta mos namunaviy vakansiya:
+
+${lines.join("\n") || "Mos namuna topilmadi. Filtrlarni o‘zgartiring."}
+
+${noEnglish
+  ? "Ingliz tili talabi namunaviy ma’lumotlarda belgilanmagan."
+  : ""}
+
+Eslatma: bular demo ma’lumotlar. Haqiqiy e’lon va til talablarini manba saytida tekshiring.`
+  );
+});
+
+/* =========================
+   15. TELEGRAM OGOHLANTIRISH
+========================= */
+
+byId("notifyBtn").addEventListener("click", () => {
+  showToast(
+    "Telegram botni ulash uchun backend va bot sozlamalari kerak."
+  );
+
+  const current = byId("filterOutput").textContent;
+
+  setOutput(
+    "filterOutput",
+    current +
+    "\n\nOgohlantirish: demo rejimida yoqildi. Hozircha Telegram xabari yuborilmaydi."
+  );
+});
