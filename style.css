@@ -2513,3 +2513,119 @@ body.dark-mode .art-icon.violet { color: #c9bcff; }
   .career-emoji, .smart-icon, .field-icon, .results-symbol, .art-icon,
   .stat > span, .region-card > span, .map-pin, .source-logo { transition: none; }
 }
+
+
+/* Interaction fix: keep clickable cards fully visible; raised tactile buttons */
+.career-card,
+.region-card,
+.source-card,
+.smart-card,
+.guide-card,
+.job-card,
+.search-submit,
+.auth-btn,
+.smart-btn,
+.auth-submit,
+.popular button,
+.theme-toggle,
+.mobile-menu {
+  position: relative;
+  isolation: isolate;
+}
+.career-card,
+.region-card,
+.source-card,
+.smart-card,
+.guide-card,
+.job-card {
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+  overflow: visible;
+}
+.career-card:hover,
+.source-card:hover,
+.smart-card:hover,
+.guide-card:hover,
+.region-card:hover,
+.job-card:hover {
+  transform: translate3d(0, -4px, 0) !important;
+}
+.career-card:active,
+.source-card:active,
+.smart-card:active,
+.guide-card:active,
+.region-card:active,
+.job-card:active {
+  transform: translate3d(0, -1px, 0) scale(.995) !important;
+}
+.career-card .career-emoji,
+.region-card > span,
+.smart-icon,
+.source-logo,
+.art-icon,
+.field-icon,
+.results-symbol,
+.map-pin,
+.stat > span {
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+}
+.career-card:hover .career-emoji,
+.region-card:hover > span {
+  transform: translateY(-3px) !important;
+}
+.search-submit,
+.auth-btn,
+.smart-btn,
+.auth-submit,
+.theme-toggle,
+.popular button,
+.mobile-menu {
+  border: 1px solid rgba(255,255,255,.25);
+  box-shadow:
+    0 5px 0 rgba(0,0,0,.12),
+    0 9px 18px rgba(5,70,39,.16),
+    inset 0 1px 0 rgba(255,255,255,.34);
+  transform: translateY(0);
+  transition: transform .16s ease, box-shadow .16s ease, filter .16s ease;
+}
+.search-submit:hover,
+.auth-btn:hover,
+.smart-btn:hover,
+.auth-submit:hover,
+.theme-toggle:hover,
+.popular button:hover,
+.mobile-menu:hover {
+  transform: translateY(-2px) !important;
+  box-shadow:
+    0 7px 0 rgba(0,0,0,.10),
+    0 13px 22px rgba(5,70,39,.20),
+    inset 0 1px 0 rgba(255,255,255,.4);
+}
+.search-submit:active,
+.auth-btn:active,
+.smart-btn:active,
+.auth-submit:active,
+.theme-toggle:active,
+.popular button:active,
+.mobile-menu:active {
+  transform: translateY(2px) !important;
+  box-shadow:
+    0 1px 0 rgba(0,0,0,.12),
+    0 3px 7px rgba(5,70,39,.12),
+    inset 0 2px 4px rgba(0,0,0,.08);
+}
+.career-card:focus-visible,
+.region-card:focus-visible,
+.source-card:focus-visible,
+.smart-btn:focus-visible,
+.search-submit:focus-visible,
+.auth-btn:focus-visible {
+  outline-offset: 4px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .career-card, .region-card, .source-card, .smart-card, .guide-card, .job-card,
+  .search-submit, .auth-btn, .smart-btn, .auth-submit, .theme-toggle {
+    transition: none !important;
+  }
+}
