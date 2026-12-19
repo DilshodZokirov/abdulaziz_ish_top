@@ -2329,3 +2329,70 @@ body.dark-mode .float-pill {
   .hero-panel-art { animation: none !important; }
   .art-window { transform: none !important; }
 }
+
+
+/* IshTop visual refresh: clearly visible 3D surfaces and reliable theme colors */
+body {
+  background: var(--bg, #f7faf8);
+  transition: background .3s ease, color .3s ease;
+}
+.site-header {
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 8px 28px rgba(20,70,40,.06);
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(35,190,119,.22), transparent 32%),
+    radial-gradient(ellipse at 8% 90%, rgba(110,99,220,.10), transparent 28%),
+    linear-gradient(125deg,#fbfffc 0%,#e5f7ec 54%,#f4f0ff 100%);
+}
+.hero-panel-art {
+  animation: ishtop-3d-hover 6s ease-in-out infinite;
+  box-shadow: 0 35px 75px rgba(5,100,59,.24), inset 0 1px 0 rgba(255,255,255,.8);
+  transform-style: preserve-3d;
+}
+.art-window {
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 22px 45px rgba(13,61,36,.18);
+}
+.career-card, .source-card, .smart-card, .guide-card, .region-card, .stat, .job-card {
+  box-shadow: 0 10px 24px rgba(17,66,39,.065), 0 2px 5px rgba(17,66,39,.035);
+}
+.career-card:hover, .source-card:hover, .smart-card:hover, .guide-card:hover, .region-card:hover, .job-card:hover {
+  box-shadow: 0 22px 42px rgba(17,66,39,.14);
+}
+body.dark-mode {
+  background:
+    radial-gradient(ellipse at 12% 6%, rgba(25,160,96,.13), transparent 32%),
+    radial-gradient(ellipse at 88% 24%, rgba(105,95,230,.1), transparent 30%),
+    #0b1510;
+}
+body.dark-mode .smart-card,
+body.dark-mode .guide-card,
+body.dark-mode .source-card,
+body.dark-mode .region-card,
+body.dark-mode .career-card {
+  background: #14231a;
+  color: #e8f5ec;
+  border-color: #2a4133;
+}
+body.dark-mode .smart-card input,
+body.dark-mode .smart-card select,
+body.dark-mode .smart-card textarea,
+body.dark-mode .field-content input,
+body.dark-mode .field-content select {
+  background: #101d15;
+  color: #e8f5ec;
+  border-color: #344c3c;
+}
+body.dark-mode .career-card b,
+body.dark-mode .source-card b,
+body.dark-mode .region-card b,
+body.dark-mode .guide-card h3,
+body.dark-mode .smart-card h3,
+body.dark-mode .results-intro b { color: #e8f5ec; }
+body.dark-mode .topline { background: #071c11; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel-art { animation: none !important; }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
