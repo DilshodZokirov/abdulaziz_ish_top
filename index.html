@@ -651,7 +651,7 @@
 
           <div class="smart-form-grid resume-fields">
             <label>Ism-familiya<input id="cvName" required placeholder="Masalan: Ali Valiyev"></label>
-            <label>Kasb / lavozim<input id="cvRole" required placeholder="Masalan: Frontend dasturchi"></label>
+            <label>Kasb / lavozim<select id="cvRole" required><option value="">Kasbni tanlang</option><option>Dasturchi</option><option>Frontend dasturchi</option><option>Backend dasturchi</option><option>Mobil dasturchi</option><option>Data analyst</option><option>AI mutaxassisi</option><option>Grafik dizayner</option><option>Marketing mutaxassisi</option><option>SMM mutaxassisi</option><option>Sotuvchi</option><option>Buxgalter</option><option>O‘qituvchi</option><option>Muhandis</option><option>Haydovchi</option><option>Shifokor</option><option>Hamshira</option><option>Oshpaz</option><option>Omborchi</option><option>Operator</option><option>HR menejer</option><option>Loyiha menejeri</option><option>Yurist</option><option>Quruvchi</option><option>Elektrik</option><option>Kassir</option><option>Administrator</option><option>Boshqa</option></select></label>
             <label>Telefon<input id="cvPhone" type="tel" placeholder="+998 90 123 45 67"></label>
             <label>Email<input id="cvEmail" type="email" placeholder="ali@example.com"></label>
             <label>Shahar / manzil<input id="cvLocation" placeholder="Toshkent, O‘zbekiston"></label>
@@ -663,8 +663,13 @@
           <label class="smart-label">Kasbiy profil / maqsad
             <textarea id="cvSummary" rows="3" placeholder="O‘zingiz, kuchli tomonlaringiz va maqsadingiz haqida..."></textarea>
           </label>
-          <label class="smart-label">Ish tajribasi
-            <textarea id="cvExperience" rows="4" placeholder="Lavozim — kompaniya — davr; vazifalar va natijalar..."></textarea>
+          <div class="resume-extra-toolbar"><span>Rezyumeni kengaytiring</span><button class="smart-btn secondary" id="addCvSectionBtn" type="button">＋ Qo‘shimcha bo‘lim qo‘shish</button></div>
+          <div id="cvExtraSections" class="cv-extra-sections" aria-live="polite"></div>
+          <label class="smart-label">Ish tajribasi (yil)
+            <input id="cvExperienceYears" type="number" min="0" max="60" step="1" placeholder="Masalan: 4">
+          </label>
+          <label class="smart-label">Ish tajribasi tafsilotlari
+            <textarea id="cvExperience" rows="4" placeholder="Lavozim — kompaniya — ishlagan yillar; vazifalar va natijalar..."></textarea>
           </label>
           <label class="smart-label">Ta’lim
             <textarea id="cvEducation" rows="3" placeholder="O‘quv muassasasi, yo‘nalish, yillar..."></textarea>
