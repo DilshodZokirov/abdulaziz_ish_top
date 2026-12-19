@@ -2962,3 +2962,19 @@ nav{gap:clamp(12px,1.35vw,22px)}
  .auth-btn,.resume-nav-btn,.admin-mini-btn,.theme-toggle,.language-control{min-height:42px;padding:10px 12px;font-size:12px}
  .search-submit,.smart-btn,.auth-submit,.career-more-btn{min-height:44px;padding:11px 15px}
 }
+
+
+/* Centered admin access dialog instead of browser prompt */
+.admin-code-modal{z-index:12000;position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(2,9,20,.76);backdrop-filter:blur(10px)}
+.admin-code-modal.open{display:flex}
+.admin-code-card{position:relative;width:min(440px,calc(100vw - 32px));padding:34px 30px 30px;background:linear-gradient(155deg,#102b4b,#07172b)!important;border:1px solid rgba(125,180,246,.48);border-radius:24px;color:#eef6ff!important;box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 1px rgba(255,255,255,.08);text-align:left}
+.admin-code-card h2{color:#f1f7ff!important;margin:8px 0 10px;font-size:clamp(22px,4vw,29px)}
+.admin-code-card>p{color:#b9cce4!important;line-height:1.6;margin-bottom:22px}
+.admin-code-icon{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;margin-bottom:18px;background:linear-gradient(145deg,#3b83d9,#143b6b);color:#fff;font-size:26px;box-shadow:0 7px 0 #061326,0 14px 28px #0005}
+.admin-code-card label{display:block;color:#dceaff!important;font-weight:700;margin-bottom:8px}
+.admin-code-card input{display:block;width:100%;box-sizing:border-box;padding:14px 15px;border-radius:12px;background:#061529!important;color:#fff!important;border:1px solid #42658e!important;font-size:16px;outline:none}
+.admin-code-card input:focus{border-color:#82baff!important;box-shadow:0 0 0 3px #4a91eb33}
+.admin-code-card input::placeholder{color:#8fa9c8!important}
+.admin-code-card .auth-submit{width:100%;margin-top:16px;min-height:48px;background:linear-gradient(135deg,#438fff,#174d9b)!important;color:#fff!important;border:1px solid #77b4ff!important;box-shadow:0 5px 0 #09284e}
+.admin-code-error{color:#ffb9c0!important;background:#4a1c2a;border:1px solid #a94b60;border-radius:9px;padding:10px 12px;margin:10px 0 0}
+.admin-code-error[hidden]{display:none}
