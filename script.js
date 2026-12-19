@@ -1146,7 +1146,7 @@ byId("notifyBtn").addEventListener("click", () => {
       "Kompaniya nomi":"Название компании", "Lavozimingiz":"Ваша должность",
       "Ismingiz":"Ваше имя", "Kamida 6 ta belgi":"Не менее 6 символов",
       "Karyera":"Карьера", "Interaktiv demo funksiyalar":"Интерактивные демо-функции",
-      "Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.":"Диапазон зарплаты — демонстрационная оценка, а не реальное предложение или рыночная статистика."
+      "Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.":"Диапазон зарплаты — демонстрационная оценка, а не реальное предложение или рыночная статистика.",
       "Smart AI":"Умный AI", "Barcha vakansiyalar":"Все вакансии",
       "Ish turi":"Тип занятости", "Barchasi":"Все", "Masofaviy":"Удалённо",
       "To‘liq stavka":"Полная занятость", "Yarim stavka":"Частичная занятость",
@@ -1214,7 +1214,7 @@ byId("notifyBtn").addEventListener("click", () => {
       "Kompaniya nomi":"Company name", "Lavozimingiz":"Your position",
       "Ismingiz":"Your name", "Kamida 6 ta belgi":"At least 6 characters",
       "Interaktiv demo funksiyalar":"Interactive demo features",
-      "Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.":"Salary ranges are demo estimates, not real offers or market statistics."
+      "Maosh diapazoni demo taxminidir, real taklif yoki bozor statistikasi emas.":"Salary ranges are demo estimates, not real offers or market statistics.",
       "Smart AI":"Smart AI", "Barcha vakansiyalar":"All jobs",
       "Ish turi":"Job type", "Barchasi":"All", "Masofaviy":"Remote",
       "To‘liq stavka":"Full-time", "Yarim stavka":"Part-time",
