@@ -1073,57 +1073,28 @@ IshTop ushbu kompaniya haqida tasdiqlangan reyting yoki anonim sharhlarga ega em
 ========================= */
 
 byId("applySmartFilter").addEventListener("click", () => {
-  const query = normalize(readValue("filterRole"));
-  const region = normalize(readValue("filterRegion"));
-  const type = normalize(readValue("filterType"));
+  const query = String(readValue("filterRole") || "").trim();
+  const region = String(readValue("filterRegion") || "").trim();
+  const type = String(readValue("filterType") || "").trim();
   const minSalary = Number(readValue("filterSalary") || 0);
-
   const noEnglish = byId("filterNoEnglish").checked;
-
-  const matches = SAMPLE_JOBS.filter(job => {
-    const title = normalize(job.title + " " + job.company);
-
-    const salaryNumbers = job.salary.match(/[0-9]+/g) || ["0"];
-    const salary = Number(salaryNumbers[0]);
-
-    const matchesQuery = !query || title.includes(query);
-
-    const matchesRegion =
-      !region || normalize(job.region).includes(region);
-
-    const matchesType =
-      !type || normalize(job.type) === type;
-
-    const matchesSalary = salary >= minSalary;
-    const matchesLanguage = !noEnglish || job.requiresEnglish === false;
-
-    return (
-      matchesQuery &&
-      matchesRegion &&
-      matchesType &&
-      matchesSalary &&
-      matchesLanguage
-    );
+  const searchText = [query, region].filter(Boolean).join(" ");
+  const output = byId("filterOutput");
+  if (!searchText) {
+    output.textContent = "Kasb yoki hududni kiriting. Tasdiqlanmagan vakansiyalarni IshTop o‘zi to‘qib chiqarmaydi.";
+    return;
+  }
+  const links = ["hh","olx","national","ishkop","ishbor"].map(key => {
+    const source = SOURCES[key];
+    const url = source.search(searchText);
+    return '<a class="job-detail-btn" href="' + escapeHTML(url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHTML(source.name) + ' saytida qidirish ↗</a>';
   });
-
-  const lines = matches.map(job => {
-    return `• ${job.title} — ${job.region} — ${job.type} — ${job.salary}`;
-  });
-
-  setOutput(
-    "filterOutput",
-    `${matches.length} ta mos namunaviy vakansiya:
-
-${lines.join("\n") || "Mos namuna topilmadi. Filtrlarni o‘zgartiring."}
-
-${noEnglish
-  ? "Ingliz tili talabi namunaviy ma’lumotlarda belgilanmagan."
-  : ""}
-
-Eslatma: bular demo ma’lumotlar. Haqiqiy e’lon va til talablarini manba saytida tekshiring.`
-  );
+  output.innerHTML = '<p><strong>“' + escapeHTML(searchText) + '” bo‘yicha tashqi manbalardan qidiruv</strong></p>' +
+    '<p>IshTop tashqi saytlardagi jonli e’lonlarni hozircha avtomatik o‘qimaydi. Shuning uchun maosh, ish turi va ingliz tili talabini tasdiqlangan deb ko‘rsatmaymiz.</p>' +
+    '<div class="job-actions" style="display:flex;flex-wrap:wrap;gap:10px">' + links.join("") + '</div>' +
+    (type || minSalary || noEnglish ? '<p>Tanlangan ish turi, eng kam maosh va til filtrlari tashqi saytning o‘zida tekshirilishi kerak.</p>' : '');
 });
-
 /* =========================
    15. TELEGRAM OGOHLANTIRISH
 ========================= */
