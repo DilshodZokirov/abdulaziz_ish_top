@@ -1393,13 +1393,23 @@ byId("notifyBtn").addEventListener("click", () => {
     const heroTitle = document.querySelector(".hero h1");
     const heroLead = document.querySelector(".hero-lead");
     const heroEyebrow = document.querySelector(".hero .eyebrow");
-    if (heroTitle) heroTitle.innerHTML = language === "en" ? 'Find your next job <em>today</em>.' : language === "ru" ? 'Найдите следующую работу <em>сегодня</em>.' : 'Keyingi ishingizni <em>bugun</em> toping.';
+    if (heroTitle) {
+      const titleParts = language === "en" ? ["Find your next job ", "today", "."] : language === "ru" ? ["Найдите следующую работу ", "сегодня", "."] : ["Keyingi ishingizni ", "bugun", " toping."];
+      const em = heroTitle.querySelector("em");
+      if (heroTitle.firstChild && heroTitle.firstChild.nodeType === Node.TEXT_NODE) heroTitle.firstChild.nodeValue = titleParts[0];
+      if (em) em.textContent = titleParts[1];
+      if (heroTitle.lastChild && heroTitle.lastChild.nodeType === Node.TEXT_NODE && heroTitle.lastChild !== heroTitle.firstChild) heroTitle.lastChild.nodeValue = titleParts[2];
+    }
     if (heroLead) heroLead.textContent = language === "en"
       ? "Enter a job title and region. IshTop shows direct search links on job platforms."
       : language === "ru"
         ? "Введите профессию и регион. IshTop покажет прямые ссылки на поиск вакансий на сайтах по трудоустройству."
         : "Kasb va hududni kiriting. IshTop sizga vakansiya joylashtirilgan platformalarga to‘g‘ridan-to‘g‘ri havolalarni ko‘rsatadi.";
-    if (heroEyebrow) heroEyebrow.innerHTML = '<span class="pulse"></span>' + (language === "en" ? "New opportunities for your career" : language === "ru" ? "Новые возможности для вашей карьеры" : "Karyerangiz uchun yangi imkoniyat");
+    if (heroEyebrow) {
+      const eyebrowText = language === "en" ? "New opportunities for your career" : language === "ru" ? "Новые возможности для вашей карьеры" : "Karyerangiz uchun yangi imkoniyat";
+      const textNode = [...heroEyebrow.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
+      if (textNode) textNode.nodeValue = eyebrowText;
+    }
     const jobsDisclaimer = document.querySelector("#jobsDisclaimer");
     if (jobsDisclaimer) jobsDisclaimer.textContent = language === "en"
       ? "External links open job-platform search results for your query. IshTop does not invent vacancy details; verify the specific listing on the source website."
