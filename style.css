@@ -3082,3 +3082,47 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .admin-page .admin-delete{width:100%}
  .my-jobs-heading{align-items:flex-start;flex-direction:column}
 }
+
+/* Glass surfaces + tactile 3D controls, respecting the selected theme */
+:root{--ishtop-glass-light:rgba(255,255,255,.72);--ishtop-glass-dark:rgba(9,25,45,.72)}
+.smart-card,.job-card,.career-card,.region-card,.source-card,.guide-card,.search-panel,.results-intro,.my-jobs-block{
+ backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)
+}
+button,.resume-nav-btn,.search-submit,.smart-btn,.auth-submit,.auth-btn,.career-more-btn,.theme-toggle{
+ transition:transform .2s ease,box-shadow .2s ease,background .2s ease,border-color .2s ease
+}
+.smart-btn,.search-submit,.auth-submit,.resume-nav-btn,.career-more-btn{
+ transform:translateY(0);box-shadow:0 4px 0 rgba(12,39,76,.42),0 9px 20px rgba(17,47,87,.2)
+}
+.smart-btn:active,.search-submit:active,.auth-submit:active,.resume-nav-btn:active,.career-more-btn:active{
+ transform:translateY(3px);box-shadow:0 1px 0 rgba(12,39,76,.4),0 3px 8px rgba(17,47,87,.16)
+}
+body.dark-mode .smart-card,body.dark-mode .job-card,body.dark-mode .career-card,body.dark-mode .region-card,
+body.dark-mode .source-card,body.dark-mode .guide-card,body.dark-mode .search-panel,body.dark-mode .results-intro{
+ background:linear-gradient(145deg,rgba(20,43,70,.88),rgba(7,22,40,.84));border-color:rgba(130,177,229,.24);
+ box-shadow:0 12px 28px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)
+}
+body.dark-mode .smart-btn,body.dark-mode .search-submit,body.dark-mode .auth-submit,body.dark-mode .resume-nav-btn{
+ box-shadow:0 4px 0 #102744,0 10px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2)
+}
+.resume-modal-card{backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 28px 90px rgba(0,0,0,.35)}
+.resume-modal-card .resume-fields label,.resume-modal-card .smart-label{font-weight:650;letter-spacing:.05px}
+.cv-language-field{grid-column:1/-1;min-width:0;display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:18px;
+ border:1px solid rgba(112,157,208,.28);background:rgba(104,153,210,.07);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.cv-language-heading{display:flex;flex-direction:column;gap:4px;color:var(--text,#eaf3ff);font-size:13px;font-weight:800}
+.cv-language-heading small{font-size:11px;font-weight:500;opacity:.72}
+.cv-language-rows{display:flex;flex-direction:column;gap:10px}
+.cv-language-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 38px;gap:10px;align-items:end}
+.cv-language-row label{display:flex;flex-direction:column;gap:7px;min-width:0;font-size:12px}
+.cv-language-row select{width:100%;min-width:0;min-height:46px;padding:10px 12px;border-radius:12px;border:1px solid #8da9c9;background:#f8fbff;color:#142b49}
+.cv-language-remove{height:42px;width:38px;border-radius:11px;border:1px solid rgba(220,100,120,.38);background:rgba(220,70,95,.1);color:#e66a83;font-size:22px;cursor:pointer}
+.cv-language-remove:disabled{opacity:.3;cursor:not-allowed}
+.cv-language-add{align-self:flex-start!important;min-height:42px;border-radius:12px!important}
+body.dark-mode .cv-language-field{background:rgba(107,157,215,.08);border-color:rgba(130,177,229,.25)}
+body.dark-mode .cv-language-heading{color:#f0f6ff}
+body.dark-mode .cv-language-row select{background:#0b2038;color:#f2f7ff;border-color:#3a5b80}
+body.dark-mode .cv-language-row select option{background:#0b2038;color:#f2f7ff}
+body:not(.dark-mode) .cv-language-field{background:rgba(219,234,254,.38);border-color:#c3d7f0}
+body:not(.dark-mode) .cv-language-heading{color:#173253}
+body:not(.dark-mode) .cv-language-row select{background:#fff;color:#142b49}
+@media(max-width:560px){.cv-language-field{padding:12px}.cv-language-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:7px}.cv-language-remove{width:34px}}
