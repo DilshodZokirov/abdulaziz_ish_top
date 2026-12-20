@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#07172b">
 <title>IshTop — Admin panel</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style.css?v=ishtop-admin-categories-1">
+<link rel="stylesheet" href="style.css?v=ishtop-job-application-1">
 <style>
 .admin-page .admin-category-tools{display:flex;flex-direction:column;gap:8px;min-width:0}.admin-page .admin-category-tools>label,.admin-page .admin-source-fixed>span{color:#d9e8fa;font-weight:700}.admin-page .admin-category-create-row{display:flex;gap:8px;align-items:stretch}.admin-page .admin-category-create-row input{flex:1;min-width:0}.admin-page .admin-category-create-row button{white-space:nowrap;min-height:48px;color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important}.admin-page .admin-source-fixed{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;border:1px solid #355678;border-radius:12px;background:#0b1b30}.admin-page .admin-source-fixed strong{color:#8ec5ff;letter-spacing:1.5px}.admin-page .admin-source-fixed small{color:#9cb3ce;line-height:1.4}
 .admin-page{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#173a63 0,transparent 38%),linear-gradient(145deg,#061326,#0b1e35 58%,#102d4b);color:#edf5ff;padding:28px 0 60px}
@@ -56,6 +56,8 @@
 
 @media(max-width:850px){.admin-page .admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.admin-page-shell{width:calc(100% - 24px)}.admin-page-top{align-items:flex-start;flex-direction:column}.admin-page .admin-panel{padding:18px}.admin-page .admin-form{grid-template-columns:1fr}}
+
+.admin-page .admin-form .admin-wide-field{grid-column:1/-1}.admin-page .admin-form textarea,.admin-page .admin-about-editor textarea{width:100%;resize:vertical;border:1px solid #47688c;border-radius:12px;padding:12px;background:#07172b;color:#f3f8ff;font:inherit;line-height:1.5}.admin-page .admin-about-editor{display:grid;gap:12px;margin-top:28px;padding:20px;border:1px solid #355678;border-radius:16px;background:#0b1d32}.admin-page .admin-about-editor h3{color:#f3f8ff}.admin-page .admin-about-editor p{color:#b7cbe4}
 </style>
 </head>
 <body>
@@ -72,15 +74,24 @@
 <label>Kompaniya<input id="adminCompany" required maxlength="120" placeholder="Kompaniya nomi"></label>
 <label>Hudud<select id="adminRegion" required><option value="">Hududni tanlang</option></select></label>
 <label>Ish turi<select id="adminType"><option>To‘liq stavka</option><option>Yarim stavka</option><option>Masofaviy</option><option>Shartnoma asosida</option></select></label>
-<label>Oylik<input id="adminSalary" maxlength="80" placeholder="Kelishiladi"></label>
+<label>Oylik<input id="adminSalary" maxlength="80" placeholder="Masalan: 6–9 mln so‘m yoki kelishiladi"></label>
+<label>Ish vaqti<input id="adminSchedule" maxlength="120" placeholder="Masalan: 09:00–18:00, dushanba–juma"></label>
+<label>Tajriba talabi<input id="adminExperience" maxlength="120" placeholder="Masalan: 1–2 yil yoki tajribasiz"></label>
+<label>Ariza muddati<input id="adminDeadline" type="date"></label>
 <label>Kategoriya<select id="adminCategory" required><option value="">Tanlang</option></select></label>
+<label class="admin-wide-field">Ish haqida batafsil<textarea id="adminDescription" rows="4" maxlength="5000" placeholder="Ishning mazmuni, sharoitlari va nomzodga takliflar..." required></textarea></label>
+<label class="admin-wide-field">Asosiy vazifalar<textarea id="adminResponsibilities" rows="3" maxlength="3000" placeholder="Xodim bajaradigan vazifalar..."></textarea></label>
+<label class="admin-wide-field">Talablar<textarea id="adminRequirements" rows="3" maxlength="3000" placeholder="Bilim, tajriba va ko‘nikmalar..."></textarea></label>
+<label class="admin-wide-field">Qo‘shimcha ma’lumot / ish beruvchi haqida<textarea id="adminJobAbout" rows="3" maxlength="3000" placeholder="Kompaniya, jamoa, imtiyozlar va boshqa ma’lumotlar..."></textarea></label>
 <div class="admin-category-tools"><label for="adminCategoryNew">Yangi kategoriya yaratish</label><div class="admin-category-create-row"><input id="adminCategoryNew" maxlength="60" placeholder="Masalan: Dizayn"><button class="auth-btn ghost" id="adminCategoryAddBtn" type="button">＋ Kategoriya qo‘shish</button></div></div>
 <div class="admin-source-fixed"><span>Manba</span><strong>ISHTOP.UZ</strong><small>Barcha yangi e’lonlar faqat IshTop.uz manbasi bilan chiqadi.</small></div>
 <button class="search-submit" type="submit">Vakansiyani saqlash ＋</button>
 </form>
 <div class="admin-list-head"><h3>Qo‘shilgan vakansiyalar</h3><span id="adminJobCount">0 ta</span></div>
 <div id="adminJobsList" class="admin-jobs-list"></div>
-<div class="admin-notice"><strong>Demo rejimi:</strong> hozircha vakansiyalar shu brauzerning localStorage xotirasida saqlanadi. Boshqa qurilmada ko‘rinishi va haqiqiy admin xavfsizligi uchun server/API va ma’lumotlar bazasi kerak.</div>
+<div class="admin-list-head"><h3>Kelgan arizalar</h3><span>Mahalliy demo</span></div><div id="adminApplicationsList" class="admin-jobs-list"></div>
+<div class="admin-about-editor"><h3>Sayt haqida</h3><p>Bu matn bosh sahifadagi “Biz haqimizda” bo‘limida ko‘rinadi.</p><textarea id="adminSiteAbout" rows="4" maxlength="5000" placeholder="IshTop.uz loyihasi haqida ma’lumot..."></textarea><button type="button" class="search-submit" id="saveSiteAbout">Haqida ma’lumotini saqlash</button></div>
+<div class="admin-notice"><strong>Demo rejimi:</strong> vakansiyalar, arizalar va “Haqida” matni shu brauzerning localStorage xotirasida saqlanadi. Arizalar serverga yuborilmaydi; barcha qurilmalarda ishlashi uchun API va ma’lumotlar bazasi kerak.</div>
 </section>
 </div>
 </main>
@@ -89,6 +100,6 @@ if (sessionStorage.getItem("ishtop_admin_demo_access") !== "1") {
   window.location.replace("index.html?admin=1");
 }
 </script>
-<script src="script.js?v=ishtop-admin-categories-1" defer></script>
+<script src="script.js?v=ishtop-job-application-1" defer></script>
 </body>
 </html>
