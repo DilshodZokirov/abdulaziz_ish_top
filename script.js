@@ -74,12 +74,10 @@ const SOURCES = {
   },
 
   ishbor: {
-    name: "Ishbor",
-    logo: "IB",
-    cls: "ishbor",
-    search: (query) =>
-      `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishbor.uz")}`
-  }
+    name: "Ishbor", logo: "IB", cls: "ishbor",
+    search: (query) => `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishbor.uz")}`
+  },
+  ishtop: { name: "IshTop.uz", logo: "IT", cls: "ishtop", search: () => "#myJobsBlock" }
 };
 
 /* =========================
@@ -158,10 +156,14 @@ const SAMPLE_JOBS = [
 
 
 const CAREER_CATEGORIES=[{"title":"IT va dasturlash","query":"Dasturchi"},{"title":"Marketing va SMM","query":"Marketing SMM"},{"title":"Savdo va chakana savdo","query":"Sotuvchi"},{"title":"Moliya va buxgalteriya","query":"Buxgalter"},{"title":"Ta’lim va repetitorlik","query":"O‘qituvchi"},{"title":"Muhandislik","query":"Muhandis"},{"title":"Logistika va transport","query":"Logistika haydovchi"},{"title":"Tibbiyot va farmatsiya","query":"Tibbiyot"},{"title":"Dizayn va kreativ","query":"Grafik dizayner"},{"title":"Mijozlarga xizmat","query":"Operator"},{"title":"HR va kadrlar","query":"HR menejer"},{"title":"Yuridik xizmatlar","query":"Yurist"},{"title":"Qurilish","query":"Quruvchi"},{"title":"Arxitektura","query":"Arxitektor"},{"title":"Ishlab chiqarish","query":"Ishlab chiqarish"},{"title":"Ombor va ta’minot","query":"Omborchi"},{"title":"Mehmonxona va turizm","query":"Turizm"},{"title":"Restoran va umumiy ovqatlanish","query":"Oshpaz"},{"title":"Tozalash va xo‘jalik","query":"Farrosh"},{"title":"Xavfsizlik","query":"Qo‘riqchi"},{"title":"Haydovchilik","query":"Haydovchi"},{"title":"Avtomobil servisi","query":"Avtomexanik"},{"title":"Elektrik va santexnika","query":"Elektrik"},{"title":"Telekommunikatsiya","query":"Telekommunikatsiya"},{"title":"Bank ishi","query":"Bank"},{"title":"Sug‘urta","query":"Sug‘urta"},{"title":"Audit va soliq","query":"Auditor"},{"title":"Ko‘chmas mulk","query":"Rieltor"},{"title":"Call-markaz","query":"Call center"},{"title":"Kontent va kopirayting","query":"Kopirayter"},{"title":"Jurnalistika va media","query":"Jurnalist"},{"title":"Foto va video","query":"Videograf"},{"title":"Tarjima","query":"Tarjimon"},{"title":"Ilm-fan va tadqiqot","query":"Tadqiqotchi"},{"title":"Davlat xizmati","query":"Davlat xizmati"},{"title":"Qishloq xo‘jaligi","query":"Agronom"},{"title":"Veterinariya","query":"Veterinar"},{"title":"Ekologiya","query":"Ekolog"},{"title":"Energetika","query":"Energetika"},{"title":"Konchilik","query":"Konchi"},{"title":"Kimyo va laboratoriya","query":"Laborant"},{"title":"Sifat nazorati","query":"Sifat nazorati"},{"title":"Texnik yordam","query":"Texnik yordam"},{"title":"Kiberxavfsizlik","query":"Kiberxavfsizlik"},{"title":"Ma’lumotlar tahlili","query":"Data analyst"},{"title":"Loyiha boshqaruvi","query":"Project manager"},{"title":"Mahsulot boshqaruvi","query":"Product manager"},{"title":"Biznes tahlili","query":"Business analyst"},{"title":"Elektron tijorat","query":"E-commerce"},{"title":"Xaridlar va procurement","query":"Xaridlar"},{"title":"Yetkazib berish","query":"Kuryer"},{"title":"Moda va tikuvchilik","query":"Tikuvchi"},{"title":"Go‘zallik va parvarish","query":"Sartarosh"},{"title":"Sport va fitnes","query":"Fitness trener"},{"title":"Bolalar parvarishi","query":"Enaga"},{"title":"Uy xizmatlari","query":"Uy xizmatchisi"},{"title":"Ta’mirlash ustasi","query":"Usta"},{"title":"Aloqa va PR","query":"PR mutaxassisi"},{"title":"Tadbirlar tashkiloti","query":"Event menejer"},{"title":"Sun’iy intellekt","query":"AI mutaxassisi"},{"title":"O‘yin ishlab chiqish","query":"Game developer"},{"title":"Frontend ishlab chiqish","query":"Frontend"},{"title":"Backend ishlab chiqish","query":"Backend"},{"title":"Mobil ilovalar","query":"Mobil dasturchi"},{"title":"Testlash va QA","query":"Tester"},{"title":"DevOps va bulut","query":"DevOps"},{"title":"Tarmoq administratori","query":"Tarmoq admin"},{"title":"Ma’lumotlar bazasi","query":"Database admin"},{"title":"Kassir","query":"Kassir"},{"title":"Merchandising","query":"Merchandiser"},{"title":"Frilanserlik","query":"Freelancer"},{"title":"Masofaviy ishlar","query":"Masofaviy ish"},{"title":"Amaliyot va stajirovka","query":"Stajyor"},{"title":"Rahbarlik va menejment","query":"Direktor"},{"title":"Kotibiyat va ofis","query":"Ofis menejeri"},{"title":"Ma’muriy ishlar","query":"Administrator"},{"title":"Tashqi savdo","query":"Eksport import"},{"title":"Mijozlar muvaffaqiyati","query":"Customer success"},{"title":"Psixolog","query":"Psixolog"},{"title":"Tikuvchilik","query":"Tikuvchi"},{"title":"Farmatsevt","query":"Farmatsevt"}];
+const ADMIN_CATEGORIES_KEY="ishtop_admin_categories_demo_v1";
+function getCustomCategories(){try{return JSON.parse(localStorage.getItem(ADMIN_CATEGORIES_KEY)||"[]").filter(name=>typeof name==="string"&&name.trim())}catch{return []}}
+function getCareerCategories(){const all=[...CAREER_CATEGORIES,...getCustomCategories().map(title=>({title,query:title}))];const seen=new Set();return all.filter(cat=>{const key=normalize(cat.title);if(seen.has(key))return false;seen.add(key);return true;})}
+function renderAdminCategoryOptions(selected=""){const select=$("#adminCategory");if(!select)return;select.innerHTML='<option value="">Tanlang</option>'+getCareerCategories().map(c=>'<option value="'+escapeHTML(c.title)+'">'+escapeHTML(c.title)+'</option>').join("");if(selected)select.value=selected;}
 function renderCareerCategories(){
  const grid=$(".career-grid"); if(!grid)return;
  const existing=new Set([...grid.querySelectorAll("[data-query]")].map(el=>normalize(el.dataset.query)));
- CAREER_CATEGORIES.forEach((cat,i)=>{if(existing.has(normalize(cat.query)))return;const b=document.createElement("button");b.type="button";b.className="career-card";b.dataset.query=cat.query;b.innerHTML='<span class="career-emoji">'+["⌘","◈","▱","▦","▤","⚙","⇄","✚"][i%8]+'</span><b>'+escapeHTML(cat.title)+'</b><small>Shu yo‘nalishdagi ishlarni qidiring</small><span class="card-arrow">↗</span>';grid.appendChild(b);});
+ getCareerCategories().forEach((cat,i)=>{if(existing.has(normalize(cat.query)))return;const b=document.createElement("button");b.type="button";b.className="career-card";b.dataset.query=cat.query;b.innerHTML='<span class="career-emoji">'+["⌘","◈","▱","▦","▤","⚙","⇄","✚"][i%8]+'</span><b>'+escapeHTML(cat.title)+'</b><small>Shu yo‘nalishdagi ishlarni qidiring</small><span class="card-arrow">↗</span>';grid.appendChild(b);});
  const cards=[...grid.querySelectorAll(".career-card")];
  cards.forEach((card,i)=>{card.classList.toggle("career-card-extra",i>=10);});
  const more=$("#careerMoreBtn"), count=$("#careerMoreCount");
@@ -176,23 +178,30 @@ $("#careerMoreBtn")?.addEventListener("click",()=>{
  button.innerHTML=expanded?'Kamroq <span aria-hidden="true">−</span><small>Ro‘yxatni yig‘ish</small>':'Yana <span aria-hidden="true">＋</span><small id="careerMoreCount">'+Math.max(0,grid.querySelectorAll(".career-card").length-10)+' ta soha</small>';
 });
 const ADMIN_JOBS_KEY="ishtop_admin_jobs_demo_v1";
+const JOB_APPLICATIONS_KEY="ishtop_job_applications_demo_v1";
+const SITE_ABOUT_KEY="ishtop_site_about_demo_v1";
+const DEMO_ISHTOP_JOBS=[{"id":"demo-0-0","title":"Frontend dasturchi","company":"Orzu Group","region":"Toshkent shahri","type":"To‘liq stavka","salary":"4–6 mln so‘m","category":"IT va dasturlash","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Frontend dasturchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Frontend dasturchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-0-1","title":"Backend dasturchi","company":"Yangi Avlod Servis","region":"Samarqand","type":"Yarim stavka","salary":"5–8 mln so‘m","category":"IT va dasturlash","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Backend dasturchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Backend dasturchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-0-2","title":"Python dasturchi","company":"Baraka Solutions","region":"Farg‘ona","type":"Masofaviy","salary":"6–9 mln so‘m","category":"IT va dasturlash","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Python dasturchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Python dasturchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-1-0","title":"SMM mutaxassisi","company":"Yangi Avlod Servis","region":"Farg‘ona","type":"To‘liq stavka","salary":"5–8 mln so‘m","category":"Marketing va SMM","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"SMM mutaxassisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"SMM mutaxassisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-1-1","title":"Marketing menejeri","company":"Baraka Solutions","region":"Buxoro","type":"Yarim stavka","salary":"6–9 mln so‘m","category":"Marketing va SMM","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Marketing menejeri lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Marketing menejeri bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-1-2","title":"Reklama mutaxassisi","company":"Ziyo Professional","region":"Andijon","type":"Masofaviy","salary":"8–12 mln so‘m","category":"Marketing va SMM","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Reklama mutaxassisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Reklama mutaxassisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-2-0","title":"Savdo menejeri","company":"Baraka Solutions","region":"Andijon","type":"To‘liq stavka","salary":"6–9 mln so‘m","category":"Savdo va chakana savdo","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Savdo menejeri lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Savdo menejeri bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-2-1","title":"Sotuvchi-kassir","company":"Ziyo Professional","region":"Namangan","type":"Yarim stavka","salary":"8–12 mln so‘m","category":"Savdo va chakana savdo","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Sotuvchi-kassir lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Sotuvchi-kassir bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-2-2","title":"Savdo maslahatchisi","company":"Taraqqiyot Trade","region":"Toshkent viloyati","type":"Masofaviy","salary":"Kelishiladi","category":"Savdo va chakana savdo","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Savdo maslahatchisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Savdo maslahatchisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-3-0","title":"Buxgalter","company":"Ziyo Professional","region":"Toshkent viloyati","type":"To‘liq stavka","salary":"8–12 mln so‘m","category":"Moliya va buxgalteriya","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Buxgalter lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Buxgalter bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-3-1","title":"Hisobchi yordamchisi","company":"Taraqqiyot Trade","region":"Qarshi","type":"Yarim stavka","salary":"Kelishiladi","category":"Moliya va buxgalteriya","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Hisobchi yordamchisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Hisobchi yordamchisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-3-2","title":"Moliyaviy tahlilchi","company":"Smart Hamkor","region":"Nukus","type":"Masofaviy","salary":"4–6 mln so‘m","category":"Moliya va buxgalteriya","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Moliyaviy tahlilchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Moliyaviy tahlilchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-4-0","title":"Ingliz tili o‘qituvchisi","company":"Taraqqiyot Trade","region":"Nukus","type":"To‘liq stavka","salary":"Kelishiladi","category":"Ta’lim va repetitorlik","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Ingliz tili o‘qituvchisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Ingliz tili o‘qituvchisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-4-1","title":"Matematika o‘qituvchisi","company":"Smart Hamkor","region":"Toshkent shahri","type":"Yarim stavka","salary":"4–6 mln so‘m","category":"Ta’lim va repetitorlik","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Matematika o‘qituvchisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Matematika o‘qituvchisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-4-2","title":"Boshlang‘ich sinf o‘qituvchisi","company":"Orzu Group","region":"Samarqand","type":"Masofaviy","salary":"5–8 mln so‘m","category":"Ta’lim va repetitorlik","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Boshlang‘ich sinf o‘qituvchisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Boshlang‘ich sinf o‘qituvchisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-5-0","title":"Logistika mutaxassisi","company":"Smart Hamkor","region":"Samarqand","type":"To‘liq stavka","salary":"4–6 mln so‘m","category":"Logistika va transport","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Logistika mutaxassisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Logistika mutaxassisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-5-1","title":"Haydovchi","company":"Orzu Group","region":"Farg‘ona","type":"Yarim stavka","salary":"5–8 mln so‘m","category":"Logistika va transport","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Haydovchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Haydovchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-5-2","title":"Kuryer","company":"Yangi Avlod Servis","region":"Buxoro","type":"Masofaviy","salary":"6–9 mln so‘m","category":"Logistika va transport","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Kuryer lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Kuryer bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-6-0","title":"Hamshira","company":"Orzu Group","region":"Buxoro","type":"To‘liq stavka","salary":"5–8 mln so‘m","category":"Tibbiyot va farmatsiya","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Hamshira lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Hamshira bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-6-1","title":"Farmatsevt","company":"Yangi Avlod Servis","region":"Andijon","type":"Yarim stavka","salary":"6–9 mln so‘m","category":"Tibbiyot va farmatsiya","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Farmatsevt lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Farmatsevt bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-6-2","title":"Tibbiy registrator","company":"Baraka Solutions","region":"Namangan","type":"Masofaviy","salary":"8–12 mln so‘m","category":"Tibbiyot va farmatsiya","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Tibbiy registrator lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Tibbiy registrator bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-7-0","title":"Grafik dizayner","company":"Yangi Avlod Servis","region":"Namangan","type":"To‘liq stavka","salary":"6–9 mln so‘m","category":"Dizayn va kreativ","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Grafik dizayner lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Grafik dizayner bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-7-1","title":"UI/UX dizayner","company":"Baraka Solutions","region":"Toshkent viloyati","type":"Yarim stavka","salary":"8–12 mln so‘m","category":"Dizayn va kreativ","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"UI/UX dizayner lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"UI/UX dizayner bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-7-2","title":"Video montajchi","company":"Ziyo Professional","region":"Qarshi","type":"Masofaviy","salary":"Kelishiladi","category":"Dizayn va kreativ","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Video montajchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Video montajchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-8-0","title":"Call-markaz operatori","company":"Baraka Solutions","region":"Qarshi","type":"To‘liq stavka","salary":"8–12 mln so‘m","category":"Mijozlarga xizmat","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Call-markaz operatori lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Call-markaz operatori bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-8-1","title":"Mijozlar bilan ishlash mutaxassisi","company":"Ziyo Professional","region":"Nukus","type":"Yarim stavka","salary":"Kelishiladi","category":"Mijozlarga xizmat","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Mijozlar bilan ishlash mutaxassisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Mijozlar bilan ishlash mutaxassisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-8-2","title":"Texnik yordam operatori","company":"Taraqqiyot Trade","region":"Toshkent shahri","type":"Masofaviy","salary":"4–6 mln so‘m","category":"Mijozlarga xizmat","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Texnik yordam operatori lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Texnik yordam operatori bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-9-0","title":"HR mutaxassisi","company":"Ziyo Professional","region":"Toshkent shahri","type":"To‘liq stavka","salary":"Kelishiladi","category":"HR va kadrlar","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"HR mutaxassisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"HR mutaxassisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-9-1","title":"Recruiter","company":"Taraqqiyot Trade","region":"Samarqand","type":"Yarim stavka","salary":"4–6 mln so‘m","category":"HR va kadrlar","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Recruiter lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Recruiter bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-9-2","title":"Kadrlar inspektori","company":"Smart Hamkor","region":"Farg‘ona","type":"Masofaviy","salary":"5–8 mln so‘m","category":"HR va kadrlar","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Kadrlar inspektori lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Kadrlar inspektori bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-10-0","title":"Quruvchi","company":"Taraqqiyot Trade","region":"Farg‘ona","type":"To‘liq stavka","salary":"4–6 mln so‘m","category":"Qurilish","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Quruvchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Quruvchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-10-1","title":"Elektrik","company":"Smart Hamkor","region":"Buxoro","type":"Yarim stavka","salary":"5–8 mln so‘m","category":"Qurilish","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Elektrik lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Elektrik bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-10-2","title":"Santexnik","company":"Orzu Group","region":"Andijon","type":"Masofaviy","salary":"6–9 mln so‘m","category":"Qurilish","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Santexnik lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Santexnik bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-11-0","title":"Omborchi","company":"Smart Hamkor","region":"Andijon","type":"To‘liq stavka","salary":"5–8 mln so‘m","category":"Ombor va ta’minot","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Omborchi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Omborchi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-11-1","title":"Ta’minot mutaxassisi","company":"Orzu Group","region":"Namangan","type":"Yarim stavka","salary":"6–9 mln so‘m","category":"Ombor va ta’minot","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Ta’minot mutaxassisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Ta’minot mutaxassisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-11-2","title":"Ombor hisobchisi","company":"Yangi Avlod Servis","region":"Toshkent viloyati","type":"Masofaviy","salary":"8–12 mln so‘m","category":"Ombor va ta’minot","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Ombor hisobchisi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Ombor hisobchisi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-12-0","title":"Oshpaz","company":"Orzu Group","region":"Toshkent viloyati","type":"To‘liq stavka","salary":"6–9 mln so‘m","category":"Restoran va umumiy ovqatlanish","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Oshpaz lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Oshpaz bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-12-1","title":"Ofitsiant","company":"Yangi Avlod Servis","region":"Qarshi","type":"Yarim stavka","salary":"8–12 mln so‘m","category":"Restoran va umumiy ovqatlanish","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Ofitsiant lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Ofitsiant bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-12-2","title":"Barista","company":"Baraka Solutions","region":"Nukus","type":"Masofaviy","salary":"Kelishiladi","category":"Restoran va umumiy ovqatlanish","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Barista lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Barista bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-13-0","title":"Avtomexanik","company":"Yangi Avlod Servis","region":"Nukus","type":"To‘liq stavka","salary":"8–12 mln so‘m","category":"Avtomobil servisi","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Avtomexanik lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Avtomexanik bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-13-1","title":"Avtoelektrik","company":"Baraka Solutions","region":"Toshkent shahri","type":"Yarim stavka","salary":"Kelishiladi","category":"Avtomobil servisi","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Avtoelektrik lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Avtoelektrik bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-13-2","title":"Shina ustasi","company":"Ziyo Professional","region":"Samarqand","type":"Masofaviy","salary":"4–6 mln so‘m","category":"Avtomobil servisi","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Shina ustasi lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Shina ustasi bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-14-0","title":"Ofis menejeri","company":"Baraka Solutions","region":"Samarqand","type":"To‘liq stavka","salary":"Kelishiladi","category":"Ofis va ma’muriy ishlar","source":"ishtop","custom":true,"demo":true,"schedule":"09:00–18:00, dushanba–juma","experience":"Tajribasiz nomzodlar ham ko‘rib chiqiladi","deadline":"Doimiy","description":"Ofis menejeri lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Ofis menejeri bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-14-1","title":"Administrator","company":"Ziyo Professional","region":"Farg‘ona","type":"Yarim stavka","salary":"4–6 mln so‘m","category":"Ofis va ma’muriy ishlar","source":"ishtop","custom":true,"demo":true,"schedule":"Smenali grafik, kelishiladi","experience":"1 yilgacha tajriba afzal","deadline":"Doimiy","description":"Administrator lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Administrator bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."},{"id":"demo-14-2","title":"Ma’lumot kiritish operatori","company":"Taraqqiyot Trade","region":"Buxoro","type":"Masofaviy","salary":"5–8 mln so‘m","category":"Ofis va ma’muriy ishlar","source":"ishtop","custom":true,"demo":true,"schedule":"Moslashuvchan ish vaqti","experience":"1–3 yil tajriba afzal","deadline":"Doimiy","description":"Ma’lumot kiritish operatori lavozimi uchun namunaviy e’lon. Jamoa bilan ishlash, vazifalarni o‘z vaqtida bajarish va kasbiy rivojlanishga tayyor bo‘lish kutiladi.","responsibilities":"Ma’lumot kiritish operatori bo‘yicha kundalik vazifalarni bajarish; jamoa bilan aloqada bo‘lish; ish sifatini nazorat qilish; ichki tartib-qoidalarga rioya qilish.","requirements":"Mas’uliyat, muloqot ko‘nikmasi va yangi bilimlarni o‘zlashtirishga tayyorlik.","about":"NAMUNAVIY E’LON: kompaniya va shartlar demo maqsadida yaratilgan, haqiqiy vakansiya sifatida tasdiqlanmagan."}];
 function getAdminJobs(){try{return JSON.parse(localStorage.getItem(ADMIN_JOBS_KEY)||"[]")}catch{return []}}
-function getAllJobs(){return [...getAdminJobs(),...SAMPLE_JOBS]}
-function renderAdminJobs(){const list=$("#adminJobsList");if(!list)return;const jobs=getAdminJobs();$("#adminJobCount").textContent=jobs.length+" ta";list.innerHTML=jobs.length?"":'<p class="smart-note">Hozircha vakansiya yo‘q.</p>';jobs.forEach(job=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(job.title)+'</b><small>'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+' · '+escapeHTML(job.category)+'</small></div><button type="button" class="admin-delete" data-delete-job="'+escapeHTML(job.id)+'">O‘chirish</button>';list.appendChild(row);});}
+function getApplications(){try{return JSON.parse(localStorage.getItem(JOB_APPLICATIONS_KEY)||"[]")}catch{return []}}
+function getAllJobs(){return [...getAdminJobs(),...DEMO_ISHTOP_JOBS,...SAMPLE_JOBS.map((j,index)=>({...j,id:"external-"+j.source+"-"+index,custom:false,demo:true,external:true,url:SOURCES[j.source]?.search(j.title)||"#"}))]}
+function renderAdminJobs(){const list=$("#adminJobsList");if(!list)return;const jobs=getAdminJobs();$("#adminJobCount").textContent=jobs.length+" ta";list.innerHTML=jobs.length?"":'<p class="smart-note">Hozircha vakansiya yo‘q.</p>';jobs.forEach(job=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(job.title)+'</b><small>'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+' · '+escapeHTML(job.category)+' · '+escapeHTML(job.schedule||"Ish vaqti kelishiladi")+"</small></div><button type=\"button\" class=\"admin-delete\" data-delete-job=\""+escapeHTML(job.id)+"\">O‘chirish</button>";list.appendChild(row);});const apps=$("#adminApplicationsList");if(apps){const all=getApplications();apps.innerHTML=all.length?"":'<p class="smart-note">Hozircha ariza kelib tushmagan.</p>';all.forEach(app=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(app.jobTitle)+'</b><small>'+escapeHTML(app.name)+' · '+escapeHTML(app.phone)+' · '+escapeHTML(app.email||"Email yo‘q")+"</small><small>"+escapeHTML(app.status)+"</small></div>";apps.appendChild(row);});}}
 if(document.body.classList.contains("admin-page")&&$("#adminPanel")){
- $("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");
+ renderAdminCategoryOptions();
  renderAdminJobs();
 }
-function openAdminPanel(){$("#adminPanel").hidden=false;$("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+function openAdminPanel(){$("#adminPanel").hidden=false;renderAdminCategoryOptions();renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 $("#openAdminPanel")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#footerAdminLink")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#closeAdminPanel")?.addEventListener("click",()=>$("#adminPanel").hidden=true);
-$("#adminJobForm")?.addEventListener("submit",e=>{e.preventDefault();const url=$("#adminUrl").value.trim();if(url&&!/^https?:\/\//i.test(url)){showToast("Havola https:// bilan boshlansin.");return;}const job={id:String(Date.now()),title:$("#adminTitle").value.trim(),company:$("#adminCompany").value.trim(),region:$("#adminRegion").value.trim(),category:$("#adminCategory").value,type:$("#adminType").value,salary:$("#adminSalary").value.trim()||"Kelishiladi",source:$("#adminSource").value,url,custom:true};const all=getAdminJobs();all.unshift(job);localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(all));$("#adminJobForm").reset();renderAdminJobs();showToast("Vakansiya ushbu brauzerga saqlandi.")});
-$("#adminJobsList")?.addEventListener("click",e=>{const b=e.target.closest("[data-delete-job]");if(!b)return;localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(getAdminJobs().filter(j=>j.id!==b.dataset.deleteJob)));renderAdminJobs();showToast("Vakansiya o‘chirildi.")});
+$("#adminCategoryAddBtn")?.addEventListener("click",()=>{const input=$("#adminCategoryNew"),name=(input?.value||"").trim();if(!name){showToast("Yangi kategoriya nomini kiriting.");input?.focus();return;}if(name.length>60){showToast("Kategoriya nomi 60 belgidan oshmasin.");return;}if(getCareerCategories().some(c=>normalize(c.title)===normalize(name))){showToast("Bu kategoriya allaqachon mavjud.");return;}const categories=getCustomCategories();categories.push(name);try{localStorage.setItem(ADMIN_CATEGORIES_KEY,JSON.stringify(categories));}catch{showToast("Kategoriya saqlanmadi. Brauzer xotirasini tekshiring.");return;}renderAdminCategoryOptions(name);input.value="";renderCareerCategories();showToast("Kategoriya qo‘shildi.");});
+$("#adminCategoryNew")?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#adminCategoryAddBtn")?.click();}});
+$("#adminJobForm")?.addEventListener("submit",e=>{e.preventDefault();const job={id:"job-"+Date.now(),title:$("#adminTitle").value.trim(),company:$("#adminCompany").value.trim(),region:$("#adminRegion").value.trim(),category:$("#adminCategory").value,type:$("#adminType").value,salary:$("#adminSalary").value.trim()||"Kelishiladi",source:"ishtop",custom:true,schedule:$("#adminSchedule").value.trim()||"Kelishiladi",experience:$("#adminExperience").value.trim()||"Kelishiladi",deadline:$("#adminDeadline").value||"Doimiy",description:$("#adminDescription").value.trim(),responsibilities:$("#adminResponsibilities").value.trim(),requirements:$("#adminRequirements").value.trim(),about:$("#adminJobAbout").value.trim()};const all=getAdminJobs();all.unshift(job);localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(all));$("#adminJobForm").reset();renderAdminCategoryOptions();renderAdminJobs();renderMyJobs();showToast("Vakansiya IshTop.uz ga saqlandi.");});
+$("#adminJobsList")?.addEventListener("click",e=>{const b=e.target.closest("[data-delete-job]");if(!b)return;localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(getAdminJobs().filter(j=>j.id!==b.dataset.deleteJob)));renderAdminJobs();renderMyJobs();showToast("Vakansiya o‘chirildi.")});
 /* =========================
    3. QIDIRUV FUNKSIYASI
 ========================= */
 
+function renderAppliedJobs(){const grid=$("#appliedJobsGrid"),empty=$("#appliedJobsEmpty");if(!grid)return;const current=getCurrentUser();const allApps=getApplications();const apps=current?allApps.filter(app=>app.userContact===current.contact||(!app.userContact&&(app.phone===current.contact||app.email===current.contact))):[];grid.innerHTML="";apps.forEach(app=>{const card=document.createElement("article");card.className="job-card applied-job-card";card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo ishtop">IT</span><span>IshTop.uz ariza tarixi</span></div><span class="job-badge applied-badge">ARIZA TOPSHIRILDI</span></div><h3>'+escapeHTML(app.jobTitle)+'</h3><p class="job-application-company">'+escapeHTML(app.company||"IshTop.uz vakansiyasi")+"</p><div class=\"job-application-status-inline\">"+escapeHTML(app.status||"Javob kutilmoqda")+"</div><small>"+escapeHTML(app.createdAt?new Date(app.createdAt).toLocaleDateString("uz-UZ"):"Sana ko‘rsatilmagan")+"</small>";grid.appendChild(card);});if(empty)empty.hidden=apps.length>0;}
 function renderMyJobs(){
  const grid=$("#myJobsGrid"),empty=$("#myJobsEmpty");if(!grid)return;
  let jobs=[];try{jobs=JSON.parse(localStorage.getItem(ADMIN_JOBS_KEY)||"[]")}catch{jobs=[]}
@@ -200,139 +209,148 @@ function renderMyJobs(){
  jobs.forEach(job=>{
   const card=document.createElement("article");card.className="job-card";
   const source=SOURCES[job.source]||SOURCES.hh;
-  card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>'+escapeHTML(source.name)+'</span></div><span class="job-badge">ISHTOP E’LONI</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><div class="job-actions"><small>'+escapeHTML(job.category||"Umumiy")+'</small><a href="'+escapeHTML(job.url||source.search(job.title))+'" target="_blank" rel="noopener noreferrer">Vakansiyani ko‘rish ↗</a></div>';
+  card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo ishtop">IT</span><span>IshTop.uz</span></div><span class="job-badge">ISHTOP E’LONI</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><div class="job-actions"><small>'+escapeHTML(job.category||"Umumiy")+'</small><button class="job-detail-btn" type="button" data-job-details="'+escapeHTML(job.id||job.title)+'">Ish haqida batafsil ↗</button></div>';
   grid.appendChild(card);
  });
  if(empty)empty.hidden=jobs.length>0;
  const block=$("#myJobsBlock");if(block)block.hidden=jobs.length===0;
 }
 renderMyJobs();
-function searchJobs(query, region) {
-  const grid = $("#resultsGrid");
-  const intro = $("#resultsIntro");
 
-  if (!grid || !intro) return;
+function openJobDetails(jobId){const job=getAllJobs().find(j=>String(j.id||j.title)===String(jobId));if(!job){showToast("Vakansiya topilmadi.");return;}if(job.external){window.open(job.url||SOURCES[job.source]?.search(job.title)||"#","_blank","noopener");return;}const modal=$("#jobModal"),content=$("#jobModalContent");if(!modal||!content)return;content.innerHTML='<span class="kicker">ISHTOP.UZ · '+(job.demo?"NAMUNAVIY E’LON":"VAKANSIYA")+'</span><h2 id="jobModalTitle">'+escapeHTML(job.title)+'</h2><p class="job-modal-company">'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+'</p><div class="job-modal-facts"><span><b>Oylik</b>'+escapeHTML(job.salary||"Kelishiladi")+'</span><span><b>Ish turi</b>'+escapeHTML(job.type||"Kelishiladi")+'</span><span><b>Ish vaqti</b>'+escapeHTML(job.schedule||"Kelishiladi")+'</span><span><b>Tajriba</b>'+escapeHTML(job.experience||"Kelishiladi")+'</span><span><b>Kategoriya</b>'+escapeHTML(job.category||"Umumiy")+'</span><span><b>Ariza muddati</b>'+escapeHTML(job.deadline||"Doimiy")+'</span></div><section class="job-modal-section"><h3>Ish haqida</h3><p>'+escapeHTML(job.description||"Ish haqida qo‘shimcha ma’lumot berilmagan.")+'</p></section><section class="job-modal-section"><h3>Asosiy vazifalar</h3><p>'+escapeHTML(job.responsibilities||"Vazifalar suhbatda aniqlashtiriladi.")+'</p></section><section class="job-modal-section"><h3>Talablar</h3><p>'+escapeHTML(job.requirements||"Talablar suhbatda aniqlashtiriladi.")+'</p></section><section class="job-modal-section"><h3>Qo‘shimcha ma’lumot</h3><p>'+escapeHTML(job.about||"Qo‘shimcha ma’lumot yo‘q.")+'</p></section><div class="job-application-status" id="jobApplicationStatus" hidden>Ariza yuborildi. Javobni kuting.</div><form id="jobApplicationForm" data-job-id="'+escapeHTML(job.id||job.title)+'"><h3>Ishga topshirish</h3><p>Demo rejimida ariza shu brauzerda saqlanadi.</p><label>Ism-familiya<input name="applicantName" required maxlength="120" autocomplete="name" placeholder="Ism Familiya"></label><label>Telefon<input name="applicantPhone" required maxlength="40" autocomplete="tel" placeholder="+998 90 123 45 67"></label><label>Email (ixtiyoriy)<input name="applicantEmail" type="email" maxlength="160" autocomplete="email" placeholder="email@example.com"></label><button class="search-submit" type="submit">Ishga ariza topshirish →</button></form>';modal.hidden=false;document.body.classList.add("job-modal-open");}
+function closeJobDetails(){const modal=$("#jobModal");if(modal)modal.hidden=true;document.body.classList.remove("job-modal-open");}
+document.addEventListener("click",e=>{const details=e.target.closest("[data-job-details]");if(details){openJobDetails(details.dataset.jobDetails);return;}if(e.target.closest("[data-close-job-modal]"))closeJobDetails();});
+document.addEventListener("submit",e=>{const form=e.target.closest("#jobApplicationForm");if(!form)return;e.preventDefault();const fd=new FormData(form),name=String(fd.get("applicantName")||"").trim(),phone=String(fd.get("applicantPhone")||"").trim(),email=String(fd.get("applicantEmail")||"").trim(),job=getAllJobs().find(j=>String(j.id||j.title)===form.dataset.jobId);if(!job||!name||!phone){showToast("Ism va telefon raqamini kiriting.");return;}const apps=getApplications();if(apps.some(app=>app.jobId===form.dataset.jobId&&app.phone===phone)){const status=$("#jobApplicationStatus");if(status){status.hidden=false;status.textContent="Siz bu ishga ariza topshirgansiz. Javobni kuting.";}form.hidden=true;return;}apps.unshift({id:"app-"+Date.now(),jobId:form.dataset.jobId,jobTitle:job.title,company:job.company,region:job.region,name,phone,email,userEmail:(getCurrentUser()||{}).email||"",userContact:(getCurrentUser()||{}).contact||"",status:"Ariza topshirildi — javob kutilmoqda",createdAt:new Date().toISOString()});try{localStorage.setItem(JOB_APPLICATIONS_KEY,JSON.stringify(apps));}catch{showToast("Ariza saqlanmadi.");return;}form.hidden=true;const status=$("#jobApplicationStatus");if(status){status.hidden=false;status.textContent="Ariza yuborildi. Javobni kuting.";}renderAppliedJobs();showToast("Arizangiz ushbu brauzerda saqlandi.");});
+renderAppliedJobs();window.addEventListener("storage",e=>{if(e.key===JOB_APPLICATIONS_KEY)renderAppliedJobs();});
+$("#saveSiteAbout")?.addEventListener("click",()=>{try{localStorage.setItem(SITE_ABOUT_KEY,$("#adminSiteAbout")?.value.trim()||"");}catch{showToast("Matn saqlanmadi.");return;}showToast("Sayt haqidagi ma’lumot saqlandi.");});
+function renderSiteAbout(){const el=$("#siteAboutContent");if(!el)return;try{const value=localStorage.getItem(SITE_ABOUT_KEY);if(value)el.textContent=value;}catch{}}
+renderSiteAbout();if($("#adminSiteAbout")){try{$("#adminSiteAbout").value=localStorage.getItem(SITE_ABOUT_KEY)||"";}catch{}}
 
-  const q = normalize(query);
-  const r = normalize(region);
-
-  const filtered = getAllJobs().filter(job => {
-    const jobText = normalize(
-      job.title + " " + job.company + " " + job.region
-    );
-
-    const queryWords = q.split(" ").filter(Boolean);
-    const matchesQuery = !q || queryWords.some(word => jobText.includes(word));
-    const matchesRegion = !r || normalize(job.region).includes(r);
-
-    return matchesQuery && matchesRegion;
-  });
-
-  intro.innerHTML = `
-    <span class="results-symbol">✓</span>
-    <div>
-      <b>“${escapeHTML(query || "Barcha ishlar")}” bo‘yicha qidiruv</b>
-      <small>
-        ${escapeHTML(region || "Barcha hududlar")} ·
-        ${filtered.length} ta namunaviy natija
-      </small>
-    </div>
-  `;
-
-  grid.innerHTML = "";
-
-  // Namunaviy vakansiyalar
-  filtered.forEach(job => {
-    const source = SOURCES[job.source] || SOURCES.hh;
-
-    const card = document.createElement("article");
-    card.className = "job-card";
-
-    card.innerHTML = `
-      <div class="job-top">
-        <div class="job-source">
-          <span class="source-logo ${source.cls}">
-            ${source.logo}
-          </span>
-          <span>${source.name}</span>
-        </div>
-
-        <span class="job-badge">${job.custom ? "ADMIN" : "NAMUNA"}</span>
-      </div>
-
-      <h3>${escapeHTML(job.title)}</h3>
-
-      <div class="job-company">
-        ${escapeHTML(job.company)}
-      </div>
-
-      <div class="job-details">
-        <span>⌖ ${escapeHTML(job.region)}</span>
-        <span>◷ ${escapeHTML(job.type)}</span>
-      </div>
-
-      <div class="job-salary">
-        ${escapeHTML(job.salary)}
-        <small>${job.custom ? "/ oy (admin kiritgan)" : "/ oy (namunaviy)"}</small>
-      </div>
-
-      <div class="job-actions">
-        <small>Namunaviy ma’lumot</small>
-        <a href="${job.url || source.search(query || job.title)}"
-           target="_blank"
-           rel="noopener noreferrer">
-          Manbada ko‘rish ↗
-        </a>
-      </div>
-    `;
-
-    grid.appendChild(card);
-  });
-
-  // Tashqi platformalardagi qidiruv havolalari
-  Object.entries(SOURCES).forEach(([key, source]) => {
-    const link = document.createElement("a");
-
-    link.className = "job-card platform-result";
-    link.href = source.search(query || "vakansiyalar");
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    link.innerHTML = `
-      <div class="job-top">
-        <div class="job-source">
-          <span class="source-logo ${source.cls}">
-            ${source.logo}
-          </span>
-          <span>${source.name}</span>
-        </div>
-
-        <span class="job-badge">TASHQI SAYT</span>
-      </div>
-
-      <h3>${escapeHTML(query || "Barcha vakansiyalar")}</h3>
-
-      <div class="job-company">
-        ${escapeHTML(region || "Barcha hududlar")} bo‘yicha qidiruv
-      </div>
-
-      <div class="job-actions">
-        <small>Asl e’lonni saytda tekshiring</small>
-        <strong>Qidiruvni ochish ↗</strong>
-      </div>
-    `;
-
-    grid.appendChild(link);
-  });
-
-  $("#jobs").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+const JOBS_PER_PAGE = 6;
+let activeJobSearch = { query: "", region: "", page: 1 };
+const SEARCH_ALIASES = {
+  "developer": ["dasturchi", "frontend", "backend"],
+  "programmer": ["dasturchi", "dasturlash"],
+  "frontend": ["frontend dasturchi", "dasturchi"],
+  "backend": ["backend dasturchi", "dasturchi"],
+  "accountant": ["buxgalter", "hisobchi"],
+  "designer": ["dizayner", "grafik dizayner"],
+  "teacher": ["o'qituvchi", "ustoz"],
+  "sales": ["savdo", "sotuvchi"],
+  "operator": ["operator", "call center"],
+  "driver": ["haydovchi"],
+  "manager": ["menejer", "boshqaruv"],
+  "marketing": ["marketing", "smm"],
+  "nurse": ["hamshira", "tibbiyot"],
+  "cook": ["oshpaz"],
+  "cashier": ["kassir", "sotuvchi-kassir"]
+};
+function jobSearchTerms(query) {
+  const normalized = normalize(query);
+  const aliases = SEARCH_ALIASES[normalized] || [];
+  return [normalized, ...aliases.map(normalize)].filter(Boolean);
+}
+function getExternalSearchCards(query) {
+  const roles = [
+    ["Frontend dasturchi","IT va dasturlash","8–15 mln so‘m","Toshkent shahri","hh"],
+    ["Backend dasturchi","IT va dasturlash","10–18 mln so‘m","Toshkent shahri","hh"],
+    ["QA tester","IT va dasturlash","6–12 mln so‘m","Masofaviy","hh"],
+    ["Grafik dizayner","Dizayn va kreativ","5–10 mln so‘m","Samarqand","olx"],
+    ["SMM mutaxassisi","Marketing va SMM","4–9 mln so‘m","Toshkent shahri","olx"],
+    ["Marketing menejeri","Marketing va SMM","7–14 mln so‘m","Toshkent shahri","hh"],
+    ["Buxgalter","Moliya va buxgalteriya","5–10 mln so‘m","Buxoro","hh"],
+    ["Savdo menejeri","Savdo va chakana savdo","5–12 mln so‘m","Andijon","olx"],
+    ["Sotuvchi-kassir","Savdo va chakana savdo","3–6 mln so‘m","Farg‘ona","olx"],
+    ["Call-markaz operatori","Mijozlar bilan ishlash","3–7 mln so‘m","Toshkent shahri","ishkop"],
+    ["Ingliz tili o‘qituvchisi","Ta’lim va repetitorlik","5–12 mln so‘m","Samarqand","hh"],
+    ["Boshlang‘ich sinf o‘qituvchisi","Ta’lim va repetitorlik","4–8 mln so‘m","Namangan","ishbor"],
+    ["Hamshira","Tibbiyot va farmatsiya","3–7 mln so‘m","Toshkent shahri","hh"],
+    ["Farmatsevt","Tibbiyot va farmatsiya","4–9 mln so‘m","Buxoro","olx"],
+    ["Oshpaz","Restoran va mehmonxona","4–10 mln so‘m","Toshkent shahri","olx"],
+    ["Ofitsiant","Restoran va mehmonxona","3–7 mln so‘m","Samarqand","ishkop"],
+    ["Haydovchi","Transport va logistika","5–12 mln so‘m","Toshkent viloyati","olx"],
+    ["Ombor mudiri","Transport va logistika","5–9 mln so‘m","Toshkent viloyati","hh"],
+    ["HR mutaxassisi","Kadrlar va HR","6–12 mln so‘m","Toshkent shahri","hh"],
+    ["Ofis menejeri","Ma’muriy ishlar","4–8 mln so‘m","Toshkent shahri","ishbor"],
+    ["Qurilish ustasi","Qurilish va muhandislik","6–15 mln so‘m","Toshkent shahri","olx"],
+    ["Elektrik","Qurilish va muhandislik","5–11 mln so‘m","Qarshi","olx"],
+    ["Tikuvchi","Ishlab chiqarish","3–7 mln so‘m","Namangan","ishkop"],
+    ["Kontent-menejer","Media va kontent","4–9 mln so‘m","Masofaviy","hh"],
+    ["Kuryer","Yetkazib berish","3–8 mln so‘m","Toshkent shahri","olx"],
+    ["Laborant","Tibbiyot va farmatsiya","4–8 mln so‘m","Nukus","ishbor"],
+    ["Yurist yordamchisi","Huquq va yuridik xizmatlar","5–10 mln so‘m","Toshkent shahri","hh"],
+    ["Data analyst","IT va dasturlash","8–16 mln so‘m","Masofaviy","hh"],
+    ["Mobil ilova dasturchisi","IT va dasturlash","10–20 mln so‘m","Masofaviy","hh"],
+    ["Mehmonxona administratori","Restoran va mehmonxona","4–9 mln so‘m","Samarqand","ishbor"]
+  ];
+  const terms = jobSearchTerms(query);
+  return roles.map((item,index)=>({
+    id: "external-search-"+index, title:item[0], category:item[1], salary:item[2],
+    region:item[3], source:item[4], type:(index%4===0?"Masofaviy":index%3===0?"Yarim stavka":"To‘liq stavka"),
+    company:"Tashqi platformadagi vakansiyalar", demo:true, external:true,
+    description:"Bu karta "+(SOURCES[item[4]]?.name||"tashqi platforma")+" saytida ushbu kasb bo‘yicha qidiruvni ochadi. Bu sayt ichida tasdiqlangan alohida ish e’loni emas.",
+    url:SOURCES[item[4]]?.search(item[0])||"#"
+  })).filter(job=>{
+    const full=normalize([job.title,job.category,job.region,job.type].join(" "));
+    const match=!terms.length||terms.some(term=>!term||full.includes(term)||term.split(" ").some(w=>w.length>2&&full.includes(w)));
+    const region=normalize(activeJobSearch.region);
+    return match&&(!region||normalize(job.region).includes(region));
   });
 }
+function ensurePaginationElement() {
+  let el=$("#resultsPagination");
+  const grid=$("#resultsGrid");
+  if(!el&&grid){el=document.createElement("nav");el.id="resultsPagination";el.className="results-pagination";el.setAttribute("aria-label","Vakansiyalar sahifalari");grid.insertAdjacentElement("afterend",el);}
+  return el;
+}
+function renderPagination(total,page,totalPages) {
+  const el=ensurePaginationElement();if(!el)return;
+  if(totalPages<=1){el.innerHTML="";el.hidden=true;return;}
+  el.hidden=false;
+  const start=Math.max(1,Math.min(page-2,totalPages-4));
+  const end=Math.min(totalPages,start+4);
+  let pages="";
+  for(let n=start;n<=end;n++)pages+='<button type="button" class="pagination-page '+(n===page?'active':'')+'" data-page="'+n+'" aria-current="'+(n===page?'page':'false')+'">'+n+'</button>';
+  el.innerHTML='<button type="button" class="pagination-nav" data-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>← Oldingi</button><span class="pagination-pages">'+pages+'</span><button type="button" class="pagination-nav" data-page="'+(page+1)+'" '+(page===totalPages?'disabled':'')+'>Keyingi →</button><small>'+total+' ta natija · '+page+'/'+totalPages+'-sahifa</small>';
+  el.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>{const next=Number(btn.dataset.page);if(next>=1&&next<=totalPages){activeJobSearch.page=next;searchJobs(activeJobSearch.query,activeJobSearch.region,next,false);}}));
+}
+function searchJobs(query, region, page=1, scroll=true) {
+  const grid=$("#resultsGrid"), intro=$("#resultsIntro");
+  if(!grid||!intro)return;
+  activeJobSearch={query:String(query||""),region:String(region||""),page:Math.max(1,Number(page)||1)};
+  const q=normalize(query), r=normalize(region), terms=jobSearchTerms(query);
+  const internal=getAllJobs().filter(job=>!job.external).filter(job=>{
+    const text=normalize([job.title,job.company,job.region,job.category,job.description,job.requirements].join(" "));
+    const queryMatch=!q||terms.some(term=>text.includes(term)||term.split(" ").some(word=>word.length>2&&text.includes(word)));
+    return queryMatch&&(!r||normalize(job.region).includes(r));
+  });
+  const external=getExternalSearchCards(query).filter(job=>!r||normalize(job.region).includes(r));
+  const combined=[...internal.map(job=>({...job,external:false})),...external];
+  const totalPages=Math.max(1,Math.ceil(combined.length/JOBS_PER_PAGE));
+  const current=Math.min(activeJobSearch.page,totalPages);activeJobSearch.page=current;
+  const pageItems=combined.slice((current-1)*JOBS_PER_PAGE,current*JOBS_PER_PAGE);
+  intro.innerHTML='<span class="results-symbol">✓</span><div><b>“'+escapeHTML(query||"Barcha ishlar")+'” bo‘yicha qidiruv</b><small>'+escapeHTML(region||"Barcha hududlar")+' · '+internal.length+' ta IshTop e’loni · '+external.length+' ta tashqi qidiruv havolasi</small></div>';
+  grid.innerHTML="";
+  if(!pageItems.length){grid.innerHTML='<div class="no-jobs-result"><h3>Hozircha mos vakansiya topilmadi</h3><p>Boshqa kasb yoki hudud bilan qidirib ko‘ring.</p></div>';}
+  pageItems.forEach(job=>{
+    const card=document.createElement("article");
+    card.className="job-card "+(job.external?"external-job-card":"internal-job-card");
+    if(job.external){
+      const source=SOURCES[job.source]||SOURCES.hh;
+      card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>'+escapeHTML(source.name)+'</span></div><span class="job-badge external-badge">TASHQI SAYT</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.category)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary)+' <small>/ oy · namunaviy diapazon</small></div><p class="external-job-description">'+escapeHTML(job.description)+'</p><div class="job-actions"><small>Haqiqiy e’lon va shartlarni tashqi saytda tekshiring.</small><a class="job-detail-btn external-job-link" href="'+escapeHTML(job.url)+'" target="_blank" rel="noopener noreferrer">Vakansiyalarni ko‘rish ↗</a></div>';
+    } else {
+      const source=SOURCES.ishtop;
+      card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo ishtop">IT</span><span>IshTop.uz</span></div><span class="job-badge">'+(job.demo?"NAMUNAVIY E’LON":"ISHTOP E’LONI")+'</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span><span>▦ '+escapeHTML(job.category||"Umumiy")+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><p class="internal-job-description">'+escapeHTML(job.description||"Vakansiya tafsilotlari ish beruvchi tomonidan kiritiladi.")+'</p><div class="job-actions"><small>'+(job.demo?"Namunaviy e’lon — shartlari tasdiqlanmagan":"IshTop.uz ichidagi e’lon")+'</small><button class="job-detail-btn" type="button" data-job-details="'+escapeHTML(job.id||job.title)+'">Ish haqida batafsil ↗</button></div>';
+    }
+    grid.appendChild(card);
+  });
+  renderPagination(combined.length,current,totalPages);
+  if(scroll)$("#jobs")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
 
 // Qidiruv formasi
-$("#searchForm").addEventListener("submit", event => {
+$("#searchForm")?.addEventListener("submit", event => {
   if (!getCurrentUser()) {
     event.preventDefault();
     sessionStorage.setItem("ishtop_pending_search", JSON.stringify({query:$("#jobQuery").value,region:$("#regionSelect").value}));
@@ -392,7 +410,7 @@ $$(".region-card").forEach(card => {
    4. MOBIL MENYU
 ========================= */
 
-$("#mobileMenu").addEventListener("click", () => {
+$("#mobileMenu")?.addEventListener("click", () => {
   const nav = $("#mainNav");
 
   nav.classList.toggle("open");
@@ -415,7 +433,8 @@ $$("#mainNav a").forEach(link => {
 ========================= */
 
 const themeToggle = $("#themeToggle");
-const savedTheme = localStorage.getItem("ishtop_theme");
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("ishtop_theme") || "light"; } catch (_) {}
 
 if (savedTheme === "dark") {
   document.body.classList.add("dark-mode");
@@ -432,15 +451,12 @@ function updateThemeButton() {
 
 updateThemeButton();
 
-themeToggle.addEventListener("click", () => {
+themeToggle?.addEventListener("click", () => {
   document.body.classList.toggle("dark-mode");
 
   const dark = document.body.classList.contains("dark-mode");
 
-  localStorage.setItem(
-    "ishtop_theme",
-    dark ? "dark" : "light"
-  );
+  try { localStorage.setItem("ishtop_theme", dark ? "dark" : "light"); } catch (_) {}
 
   updateThemeButton();
 
@@ -595,21 +611,21 @@ function bindAuthButtons() {
 
 bindAuthButtons();
 
-$("#tabLogin").addEventListener("click", () => {
+$("#tabLogin")?.addEventListener("click", () => {
   switchAuthTab("login");
 });
 
-$("#tabRegister").addEventListener("click", () => {
+$("#tabRegister")?.addEventListener("click", () => {
   switchAuthTab("register");
 });
 
-$("#switchToRegisterLink").addEventListener("click", () => {
+$("#switchToRegisterLink")?.addEventListener("click", () => {
   switchAuthTab("register");
 });
 
-$("#closeAuthModal").addEventListener("click", closeAuthModal);
+$("#closeAuthModal")?.addEventListener("click", closeAuthModal);
 
-modal.addEventListener("click", event => {
+modal?.addEventListener("click", event => {
   if (event.target === modal) {
     closeAuthModal();
   }
@@ -622,7 +638,7 @@ document.addEventListener("keydown", event => {
 });
 
 // Ish beruvchi tanlanganda kompaniya maydonlari
-roleSelect.addEventListener("change", () => {
+roleSelect?.addEventListener("change", () => {
   const isEmployer = roleSelect.value === "Ish beruvchi";
 
   $("#employerFields").hidden = !isEmployer;
@@ -643,7 +659,7 @@ $$(".toggle-pass").forEach(button => {
 });
 
 // Boshlash
-registerForm.addEventListener("submit", event => {
+registerForm?.addEventListener("submit", event => {
   event.preventDefault();
 
   const error = $("#registerError");
@@ -709,7 +725,7 @@ registerForm.addEventListener("submit", event => {
 });
 
 // Hisobga kirish
-loginForm.addEventListener("submit", event => {
+loginForm?.addEventListener("submit", event => {
   event.preventDefault();
 
   const error = $("#loginError");
@@ -787,6 +803,7 @@ function renderAccount() {
         <small>${escapeHTML(user.role)}</small>
       </span>
 
+      <a class="profile-applications-link" href="#appliedJobsBlock">Arizalarim</a>
       <button class="logout-btn" id="logoutBtn" type="button">
         Chiqish
       </button>
@@ -804,7 +821,7 @@ function renderAccount() {
     employerView.hidden = true;
   }
 
-  $("#logoutBtn").addEventListener("click", () => {
+  $("#logoutBtn")?.addEventListener("click", () => {
     saveSession(null);
 
     showToast("Hisobdan chiqdingiz.");
@@ -912,7 +929,7 @@ let cvExtraSectionCount=0;
  add.addEventListener("click",()=>addRow());
  updateRows();
 })();
-\nbyId("addCvSectionBtn")?.addEventListener("click",()=>{
+byId("addCvSectionBtn")?.addEventListener("click",()=>{
  const container=byId("cvExtraSections");if(!container)return;
  if(cvExtraSectionCount>=8){showToast("Ko‘pi bilan 8 ta qo‘shimcha bo‘lim qo‘shishingiz mumkin.");return;}
  cvExtraSectionCount++;

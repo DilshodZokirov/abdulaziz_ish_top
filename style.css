@@ -3126,3 +3126,78 @@ body:not(.dark-mode) .cv-language-field{background:rgba(219,234,254,.38);border-
 body:not(.dark-mode) .cv-language-heading{color:#173253}
 body:not(.dark-mode) .cv-language-row select{background:#fff;color:#142b49}
 @media(max-width:560px){.cv-language-field{padding:12px}.cv-language-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:7px}.cv-language-remove{width:34px}}
+
+
+/* =========================================================
+   THEME FIX: day and night modes must be visually distinct.
+   These rules intentionally come last to override old winter
+   theme declarations that were forcing dark header in light mode.
+========================================================= */
+body:not(.dark-mode){
+ color:#142b49!important;background-color:#edf5ff!important;
+ background-image:radial-gradient(ellipse at 8% 5%,rgba(179,215,255,.45),transparent 34%),radial-gradient(ellipse at 92% 12%,rgba(255,202,211,.28),transparent 28%),linear-gradient(135deg,#edf5ff,#fbfdff 58%,#f1f6ff)!important;
+ --text:#142b49;--muted:#526b89;--border:rgba(42,83,135,.18);--bg:#edf5ff;--white:#fff;
+}
+body:not(.dark-mode) .topline{background:linear-gradient(90deg,#dcecff,#edf5ff)!important;color:#31547b!important}
+body:not(.dark-mode) .topline i{color:#3979c8!important}
+body:not(.dark-mode) .site-header{background:rgba(250,253,255,.92)!important;border-bottom:1px solid #d5e4f6!important;box-shadow:0 8px 28px rgba(28,69,119,.07)!important}
+body:not(.dark-mode) .brand,body:not(.dark-mode) .brand a{color:#17365a!important}
+body:not(.dark-mode) .brand small{color:#607895!important}
+body:not(.dark-mode) nav a{color:#294d78!important}
+body:not(.dark-mode) nav a:hover{color:#1764b8!important}
+body:not(.dark-mode) .hero{background:radial-gradient(circle at 86% 12%,rgba(207,42,66,.08),transparent 30%),radial-gradient(circle at 12% 85%,rgba(37,108,197,.09),transparent 28%),linear-gradient(120deg,#eaf4ff,#f8fbff 65%,#f0f6ff)!important;border-color:#d5e5f8!important;color:#142b49!important}
+body:not(.dark-mode) .hero h1,body:not(.dark-mode) .hero h2,body:not(.dark-mode) .section-head h2,body:not(.dark-mode) h1,body:not(.dark-mode) h2,body:not(.dark-mode) h3{color:#142b49!important;text-shadow:none!important}
+body:not(.dark-mode) .hero-lead,body:not(.dark-mode) .trust-row,body:not(.dark-mode) .section-head p,body:not(.dark-mode) .job-company,body:not(.dark-mode) .field-content small{color:#526b89!important}
+body:not(.dark-mode) .search-panel,body:not(.dark-mode) .search-field,body:not(.dark-mode) .stat,body:not(.dark-mode) .career-card,body:not(.dark-mode) .region-card,body:not(.dark-mode) .source-card,body:not(.dark-mode) .guide-card,body:not(.dark-mode) .smart-card,body:not(.dark-mode) .job-card,body:not(.dark-mode) .results-intro,body:not(.dark-mode) .art-window,body:not(.dark-mode) .float-pill,body:not(.dark-mode) .my-jobs-block{
+ background:rgba(255,255,255,.86)!important;border-color:#d3e2f4!important;color:#183251!important;box-shadow:0 14px 34px rgba(30,68,117,.09),inset 0 1px 0 rgba(255,255,255,.9)!important
+}
+body:not(.dark-mode) .search-field input,body:not(.dark-mode) .search-field select,body:not(.dark-mode) .smart-form-grid input,body:not(.dark-mode) .smart-label textarea,body:not(.dark-mode) input,body:not(.dark-mode) select,body:not(.dark-mode) textarea{
+ background:#fff!important;color:#142b49!important;border-color:#c1d3e9!important
+}
+body:not(.dark-mode) input::placeholder,body:not(.dark-mode) textarea::placeholder{color:#71849d!important;opacity:1!important}
+body:not(.dark-mode) .auth-btn.ghost,body:not(.dark-mode) .theme-toggle,body:not(.dark-mode) .language-control,body:not(.dark-mode) .career-more-btn,body:not(.dark-mode) .smart-btn.secondary,body:not(.dark-mode) .admin-mini-btn{
+ background:linear-gradient(180deg,#fff,#eaf3ff)!important;color:#21466f!important;border-color:#c5d9f1!important;box-shadow:0 3px 0 #d2e1f3,0 7px 15px rgba(35,77,128,.09)!important
+}
+body:not(.dark-mode) .search-submit,body:not(.dark-mode) .auth-btn.primary,body:not(.dark-mode) .resume-nav-btn,body:not(.dark-mode) .smart-btn:not(.secondary),body:not(.dark-mode) .auth-submit{
+ background:linear-gradient(135deg,#438fff,#1759b5)!important;color:#fff!important;border-color:#77b5ff!important;box-shadow:0 4px 0 #174783,0 10px 22px rgba(37,99,180,.2)!important
+}
+body:not(.dark-mode) .theme-toggle{color:#174d86!important}
+body:not(.dark-mode) .theme-toggle::before{color:#83b8f3!important}
+body:not(.dark-mode) .snowflake{color:#9bc5f5!important;text-shadow:0 0 8px #fff!important}
+body.dark-mode{
+ color:#eaf3ff!important;background-color:#061326!important;
+ background-image:radial-gradient(ellipse at 12% 4%,rgba(38,104,196,.25),transparent 34%),radial-gradient(ellipse at 90% 18%,rgba(72,132,218,.16),transparent 28%),linear-gradient(135deg,#061326,#0a1c35 55%,#07152a)!important;
+ --text:#eaf3ff;--muted:#b2c7e3;--border:rgba(148,193,246,.25);--bg:#0a1c35;--white:#102641;
+}
+body.dark-mode .topline{background:linear-gradient(90deg,#061020,#10294a,#071326)!important;color:#dcecff!important}
+body.dark-mode .site-header{background:rgba(5,17,34,.92)!important;border-color:rgba(148,193,246,.22)!important}
+body.dark-mode nav a{color:#d5e7ff!important}
+body.dark-mode .hero{background:radial-gradient(circle at 86% 12%,rgba(54,119,210,.24),transparent 32%),linear-gradient(120deg,#08172c,#10294a)!important;color:#eaf3ff!important}
+body.dark-mode .hero h1,body.dark-mode .hero h2,body.dark-mode .section-head h2,body.dark-mode h1,body.dark-mode h2,body.dark-mode h3{color:#f2f7ff!important}
+body.dark-mode .search-panel,body.dark-mode .search-field,body.dark-mode .stat,body.dark-mode .career-card,body.dark-mode .region-card,body.dark-mode .source-card,body.dark-mode .guide-card,body.dark-mode .smart-card,body.dark-mode .job-card,body.dark-mode .results-intro,body.dark-mode .art-window,body.dark-mode .float-pill,body.dark-mode .my-jobs-block{
+ background:rgba(13,32,57,.94)!important;border-color:rgba(139,184,239,.24)!important;color:#eaf3ff!important
+}
+body.dark-mode .theme-toggle{color:#ffdb8a!important}
+
+/* IshTop.uz job details, applications and about section */
+.job-detail-btn{border:0;background:transparent;color:#087f50;font-weight:800;cursor:pointer;text-align:left}.job-detail-btn:hover{text-decoration:underline}.about-section{padding-top:50px;padding-bottom:50px}.about-content{margin-top:16px;padding:24px;border:1px solid var(--border);border-radius:18px;background:var(--white);white-space:pre-wrap;overflow-wrap:anywhere}.job-modal[hidden]{display:none!important}.job-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:18px}.job-modal-backdrop{position:absolute;inset:0;background:rgba(3,12,25,.76);backdrop-filter:blur(7px)}.job-modal-panel{position:relative;width:min(780px,100%);max-height:min(88vh,900px);overflow:auto;padding:clamp(20px,4vw,36px);border:1px solid #d6e4ed;border-radius:22px;background:#fff;color:#172820;box-shadow:0 24px 80px #0005}.job-modal-close{position:sticky;top:0;float:right;width:38px;height:38px;border:0;border-radius:50%;background:#eef4f0;color:#172820;font-size:28px;line-height:1}.job-modal-panel h2{font-size:clamp(24px,4vw,34px);line-height:1.2;margin:12px 40px 8px 0}.job-modal-company{color:#64766c;font-weight:700;margin-bottom:20px}.job-modal-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}.job-modal-facts span{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:#f2f7f4;overflow-wrap:anywhere}.job-modal-facts b{font-size:12px;color:#6d7f74}.job-modal-section{padding:14px 0;border-bottom:1px solid #e6eee9}.job-modal-section h3{margin-bottom:7px}.job-modal-section p{white-space:pre-wrap;overflow-wrap:anywhere}.job-modal-panel #jobApplicationForm{display:grid;gap:12px;margin-top:22px}.job-modal-panel #jobApplicationForm label{display:grid;gap:6px;font-weight:700}.job-modal-panel #jobApplicationForm input{width:100%;padding:12px 14px;border:1px solid #d6e4dd;border-radius:11px;background:#fff;color:#172820}.job-application-status{margin:18px 0;padding:16px;border-radius:12px;background:#e7f8ed;color:#075c39;font-weight:800}.job-modal-open{overflow:hidden}.admin-page .admin-form textarea::placeholder{color:#9cb3ce}.admin-page .admin-wide-field{min-width:0}@media(max-width:620px){.job-modal-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.job-modal{padding:8px}.job-modal-panel{max-height:94vh;border-radius:16px;padding:18px}}
+
+/* Clear distinction: internal IshTop posts vs external search links */
+.job-card{background:linear-gradient(145deg,rgba(5,20,39,.98),rgba(11,35,62,.96))!important;border:1px solid rgba(111,169,236,.42)!important;color:#f0f6ff!important;box-shadow:0 18px 40px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.035)!important}.job-card h3,.job-card .job-company{color:#f2f7ff!important}.job-card .job-details,.job-card .job-actions small,.job-card small{color:#b7cbe4!important}.job-card .job-salary{color:#82bdff!important;font-weight:850}.job-card .job-badge{background:rgba(44,139,255,.15);border:1px solid rgba(97,165,255,.35);color:#8bc4ff}.job-card .external-badge{background:rgba(246,167,66,.12);border-color:rgba(246,167,66,.42);color:#ffc36c}.job-card .applied-badge{background:rgba(42,198,129,.12);border-color:rgba(42,198,129,.4);color:#7ce8b2}.job-detail-btn{display:inline-flex;align-items:center;justify-content:center;padding:10px 14px;border-radius:11px;background:linear-gradient(135deg,#3187f5,#1754b5);color:#fff!important;text-decoration:none!important;font-weight:800;border:1px solid rgba(255,255,255,.14)}.job-detail-btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.external-job-card{border-color:rgba(255,178,79,.48)!important;background:linear-gradient(145deg,#101f35,#172b46)!important}.applied-jobs-block{margin-top:28px;padding:clamp(18px,2.4vw,30px);border:1px solid rgba(75,151,232,.35);border-radius:22px;background:rgba(5,20,39,.78)}.job-application-status-inline{margin:10px 0;padding:10px 12px;border-radius:10px;background:rgba(37,190,119,.12);border:1px solid rgba(37,190,119,.28);color:#7ce8b2;font-weight:750}.job-application-company{color:#b7cbe4}.job-card .job-top{gap:12px}.job-card .job-actions{align-items:flex-end;gap:12px}.external-job-link{white-space:nowrap}@media(max-width:600px){.job-card .job-actions{align-items:stretch;flex-direction:column}.external-job-link{width:100%}}
+
+.profile-applications-link{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border-radius:10px;border:1px solid rgba(93,163,255,.5);background:rgba(39,124,225,.15);color:#b9d9ff;font-weight:800;text-decoration:none;font-size:12px;white-space:nowrap}.profile-applications-link:hover{background:rgba(39,124,225,.28)}body:not(.dark-mode) .profile-applications-link{color:#1558a6;background:#edf5ff;border-color:#b6d5fa}.user-chip{gap:10px}
+
+/* Job search cards: richer details and responsive pagination */
+.internal-job-card{background:linear-gradient(145deg,#07172b,#102b49)!important;border:1px solid rgba(67,157,255,.52)!important;box-shadow:0 16px 36px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.04)!important}
+.external-job-card{background:linear-gradient(145deg,#111d31,#1b2d46)!important;border:1px solid rgba(255,181,84,.46)!important}
+.job-card .internal-job-description,.job-card .external-job-description{color:#b8cce4;font-size:13px;line-height:1.65;margin:12px 0;min-height:42px}
+.job-card .job-details{display:flex;gap:8px;flex-wrap:wrap}
+.job-card .job-details span{background:rgba(127,174,228,.08);border:1px solid rgba(127,174,228,.14);border-radius:8px;padding:5px 8px}
+.job-card .external-badge{color:#ffc36c;background:rgba(255,181,84,.1);border:1px solid rgba(255,181,84,.34)}
+.results-pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px auto 8px;padding:14px;background:rgba(5,18,34,.7);border:1px solid rgba(103,159,226,.24);border-radius:16px}
+.results-pagination[hidden]{display:none!important}.pagination-pages{display:flex;gap:6px;flex-wrap:wrap}
+.pagination-page,.pagination-nav{min-height:38px;min-width:38px;padding:8px 12px;border-radius:10px;background:#102641;border:1px solid #2d4d70;color:#dcecff;font-weight:750;cursor:pointer}
+.pagination-page.active{background:linear-gradient(135deg,#398df6,#1a56b6);border-color:#7ab8ff;color:#fff;box-shadow:0 5px 16px rgba(33,112,224,.25)}
+.pagination-nav:disabled{opacity:.35;cursor:not-allowed}.results-pagination small{flex-basis:100%;text-align:center;color:#a8bfd9;font-size:12px}
+.no-jobs-result{grid-column:1/-1;padding:28px;border:1px dashed #3d5d7e;border-radius:16px;color:#dbeaff}
+@media(max-width:600px){.results-pagination{gap:5px;padding:10px}.pagination-nav{padding:8px;font-size:12px}.pagination-page{min-width:34px;padding:6px}.job-card .job-actions{align-items:stretch;flex-direction:column}.job-card .job-detail-btn{width:100%}}
