@@ -67,9 +67,9 @@
 <section class="section wrap admin-panel" id="adminPanel">
 <div class="section-head"><div><span class="kicker">ISHTOP ADMIN</span><h2>Vakansiyalarni boshqarish</h2><p>Yangi ish e’lonini kiriting. Qo‘shilgan e’lonlar bosh sahifadagi “Men joylashtirgan ishlar” bo‘limida ko‘rinadi.</p></div></div>
 <form class="admin-form" id="adminJobForm">
-<label>Lavozim<input id="adminTitle" required maxlength="120" placeholder="Masalan: Frontend dasturchi"></label>
+<label>Lavozim<input id="adminTitle" list="ishtopJobTitles" required maxlength="120" placeholder="Masalan: Frontend dasturchi"><datalist id="ishtopJobTitles"></datalist></label>
 <label>Kompaniya<input id="adminCompany" required maxlength="120" placeholder="Kompaniya nomi"></label>
-<label>Hudud<input id="adminRegion" required maxlength="80" placeholder="Toshkent shahri"></label>
+<label>Hudud<select id="adminRegion" required><option value="">Hududni tanlang</option></select></label>
 <label>Ish turi<select id="adminType"><option>To‘liq stavka</option><option>Yarim stavka</option><option>Masofaviy</option><option>Shartnoma asosida</option></select></label>
 <label>Oylik<input id="adminSalary" maxlength="80" placeholder="Kelishiladi"></label>
 <label>Kategoriya<select id="adminCategory" required><option value="">Tanlang</option></select></label>
