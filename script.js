@@ -848,7 +848,7 @@ function collectCvData() {
     phone: readValue("cvPhone"), email: readValue("cvEmail"),
     location: readValue("cvLocation"), links: readValue("cvLinks"),
     skills: readValue("cvSkills").split(/[,;\n]+/).map(x=>x.trim()).filter(Boolean),
-    languages: readValue("cvLanguages"), certificates: readValue("cvCertificates"),
+    languages: [...document.querySelectorAll("#cvLanguageRows .cv-language-row")].map(row=>{const name=row.querySelector(".cv-language-name")?.value||"";const level=row.querySelector(".cv-language-level")?.value||"";return name && level ? name+" — "+level : "";}).filter(Boolean).join(", ") || readValue("cvLanguages"), certificates: readValue("cvCertificates"),
     summary: readValue("cvSummary"), experienceYears: readValue("cvExperienceYears"), experience: readValue("cvExperience"),
     education: readValue("cvEducation"), projects: readValue("cvProjects"),
     extraSections: [...document.querySelectorAll(".cv-extra-section")].map(section=>({title:section.querySelector(".cv-extra-title")?.value.trim()||"",body:section.querySelector(".cv-extra-body")?.value.trim()||""})).filter(section=>section.title&&section.body),
@@ -881,7 +881,38 @@ function buildCvText(data) {
  "KASBIY PROFIL",data.summary,"ISH TAJRIBASI (YIL)",data.experienceYears?data.experienceYears+" yil":"",...(data.extraSections||[]).flatMap(section=>[section.title,section.body]),"KO‘NIKMALAR",data.skills.join(", "),"ISH TAJRIBASI",data.experience,"TA’LIM",data.education,"LOYIHALAR VA YUTUQLAR",data.projects,"TILLAR",data.languages,"SERTIFIKATLAR VA KURSLAR",data.certificates].filter(Boolean).join("\n\n");
 }
 let cvExtraSectionCount=0;
-byId("addCvSectionBtn")?.addEventListener("click",()=>{
+
+/* Resume language rows: user chooses each language and proficiency level. */
+(function initCvLanguages(){
+ const rows=byId("cvLanguageRows"), add=byId("addCvLanguageBtn");
+ if(!rows||!add)return;
+ const languageOptions=[["O‘zbek tili","O‘zbek tili"],["Ingliz tili","Ingliz tili"],["Rus tili","Rus tili"],["Turk tili","Turk tili"],["Nemis tili","Nemis tili"],["Fransuz tili","Fransuz tili"],["Arab tili","Arab tili"],["Xitoy tili","Xitoy tili"],["Koreys tili","Koreys tili"],["Yapon tili","Yapon tili"],["Boshqa","Boshqa"]];
+ const levels=["Ona tili","A1 — Boshlang‘ich","A2 — Elementar","B1 — O‘rta","B2 — O‘rtadan yuqori","C1 — Yuqori","C2 — Mukammal"];
+ const esc=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function updateRows(){
+   const all=[...rows.querySelectorAll(".cv-language-row")];
+   all.forEach((row,index)=>{
+     const remove=row.querySelector(".cv-language-remove");
+     remove.disabled=all.length===1;
+     remove.setAttribute("aria-label","Tilni olib tashlash");
+   });
+   add.disabled=all.length>=10;
+   add.textContent=all.length>=10?"Ko‘pi bilan 10 ta til":"＋ Yana til qo‘shish";
+ }
+ function addRow(name="",level="B1 — O‘rta"){
+   if(rows.querySelectorAll(".cv-language-row").length>=10)return;
+   const row=document.createElement("div");row.className="cv-language-row";
+   row.innerHTML='<label>Til<select class="cv-language-name">'+languageOptions.map(([value,label])=>'<option value="'+esc(value)+'">'+esc(label)+'</option>').join("")+'</select></label><label>Daraja<select class="cv-language-level">'+levels.map(value=>'<option value="'+esc(value)+'">'+esc(value)+'</option>').join("")+'</select></label><button class="cv-language-remove" type="button" aria-label="Tilni olib tashlash">×</button>';
+   rows.appendChild(row);
+   if(name)row.querySelector(".cv-language-name").value=name;
+   row.querySelector(".cv-language-level").value=level;
+   row.querySelector(".cv-language-remove").addEventListener("click",()=>{row.remove();updateRows();});
+   updateRows();
+ }
+ add.addEventListener("click",()=>addRow());
+ updateRows();
+})();
+\nbyId("addCvSectionBtn")?.addEventListener("click",()=>{
  const container=byId("cvExtraSections");if(!container)return;
  if(cvExtraSectionCount>=8){showToast("Ko‘pi bilan 8 ta qo‘shimcha bo‘lim qo‘shishingiz mumkin.");return;}
  cvExtraSectionCount++;
