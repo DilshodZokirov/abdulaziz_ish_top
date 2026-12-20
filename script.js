@@ -1436,3 +1436,51 @@ $("#closeAdminCodeModal")?.addEventListener("click",closeAdminCodeModal);
 adminCodeModal?.addEventListener("click",event=>{if(event.target===adminCodeModal)closeAdminCodeModal();});
 document.addEventListener("keydown",event=>{if(event.key==="Escape"&&adminCodeModal?.classList.contains("open"))closeAdminCodeModal();});
 $("#adminCodeForm")?.addEventListener("submit",event=>{event.preventDefault();if(adminCodeInput?.value.trim()!=="alfa2026"){if(adminCodeError)adminCodeError.hidden=false;adminCodeInput?.select();return;}closeAdminCodeModal();sessionStorage.setItem("ishtop_admin_demo_access","1");window.location.href="admin.html";});
+
+
+/* Shared controlled vocabularies for resume builder and admin job form. */
+(function initSharedJobOptions(){
+  const JOB_TITLES = ["Dasturchi","Frontend dasturchi","Backend dasturchi","Mobil dasturchi","Data analyst","AI mutaxassisi","Grafik dizayner","Marketing mutaxassisi","SMM mutaxassisi","Sotuvchi","Buxgalter","O‘qituvchi","Muhandis","Haydovchi","Shifokor","Hamshira","Oshpaz","Omborchi","Operator","HR menejer","Loyiha menejeri","Yurist","Quruvchi","Elektrik","Kassir","Administrator","Tester","DevOps muhandisi","UI/UX dizayner","Kontent menejeri","Kuryer","Farmatsevt","Tikuvchi","Call-markaz operatori","Boshqa"];
+  const REGIONS = ["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg‘ona","Jizzax","Xorazm","Namangan","Navoiy","Qashqadaryo","Samarqand","Sirdaryo","Surxondaryo","Qoraqalpog‘iston Respublikasi"];
+  const TYPES = ["To‘liq stavka","Yarim stavka","Masofaviy","Shartnoma asosida","Amaliyot / stajirovka","Frilanser"];
+  const norm = value => String(value || "").toLocaleLowerCase("uz").replace(/[’‘']/g,"").trim();
+  const roleSelect = document.querySelector("#cvRole");
+  if(roleSelect){
+    const previous = roleSelect.value;
+    roleSelect.innerHTML = '<option value="">Kasbni tanlang</option>' + JOB_TITLES.map(title => '<option value="' + escapeHTML(title) + '">' + escapeHTML(title) + '</option>').join("");
+    if(previous && JOB_TITLES.includes(previous)) roleSelect.value = previous;
+  }
+  const titleList = document.querySelector("#ishtopJobTitles");
+  if(titleList) titleList.innerHTML = JOB_TITLES.filter(title=>title!=="Boshqa").map(title => '<option value="' + escapeHTML(title) + '"></option>').join("");
+  const regionSelect = document.querySelector("#adminRegion");
+  if(regionSelect) regionSelect.innerHTML = '<option value="">Hududni tanlang</option>' + REGIONS.map(region => '<option value="' + escapeHTML(region) + '">' + escapeHTML(region) + '</option>').join("");
+  const typeSelect = document.querySelector("#adminType");
+  if(typeSelect) typeSelect.innerHTML = TYPES.map(type=>'<option value="' + escapeHTML(type) + '">' + escapeHTML(type) + '</option>').join("");
+  const categorySelect = document.querySelector("#adminCategory");
+  if(categorySelect && typeof CAREER_CATEGORIES !== "undefined") categorySelect.innerHTML = '<option value="">Kategoriyani tanlang</option>' + CAREER_CATEGORIES.map(c => '<option value="' + escapeHTML(c.title) + '">' + escapeHTML(c.title) + '</option>').join("");
+  function inferCategory(title){
+    const t=norm(title);
+    const rules=[
+      [/frontend|backend|mobil dasturchi|dasturchi|devops|tester|kiberxavfsizlik|data analyst|ai mutaxassisi|game developer/,"IT va dasturlash"],
+      [/marketing|smm|kontent|pr mutaxassisi/,"Marketing va SMM"],
+      [/sotuvchi|kassir|merchandis/,"Savdo va chakana savdo"],
+      [/buxgalter|auditor|bank|sugurta|soliq/,"Moliya va buxgalteriya"],
+      [/oqituvchi|repetitor|stajyor/,"Ta’lim va repetitorlik"],
+      [/muhandis|elektrik|santexnik|texnik yordam/,"Muhandislik"],
+      [/haydovchi|kuryer|logistika/,"Logistika va transport"],
+      [/shifokor|hamshira|farmatsevt|tibbiyot/,"Tibbiyot va farmatsiya"],
+      [/dizayner|ui.?ux|grafik dizayner/,"Dizayn va kreativ"],
+      [/operator|call-markaz|mijozlarga xizmat/,"Mijozlarga xizmat"],
+      [/hr menejer|kadrlar/,"HR va kadrlar"],
+      [/yurist|huquq/,"Yuridik xizmatlar"],
+      [/quruvchi|qurilish/,"Qurilish"],
+      [/omborchi|ombor/,"Ombor va ta’minot"],
+      [/oshpaz|restoran/,"Restoran va umumiy ovqatlanish"]
+    ];
+    for(const [pattern,category] of rules) if(pattern.test(t)) return category;
+    return "";
+  }
+  const titleInput=document.querySelector("#adminTitle");
+  if(titleInput && categorySelect) titleInput.addEventListener("input",()=>{const guessed=inferCategory(titleInput.value);if(guessed && [...categorySelect.options].some(o=>o.value===guessed)) categorySelect.value=guessed;});
+})();
+
