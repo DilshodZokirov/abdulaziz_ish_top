@@ -42,41 +42,32 @@ function escapeHTML(value) {
 ========================= */
 
 const SOURCES = {
-  hh: {
-    name: "HeadHunter",
-    logo: "hh",
-    cls: "hh",
-    search: (query) =>
-      `https://hh.uz/search/vacancy/?text=${encodeURIComponent(query)}`
-  },
-
-  olx: {
-    name: "OLX Ish",
-    logo: "OLX",
-    cls: "olx",
-    search: (query) =>
-      `https://www.olx.uz/rabota/q-${encodeURIComponent(query)}/`
-  },
-
-  national: {
-    name: "Milliy vakansiyalar bazasi",
-    logo: "ish",
-    cls: "national",
-    search: () => "https://ish.mehnat.uz/"
-  },
-
-  ishkop: {
-    name: "Ishkop",
-    logo: "IK",
-    cls: "ishkop",
-    search: (query) =>
-      `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishkop.uz")}`
-  },
-
-  ishbor: {
-    name: "Ishbor", logo: "IB", cls: "ishbor",
-    search: (query) => `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishbor.uz")}`
-  },
+  hh: { name: "HeadHunter", logo: "hh", cls: "hh", search: q => `https://hh.uz/search/vacancy/?text=${encodeURIComponent(q)}` },
+  olx: { name: "OLX Ish", logo: "OLX", cls: "olx", search: q => `https://www.olx.uz/rabota/q-${encodeURIComponent(q)}/` },
+  national: { name: "Milliy vakansiyalar bazasi", logo: "ish", cls: "national", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:ish.mehnat.uz")}` },
+  ishkop: { name: "Ishkop", logo: "IK", cls: "ishkop", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:ishkop.uz")}` },
+  ishbor: { name: "Ishbor", logo: "IB", cls: "ishbor", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:ish-bor.uz")}` },
+  linkedin: { name: "LinkedIn Jobs", logo: "in", cls: "linkedin", search: q => `https://www.linkedin.com/jobs/search/?keywords=${encodeURIComponent(q)}` },
+  jooble: { name: "Jooble", logo: "J", cls: "jooble", search: q => `https://uz.jooble.org/SearchResult?ukw=${encodeURIComponent(q)}` },
+  gorodrabot: { name: "GorodRabot", logo: "GR", cls: "gorodrabot", search: q => `https://tashkent.gorodrabot.uz/?q=${encodeURIComponent(q)}` },
+  uzjobs: { name: "UzJobs", logo: "UJ", cls: "uzjobs", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:uzjobs.uz")}` },
+  ishuz: { name: "Ish.uz", logo: "I", cls: "ishuz", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:ish.uz")}` },
+  bisyor: { name: "Bisyor", logo: "B", cls: "bisyor", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:bisyor.uz vakansiya")}` },
+  rabota: { name: "Rabota.uz", logo: "R", cls: "rabota", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:rabota.uz")}` },
+  vacandi: { name: "Vacandi", logo: "V", cls: "vacandi", search: q => `https://vacandi.uz/en?search=${encodeURIComponent(q)}` },
+  itjobs: { name: "IT-Jobs.uz", logo: "IT", cls: "itjobs", search: q => `https://it-jobs.uz/en?search=${encodeURIComponent(q)}` },
+  nedis: { name: "NEDIS", logo: "N", cls: "nedis", search: q => `https://nedis.uz/en?search=${encodeURIComponent(q)}` },
+  osonish: { name: "Oson Ish", logo: "OI", cls: "osonish", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:osonish.uz")}` },
+  argos: { name: "Davlat vakansiyalari (ARGOS)", logo: "A", cls: "argos", search: q => `https://www.google.com/search?q=${encodeURIComponent(q + " site:vacancy.argos.uz")}` },
+  indeed: { name: "Indeed", logo: "IN", cls: "indeed", search: q => `https://www.indeed.com/jobs?q=${encodeURIComponent(q)}&l=Uzbekistan` },
+  glassdoor: { name: "Glassdoor", logo: "G", cls: "glassdoor", search: q => `https://www.glassdoor.com/Job/jobs.htm?sc.keyword=${encodeURIComponent(q)}&locT=C&locId=0` },
+  simplyhired: { name: "SimplyHired", logo: "SH", cls: "simplyhired", search: q => `https://www.simplyhired.com/search?q=${encodeURIComponent(q)}&l=Uzbekistan` },
+  careerjet: { name: "Careerjet Uzbekistan", logo: "CJ", cls: "careerjet", search: q => `https://www.careerjet.uz/search/jobs?s=${encodeURIComponent(q)}` },
+  habr: { name: "Habr Career", logo: "HC", cls: "habr", search: q => `https://career.habr.com/vacancies?query=${encodeURIComponent(q)}` },
+  weworkremotely: { name: "We Work Remotely", logo: "WWR", cls: "weworkremotely", search: q => `https://weworkremotely.com/remote-jobs/search?term=${encodeURIComponent(q)}` },
+  remoteok: { name: "Remote OK", logo: "RO", cls: "remoteok", search: q => `https://remoteok.com/remote-jobs?search=${encodeURIComponent(q)}` },
+  wellfound: { name: "Wellfound", logo: "W", cls: "wellfound", search: q => `https://wellfound.com/jobs?query=${encodeURIComponent(q)}` },
+  djinni: { name: "Djinni", logo: "D", cls: "djinni", search: q => `https://djinni.co/jobs/?primary_keyword=${encodeURIComponent(q)}` },
   ishtop: { name: "IshTop.uz", logo: "IT", cls: "ishtop", search: () => "#myJobsBlock" }
 };
 
@@ -215,7 +206,7 @@ function jobSearchTerms(query) {
 function getExternalSearchCards(query, region="") {
   const searchText = [String(query || "").trim(), String(region || "").trim()].filter(Boolean).join(" ");
   if (!searchText) return [];
-  return ["hh","olx","national","ishkop","ishbor"].map(source => {
+  return Object.keys(SOURCES).filter(source => source !== "ishtop").map(source => {
     const platform = SOURCES[source];
     return {
       id: "external-search-" + source,
