@@ -74,12 +74,10 @@ const SOURCES = {
   },
 
   ishbor: {
-    name: "Ishbor",
-    logo: "IB",
-    cls: "ishbor",
-    search: (query) =>
-      `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishbor.uz")}`
-  }
+    name: "Ishbor", logo: "IB", cls: "ishbor",
+    search: (query) => `https://www.google.com/search?q=${encodeURIComponent(query + " ish site:ishbor.uz")}`
+  },
+  ishtop: { name: "IshTop.uz", logo: "IT", cls: "ishtop", search: () => "#myJobsBlock" }
 };
 
 /* =========================
@@ -158,10 +156,14 @@ const SAMPLE_JOBS = [
 
 
 const CAREER_CATEGORIES=[{"title":"IT va dasturlash","query":"Dasturchi"},{"title":"Marketing va SMM","query":"Marketing SMM"},{"title":"Savdo va chakana savdo","query":"Sotuvchi"},{"title":"Moliya va buxgalteriya","query":"Buxgalter"},{"title":"Ta’lim va repetitorlik","query":"O‘qituvchi"},{"title":"Muhandislik","query":"Muhandis"},{"title":"Logistika va transport","query":"Logistika haydovchi"},{"title":"Tibbiyot va farmatsiya","query":"Tibbiyot"},{"title":"Dizayn va kreativ","query":"Grafik dizayner"},{"title":"Mijozlarga xizmat","query":"Operator"},{"title":"HR va kadrlar","query":"HR menejer"},{"title":"Yuridik xizmatlar","query":"Yurist"},{"title":"Qurilish","query":"Quruvchi"},{"title":"Arxitektura","query":"Arxitektor"},{"title":"Ishlab chiqarish","query":"Ishlab chiqarish"},{"title":"Ombor va ta’minot","query":"Omborchi"},{"title":"Mehmonxona va turizm","query":"Turizm"},{"title":"Restoran va umumiy ovqatlanish","query":"Oshpaz"},{"title":"Tozalash va xo‘jalik","query":"Farrosh"},{"title":"Xavfsizlik","query":"Qo‘riqchi"},{"title":"Haydovchilik","query":"Haydovchi"},{"title":"Avtomobil servisi","query":"Avtomexanik"},{"title":"Elektrik va santexnika","query":"Elektrik"},{"title":"Telekommunikatsiya","query":"Telekommunikatsiya"},{"title":"Bank ishi","query":"Bank"},{"title":"Sug‘urta","query":"Sug‘urta"},{"title":"Audit va soliq","query":"Auditor"},{"title":"Ko‘chmas mulk","query":"Rieltor"},{"title":"Call-markaz","query":"Call center"},{"title":"Kontent va kopirayting","query":"Kopirayter"},{"title":"Jurnalistika va media","query":"Jurnalist"},{"title":"Foto va video","query":"Videograf"},{"title":"Tarjima","query":"Tarjimon"},{"title":"Ilm-fan va tadqiqot","query":"Tadqiqotchi"},{"title":"Davlat xizmati","query":"Davlat xizmati"},{"title":"Qishloq xo‘jaligi","query":"Agronom"},{"title":"Veterinariya","query":"Veterinar"},{"title":"Ekologiya","query":"Ekolog"},{"title":"Energetika","query":"Energetika"},{"title":"Konchilik","query":"Konchi"},{"title":"Kimyo va laboratoriya","query":"Laborant"},{"title":"Sifat nazorati","query":"Sifat nazorati"},{"title":"Texnik yordam","query":"Texnik yordam"},{"title":"Kiberxavfsizlik","query":"Kiberxavfsizlik"},{"title":"Ma’lumotlar tahlili","query":"Data analyst"},{"title":"Loyiha boshqaruvi","query":"Project manager"},{"title":"Mahsulot boshqaruvi","query":"Product manager"},{"title":"Biznes tahlili","query":"Business analyst"},{"title":"Elektron tijorat","query":"E-commerce"},{"title":"Xaridlar va procurement","query":"Xaridlar"},{"title":"Yetkazib berish","query":"Kuryer"},{"title":"Moda va tikuvchilik","query":"Tikuvchi"},{"title":"Go‘zallik va parvarish","query":"Sartarosh"},{"title":"Sport va fitnes","query":"Fitness trener"},{"title":"Bolalar parvarishi","query":"Enaga"},{"title":"Uy xizmatlari","query":"Uy xizmatchisi"},{"title":"Ta’mirlash ustasi","query":"Usta"},{"title":"Aloqa va PR","query":"PR mutaxassisi"},{"title":"Tadbirlar tashkiloti","query":"Event menejer"},{"title":"Sun’iy intellekt","query":"AI mutaxassisi"},{"title":"O‘yin ishlab chiqish","query":"Game developer"},{"title":"Frontend ishlab chiqish","query":"Frontend"},{"title":"Backend ishlab chiqish","query":"Backend"},{"title":"Mobil ilovalar","query":"Mobil dasturchi"},{"title":"Testlash va QA","query":"Tester"},{"title":"DevOps va bulut","query":"DevOps"},{"title":"Tarmoq administratori","query":"Tarmoq admin"},{"title":"Ma’lumotlar bazasi","query":"Database admin"},{"title":"Kassir","query":"Kassir"},{"title":"Merchandising","query":"Merchandiser"},{"title":"Frilanserlik","query":"Freelancer"},{"title":"Masofaviy ishlar","query":"Masofaviy ish"},{"title":"Amaliyot va stajirovka","query":"Stajyor"},{"title":"Rahbarlik va menejment","query":"Direktor"},{"title":"Kotibiyat va ofis","query":"Ofis menejeri"},{"title":"Ma’muriy ishlar","query":"Administrator"},{"title":"Tashqi savdo","query":"Eksport import"},{"title":"Mijozlar muvaffaqiyati","query":"Customer success"},{"title":"Psixolog","query":"Psixolog"},{"title":"Tikuvchilik","query":"Tikuvchi"},{"title":"Farmatsevt","query":"Farmatsevt"}];
+const ADMIN_CATEGORIES_KEY="ishtop_admin_categories_demo_v1";
+function getCustomCategories(){try{return JSON.parse(localStorage.getItem(ADMIN_CATEGORIES_KEY)||"[]").filter(name=>typeof name==="string"&&name.trim())}catch{return []}}
+function getCareerCategories(){const all=[...CAREER_CATEGORIES,...getCustomCategories().map(title=>({title,query:title}))];const seen=new Set();return all.filter(cat=>{const key=normalize(cat.title);if(seen.has(key))return false;seen.add(key);return true;})}
+function renderAdminCategoryOptions(selected=""){const select=$("#adminCategory");if(!select)return;select.innerHTML='<option value="">Tanlang</option>'+getCareerCategories().map(c=>'<option value="'+escapeHTML(c.title)+'">'+escapeHTML(c.title)+'</option>').join("");if(selected)select.value=selected;}
 function renderCareerCategories(){
  const grid=$(".career-grid"); if(!grid)return;
  const existing=new Set([...grid.querySelectorAll("[data-query]")].map(el=>normalize(el.dataset.query)));
- CAREER_CATEGORIES.forEach((cat,i)=>{if(existing.has(normalize(cat.query)))return;const b=document.createElement("button");b.type="button";b.className="career-card";b.dataset.query=cat.query;b.innerHTML='<span class="career-emoji">'+["⌘","◈","▱","▦","▤","⚙","⇄","✚"][i%8]+'</span><b>'+escapeHTML(cat.title)+'</b><small>Shu yo‘nalishdagi ishlarni qidiring</small><span class="card-arrow">↗</span>';grid.appendChild(b);});
+ getCareerCategories().forEach((cat,i)=>{if(existing.has(normalize(cat.query)))return;const b=document.createElement("button");b.type="button";b.className="career-card";b.dataset.query=cat.query;b.innerHTML='<span class="career-emoji">'+["⌘","◈","▱","▦","▤","⚙","⇄","✚"][i%8]+'</span><b>'+escapeHTML(cat.title)+'</b><small>Shu yo‘nalishdagi ishlarni qidiring</small><span class="card-arrow">↗</span>';grid.appendChild(b);});
  const cards=[...grid.querySelectorAll(".career-card")];
  cards.forEach((card,i)=>{card.classList.toggle("career-card-extra",i>=10);});
  const more=$("#careerMoreBtn"), count=$("#careerMoreCount");
@@ -180,14 +182,16 @@ function getAdminJobs(){try{return JSON.parse(localStorage.getItem(ADMIN_JOBS_KE
 function getAllJobs(){return [...getAdminJobs(),...SAMPLE_JOBS]}
 function renderAdminJobs(){const list=$("#adminJobsList");if(!list)return;const jobs=getAdminJobs();$("#adminJobCount").textContent=jobs.length+" ta";list.innerHTML=jobs.length?"":'<p class="smart-note">Hozircha vakansiya yo‘q.</p>';jobs.forEach(job=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(job.title)+'</b><small>'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+' · '+escapeHTML(job.category)+'</small></div><button type="button" class="admin-delete" data-delete-job="'+escapeHTML(job.id)+'">O‘chirish</button>';list.appendChild(row);});}
 if(document.body.classList.contains("admin-page")&&$("#adminPanel")){
- $("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");
+ renderAdminCategoryOptions();
  renderAdminJobs();
 }
-function openAdminPanel(){$("#adminPanel").hidden=false;$("#adminCategory").innerHTML='<option value="">Tanlang</option>'+CAREER_CATEGORIES.map(c=>'<option>'+escapeHTML(c.title)+'</option>').join("");renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+function openAdminPanel(){$("#adminPanel").hidden=false;renderAdminCategoryOptions();renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 $("#openAdminPanel")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#footerAdminLink")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#closeAdminPanel")?.addEventListener("click",()=>$("#adminPanel").hidden=true);
-$("#adminJobForm")?.addEventListener("submit",e=>{e.preventDefault();const url=$("#adminUrl").value.trim();if(url&&!/^https?:\/\//i.test(url)){showToast("Havola https:// bilan boshlansin.");return;}const job={id:String(Date.now()),title:$("#adminTitle").value.trim(),company:$("#adminCompany").value.trim(),region:$("#adminRegion").value.trim(),category:$("#adminCategory").value,type:$("#adminType").value,salary:$("#adminSalary").value.trim()||"Kelishiladi",source:$("#adminSource").value,url,custom:true};const all=getAdminJobs();all.unshift(job);localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(all));$("#adminJobForm").reset();renderAdminJobs();showToast("Vakansiya ushbu brauzerga saqlandi.")});
+$("#adminCategoryAddBtn")?.addEventListener("click",()=>{const input=$("#adminCategoryNew"),name=(input?.value||"").trim();if(!name){showToast("Yangi kategoriya nomini kiriting.");input?.focus();return;}if(name.length>60){showToast("Kategoriya nomi 60 belgidan oshmasin.");return;}if(getCareerCategories().some(c=>normalize(c.title)===normalize(name))){showToast("Bu kategoriya allaqachon mavjud.");return;}const categories=getCustomCategories();categories.push(name);try{localStorage.setItem(ADMIN_CATEGORIES_KEY,JSON.stringify(categories));}catch{showToast("Kategoriya saqlanmadi. Brauzer xotirasini tekshiring.");return;}renderAdminCategoryOptions(name);input.value="";renderCareerCategories();showToast("Kategoriya qo‘shildi.");});
+$("#adminCategoryNew")?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#adminCategoryAddBtn")?.click();}});
+$("#adminJobForm")?.addEventListener("submit",e=>{e.preventDefault();const job={id:String(Date.now()),title:$("#adminTitle").value.trim(),company:$("#adminCompany").value.trim(),region:$("#adminRegion").value.trim(),category:$("#adminCategory").value,type:$("#adminType").value,salary:$("#adminSalary").value.trim()||"Kelishiladi",source:"ishtop",url:"",custom:true};const all=getAdminJobs();all.unshift(job);localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(all));$("#adminJobForm").reset();renderAdminCategoryOptions();renderAdminJobs();showToast("Vakansiya IshTop.uz ga saqlandi.");});
 $("#adminJobsList")?.addEventListener("click",e=>{const b=e.target.closest("[data-delete-job]");if(!b)return;localStorage.setItem(ADMIN_JOBS_KEY,JSON.stringify(getAdminJobs().filter(j=>j.id!==b.dataset.deleteJob)));renderAdminJobs();showToast("Vakansiya o‘chirildi.")});
 /* =========================
    3. QIDIRUV FUNKSIYASI
@@ -200,7 +204,7 @@ function renderMyJobs(){
  jobs.forEach(job=>{
   const card=document.createElement("article");card.className="job-card";
   const source=SOURCES[job.source]||SOURCES.hh;
-  card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>'+escapeHTML(source.name)+'</span></div><span class="job-badge">ISHTOP E’LONI</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><div class="job-actions"><small>'+escapeHTML(job.category||"Umumiy")+'</small><a href="'+escapeHTML(job.url||source.search(job.title))+'" target="_blank" rel="noopener noreferrer">Vakansiyani ko‘rish ↗</a></div>';
+  card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>IshTop.uz</span></div><span class="job-badge">ISHTOP E’LONI</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><div class="job-actions"><small>'+escapeHTML(job.category||"Umumiy")+'</small><strong>IshTop.uz e’loni</strong></div>';
   grid.appendChild(card);
  });
  if(empty)empty.hidden=jobs.length>0;
@@ -277,12 +281,7 @@ function searchJobs(query, region) {
       </div>
 
       <div class="job-actions">
-        <small>Namunaviy ma’lumot</small>
-        <a href="${job.url || source.search(query || job.title)}"
-           target="_blank"
-           rel="noopener noreferrer">
-          Manbada ko‘rish ↗
-        </a>
+        ${job.custom ? `<small>${escapeHTML(job.category || "Umumiy")}</small><strong>IshTop.uz e’loni</strong>` : `<small>Namunaviy ma’lumot</small><a href="${job.url || source.search(query || job.title)}" target="_blank" rel="noopener noreferrer">Manbada ko‘rish ↗</a>`}
       </div>
     `;
 
