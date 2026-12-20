@@ -332,7 +332,7 @@ function searchJobs(query, region) {
 }
 
 // Qidiruv formasi
-$("#searchForm").addEventListener("submit", event => {
+$("#searchForm")?.addEventListener("submit", event => {
   if (!getCurrentUser()) {
     event.preventDefault();
     sessionStorage.setItem("ishtop_pending_search", JSON.stringify({query:$("#jobQuery").value,region:$("#regionSelect").value}));
@@ -392,7 +392,7 @@ $$(".region-card").forEach(card => {
    4. MOBIL MENYU
 ========================= */
 
-$("#mobileMenu").addEventListener("click", () => {
+$("#mobileMenu")?.addEventListener("click", () => {
   const nav = $("#mainNav");
 
   nav.classList.toggle("open");
@@ -415,7 +415,8 @@ $$("#mainNav a").forEach(link => {
 ========================= */
 
 const themeToggle = $("#themeToggle");
-const savedTheme = localStorage.getItem("ishtop_theme");
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("ishtop_theme") || "light"; } catch (_) {}
 
 if (savedTheme === "dark") {
   document.body.classList.add("dark-mode");
@@ -432,15 +433,12 @@ function updateThemeButton() {
 
 updateThemeButton();
 
-themeToggle.addEventListener("click", () => {
+themeToggle?.addEventListener("click", () => {
   document.body.classList.toggle("dark-mode");
 
   const dark = document.body.classList.contains("dark-mode");
 
-  localStorage.setItem(
-    "ishtop_theme",
-    dark ? "dark" : "light"
-  );
+  try { localStorage.setItem("ishtop_theme", dark ? "dark" : "light"); } catch (_) {}
 
   updateThemeButton();
 
@@ -595,21 +593,21 @@ function bindAuthButtons() {
 
 bindAuthButtons();
 
-$("#tabLogin").addEventListener("click", () => {
+$("#tabLogin")?.addEventListener("click", () => {
   switchAuthTab("login");
 });
 
-$("#tabRegister").addEventListener("click", () => {
+$("#tabRegister")?.addEventListener("click", () => {
   switchAuthTab("register");
 });
 
-$("#switchToRegisterLink").addEventListener("click", () => {
+$("#switchToRegisterLink")?.addEventListener("click", () => {
   switchAuthTab("register");
 });
 
-$("#closeAuthModal").addEventListener("click", closeAuthModal);
+$("#closeAuthModal")?.addEventListener("click", closeAuthModal);
 
-modal.addEventListener("click", event => {
+modal?.addEventListener("click", event => {
   if (event.target === modal) {
     closeAuthModal();
   }
@@ -622,7 +620,7 @@ document.addEventListener("keydown", event => {
 });
 
 // Ish beruvchi tanlanganda kompaniya maydonlari
-roleSelect.addEventListener("change", () => {
+roleSelect?.addEventListener("change", () => {
   const isEmployer = roleSelect.value === "Ish beruvchi";
 
   $("#employerFields").hidden = !isEmployer;
@@ -643,7 +641,7 @@ $$(".toggle-pass").forEach(button => {
 });
 
 // Boshlash
-registerForm.addEventListener("submit", event => {
+registerForm?.addEventListener("submit", event => {
   event.preventDefault();
 
   const error = $("#registerError");
@@ -709,7 +707,7 @@ registerForm.addEventListener("submit", event => {
 });
 
 // Hisobga kirish
-loginForm.addEventListener("submit", event => {
+loginForm?.addEventListener("submit", event => {
   event.preventDefault();
 
   const error = $("#loginError");
@@ -804,7 +802,7 @@ function renderAccount() {
     employerView.hidden = true;
   }
 
-  $("#logoutBtn").addEventListener("click", () => {
+  $("#logoutBtn")?.addEventListener("click", () => {
     saveSession(null);
 
     showToast("Hisobdan chiqdingiz.");
