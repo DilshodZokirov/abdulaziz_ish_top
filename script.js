@@ -251,14 +251,13 @@ function searchJobs(query, region, page=1, scroll=true) {
   const internal=getAllJobs().filter(job=>!job.external).filter(job=>{
     const text=normalize([job.title,job.company,job.region,job.category,job.description,job.requirements,...Object.values(job.i18n||{}).flatMap(field=>Object.values(field||{}))].join(" "));
     const queryMatch=!q||terms.some(term=>text.includes(term)||term.split(" ").some(word=>word.length>2&&text.includes(word)));
-    return queryMatch&&(!r||normalize(job.region).includes(r));
+    const regionText=normalize([job.region,...Object.values(job.i18n?.region||{})].join(" "));return queryMatch&&(!r||regionText.includes(r));
   });
-  const external=getExternalSearchCards(query,region);
-  const combined=[...internal.map(job=>({...job,external:false})),...external];
+  const combined=internal.map(job=>({...job,external:false}));
   const totalPages=Math.max(1,Math.ceil(combined.length/JOBS_PER_PAGE));
   const current=Math.min(activeJobSearch.page,totalPages);activeJobSearch.page=current;
   const pageItems=combined.slice((current-1)*JOBS_PER_PAGE,current*JOBS_PER_PAGE);
-  intro.innerHTML='<span class="results-symbol">✓</span><div><b>“'+escapeHTML(query||"Barcha ishlar")+'” bo‘yicha qidiruv</b><small>'+escapeHTML(region||"Barcha hududlar")+' · '+internal.length+' ta IshTop e’loni · '+external.length+' ta tashqi qidiruv havolasi</small></div>';
+  intro.innerHTML='<span class="results-symbol">✓</span><div><b>“'+escapeHTML(query||"Barcha ishlar")+'” bo‘yicha qidiruv</b><small>'+escapeHTML(region||"Barcha hududlar")+' · '+internal.length+' ta vakansiya · HeadHunter, Ishbor va IshTop e’lonlari</small></div>';
   grid.innerHTML="";
   if(!pageItems.length){grid.innerHTML='<div class="no-jobs-result"><h3>Hozircha mos vakansiya topilmadi</h3><p>Boshqa kasb yoki hudud bilan qidirib ko‘ring.</p></div>';}
   pageItems.forEach(job=>{
