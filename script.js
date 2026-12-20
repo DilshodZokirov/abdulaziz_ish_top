@@ -910,7 +910,7 @@ let cvExtraSectionCount=0;
  add.addEventListener("click",()=>addRow());
  updateRows();
 })();
-\nbyId("addCvSectionBtn")?.addEventListener("click",()=>{
+byId("addCvSectionBtn")?.addEventListener("click",()=>{
  const container=byId("cvExtraSections");if(!container)return;
  if(cvExtraSectionCount>=8){showToast("Ko‘pi bilan 8 ta qo‘shimcha bo‘lim qo‘shishingiz mumkin.");return;}
  cvExtraSectionCount++;
