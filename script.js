@@ -1374,7 +1374,7 @@ byId("notifyBtn").addEventListener("click", () => {
     if (heroEyebrow) {
       const eyebrowText = language === "en" ? "New opportunities for your career" : language === "ru" ? "Новые возможности для вашей карьеры" : "Karyerangiz uchun yangi imkoniyat";
       const textNode = [...heroEyebrow.childNodes].find(node => node.nodeType === Node.TEXT_NODE);
-      if (textNode) textNode.nodeValue = eyebrowText;
+      if (textNode && textNode.nodeValue !== eyebrowText) textNode.nodeValue = eyebrowText;
     }
     const jobsDisclaimer = document.querySelector("#jobsDisclaimer");
     const disclaimerText = language === "en"
