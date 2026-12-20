@@ -14,8 +14,8 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap"
     rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=ishtop-admin-separate-1">
-  <script src="script.js?v=ishtop-santa-4" defer></script>
+  <link rel="stylesheet" href="style.css?v=ishtop-mvp-polish-2">
+  <script src="script.js?v=ishtop-mvp-polish-2" defer></script>
 </head>
 
 <body>
@@ -659,7 +659,7 @@
             <label>Shahar / manzil<input id="cvLocation" placeholder="Toshkent, O‘zbekiston"></label>
             <label>Portfolio / LinkedIn<input id="cvLinks" placeholder="linkedin.com/in/... yoki portfolio URL"></label>
             <label>Ko‘nikmalar<input id="cvSkills" required placeholder="HTML, CSS, JavaScript"></label>
-            <label>Tillar<input id="cvLanguages" placeholder="O‘zbek — ona tili, Ingliz — B2"></label>
+            <div class="cv-language-field"><div class="cv-language-heading"><span>Tillar va bilish darajasi</span><small>Tilni tanlang, darajasini belgilang</small></div><div id="cvLanguageRows" class="cv-language-rows"><div class="cv-language-row"><label>Til<select class="cv-language-name"><option value="O‘zbek tili" selected>O‘zbek tili</option><option>Ingliz tili</option><option>Rus tili</option><option>Turk tili</option><option>Nemis tili</option><option>Fransuz tili</option><option>Arab tili</option><option>Xitoy tili</option><option>Koreys tili</option><option>Yapon tili</option><option>Boshqa</option></select></label><label>Daraja<select class="cv-language-level"><option value="Ona tili" selected>Ona tili</option><option>A1 — Boshlang‘ich</option><option>A2 — Elementar</option><option>B1 — O‘rta</option><option>B2 — O‘rtadan yuqori</option><option>C1 — Yuqori</option><option>C2 — Mukammal</option></select></label><button class="cv-language-remove" type="button" aria-label="Tilni olib tashlash" disabled>×</button></div></div><button id="addCvLanguageBtn" class="smart-btn secondary cv-language-add" type="button">＋ Yana til qo‘shish</button><input id="cvLanguages" type="hidden" value="O‘zbek tili — Ona tili"></div>
             <label>Sertifikatlar / kurslar<input id="cvCertificates" placeholder="Kurs nomi, sertifikat"></label>
           </div>
           <label class="smart-label">Kasbiy profil / maqsad
