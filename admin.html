@@ -6,8 +6,9 @@
 <meta name="theme-color" content="#07172b">
 <title>IshTop — Admin panel</title>
 <meta name="robots" content="noindex,nofollow">
-<link rel="stylesheet" href="style.css?v=ishtop-mvp-polish-2">
+<link rel="stylesheet" href="style.css?v=ishtop-admin-categories-1">
 <style>
+.admin-page .admin-category-tools{display:flex;flex-direction:column;gap:8px;min-width:0}.admin-page .admin-category-tools>label,.admin-page .admin-source-fixed>span{color:#d9e8fa;font-weight:700}.admin-page .admin-category-create-row{display:flex;gap:8px;align-items:stretch}.admin-page .admin-category-create-row input{flex:1;min-width:0}.admin-page .admin-category-create-row button{white-space:nowrap;min-height:48px;color:#f3f8ff!important;-webkit-text-fill-color:#f3f8ff!important}.admin-page .admin-source-fixed{display:flex;flex-direction:column;justify-content:center;gap:6px;padding:10px 14px;border:1px solid #355678;border-radius:12px;background:#0b1b30}.admin-page .admin-source-fixed strong{color:#8ec5ff;letter-spacing:1.5px}.admin-page .admin-source-fixed small{color:#9cb3ce;line-height:1.4}
 .admin-page{min-height:100vh;background:radial-gradient(ellipse at 10% 0%,#173a63 0,transparent 38%),linear-gradient(145deg,#061326,#0b1e35 58%,#102d4b);color:#edf5ff;padding:28px 0 60px}
 .admin-page-shell{width:min(1440px,calc(100% - 48px));margin:auto}
 .admin-page-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 22px;border:1px solid #345779;background:#0c2139;border-radius:20px;margin-bottom:26px;box-shadow:0 18px 40px #0003}
@@ -73,8 +74,8 @@
 <label>Ish turi<select id="adminType"><option>To‘liq stavka</option><option>Yarim stavka</option><option>Masofaviy</option><option>Shartnoma asosida</option></select></label>
 <label>Oylik<input id="adminSalary" maxlength="80" placeholder="Kelishiladi"></label>
 <label>Kategoriya<select id="adminCategory" required><option value="">Tanlang</option></select></label>
-<label class="admin-url-field">Asl e’lon havolasi<input id="adminUrl" type="url" placeholder="https://..."></label>
-<label>Manba<select id="adminSource"><option value="hh">HeadHunter</option><option value="olx">OLX</option><option value="national">Milliy baza</option><option value="ishkop">Ishkop</option><option value="ishbor">Ishbor</option></select></label>
+<div class="admin-category-tools"><label for="adminCategoryNew">Yangi kategoriya yaratish</label><div class="admin-category-create-row"><input id="adminCategoryNew" maxlength="60" placeholder="Masalan: Dizayn"><button class="auth-btn ghost" id="adminCategoryAddBtn" type="button">＋ Kategoriya qo‘shish</button></div></div>
+<div class="admin-source-fixed"><span>Manba</span><strong>ISHTOP.UZ</strong><small>Barcha yangi e’lonlar faqat IshTop.uz manbasi bilan chiqadi.</small></div>
 <button class="search-submit" type="submit">Vakansiyani saqlash ＋</button>
 </form>
 <div class="admin-list-head"><h3>Qo‘shilgan vakansiyalar</h3><span id="adminJobCount">0 ta</span></div>
@@ -88,6 +89,6 @@ if (sessionStorage.getItem("ishtop_admin_demo_access") !== "1") {
   window.location.replace("index.html?admin=1");
 }
 </script>
-<script src="script.js?v=ishtop-mvp-polish-2" defer></script>
+<script src="script.js?v=ishtop-admin-categories-1" defer></script>
 </body>
 </html>
