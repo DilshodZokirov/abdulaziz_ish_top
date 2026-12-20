@@ -80,6 +80,8 @@ const ADMIN_CATEGORIES_KEY="ishtop_admin_categories_demo_v1";
 function getCustomCategories(){try{return JSON.parse(localStorage.getItem(ADMIN_CATEGORIES_KEY)||"[]").filter(name=>typeof name==="string"&&name.trim())}catch{return []}}
 function getCareerCategories(){const all=[...CAREER_CATEGORIES,...getCustomCategories().map(title=>({title,query:title}))];const seen=new Set();return all.filter(cat=>{const key=normalize(cat.title);if(seen.has(key))return false;seen.add(key);return true;})}
 function renderAdminCategoryOptions(selected=""){const select=$("#adminCategory");if(!select)return;select.innerHTML='<option value="">Tanlang</option>'+getCareerCategories().map(c=>'<option value="'+escapeHTML(c.title)+'">'+escapeHTML(c.title)+'</option>').join("");if(selected)select.value=selected;}
+const ADMIN_REGIONS=["Toshkent shahri","Toshkent viloyati","Andijon","Buxoro","Farg‘ona","Jizzax","Xorazm","Namangan","Navoiy","Qashqadaryo","Samarqand","Sirdaryo","Surxondaryo","Qoraqalpog‘iston Respublikasi","Masofaviy"];
+function renderAdminRegionOptions(selected=""){const select=$("#adminRegion");if(!select)return;select.innerHTML='<option value="">Hududni tanlang</option>'+ADMIN_REGIONS.map(region=>'<option value="'+escapeHTML(region)+'">'+escapeHTML(region)+'</option>').join("");if(selected)select.value=selected;}
 function renderCareerCategories(){
  const grid=$(".career-grid"); if(!grid)return;
  const existing=new Set([...grid.querySelectorAll("[data-query]")].map(el=>normalize(el.dataset.query)));
@@ -108,11 +110,12 @@ function currentJobLanguage(){const el=document.getElementById("languageSelect")
 function jobField(job,key){return job&&job.i18n&&job.i18n[key]?(job.i18n[key][currentJobLanguage()]||job.i18n[key].uz||job[key]||""):(job?.[key]||"");}
 function getAllJobs(){return [...STARTER_JOBS.map(job=>({...job,external:false,demo:false,starter:true})),...getAdminJobs().map(job=>({...job,external:false,demo:false}))];}
 function renderAdminJobs(){const list=$("#adminJobsList");if(!list)return;const jobs=getAdminJobs();$("#adminJobCount").textContent=jobs.length+" ta";list.innerHTML=jobs.length?"":'<p class="smart-note">Hozircha vakansiya yo‘q.</p>';jobs.forEach(job=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(job.title)+'</b><small>'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+' · '+escapeHTML(job.category)+' · '+escapeHTML(job.schedule||"Ish vaqti kelishiladi")+"</small></div><button type=\"button\" class=\"admin-delete\" data-delete-job=\""+escapeHTML(job.id)+"\">O‘chirish</button>";list.appendChild(row);});const apps=$("#adminApplicationsList");if(apps){const all=getApplications();apps.innerHTML=all.length?"":'<p class="smart-note">Hozircha ariza kelib tushmagan.</p>';all.forEach(app=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(app.jobTitle)+'</b><small>'+escapeHTML(app.name)+' · '+escapeHTML(app.phone)+' · '+escapeHTML(app.email||"Email yo‘q")+"</small><small>"+escapeHTML(app.status)+"</small></div>";apps.appendChild(row);});}}
-if(document.body.classList.contains("admin-page")&&$("#adminPanel")){
+if(document.querySelector(".admin-page")&&$("#adminPanel")){
+ renderAdminRegionOptions();
  renderAdminCategoryOptions();
  renderAdminJobs();
 }
-function openAdminPanel(){$("#adminPanel").hidden=false;renderAdminCategoryOptions();renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
+function openAdminPanel(){$("#adminPanel").hidden=false;renderAdminRegionOptions();renderAdminCategoryOptions();renderAdminJobs();$("#adminPanel").scrollIntoView({behavior:"smooth",block:"start"});}
 $("#openAdminPanel")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#footerAdminLink")?.addEventListener("click",e=>{e.preventDefault();openAdminPanel()});
 $("#closeAdminPanel")?.addEventListener("click",()=>$("#adminPanel").hidden=true);
