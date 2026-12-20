@@ -1332,6 +1332,8 @@ byId("notifyBtn").addEventListener("click", () => {
       "Kunduzgi rejim":"Light mode", "Tungi rejim":"Dark mode",
       "Ish qidirish bepul":"Free job search", "Yangi imkoniyatlar sari":"Towards new opportunities",
       "Karyerangiz uchun yangi imkoniyat":"A new opportunity for your career",
+      "Kasb va hududni kiriting. IshTop sizga vakansiya joylashtirilgan":"Enter a job title and region. IshTop shows links to job platforms",
+      "platformalarga to‘g‘ridan-to‘g‘ri havolalarni ko‘rsatadi.":"where vacancies are posted.",
       "Ommabop:":"Popular:", "Dasturchi":"Developer", "Sotuvchi":"Salesperson",
       "Buxgalter":"Accountant", "Operator":"Operator", "Bepul qidiruv":"Free search",
       "Manbaga bevosita o‘tish":"Direct source links", "Hudud bo‘yicha saralash":"Filter by region",
