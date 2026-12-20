@@ -106,7 +106,7 @@ function getAdminJobs(){try{return JSON.parse(localStorage.getItem(ADMIN_JOBS_KE
 function getApplications(){try{return JSON.parse(localStorage.getItem(JOB_APPLICATIONS_KEY)||"[]")}catch{return []}}
 function currentJobLanguage(){const el=document.getElementById("languageSelect");return el&&["uz","ru","en"].includes(el.value)?el.value:"uz";}
 function jobField(job,key){return job&&job.i18n&&job.i18n[key]?(job.i18n[key][currentJobLanguage()]||job.i18n[key].uz||job[key]||""):(job?.[key]||"");}
-function getAllJobs(){return [...STARTER_JOBS.map(job=>({...job,...(job.i18n||{}),external:false,demo:false,starter:true})),...getAdminJobs().map(job=>({...job,external:false,demo:false}))];}
+function getAllJobs(){return [...STARTER_JOBS.map(job=>({...job,external:false,demo:false,starter:true})),...getAdminJobs().map(job=>({...job,external:false,demo:false}))];}
 function renderAdminJobs(){const list=$("#adminJobsList");if(!list)return;const jobs=getAdminJobs();$("#adminJobCount").textContent=jobs.length+" ta";list.innerHTML=jobs.length?"":'<p class="smart-note">Hozircha vakansiya yo‘q.</p>';jobs.forEach(job=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(job.title)+'</b><small>'+escapeHTML(job.company)+' · '+escapeHTML(job.region)+' · '+escapeHTML(job.category)+' · '+escapeHTML(job.schedule||"Ish vaqti kelishiladi")+"</small></div><button type=\"button\" class=\"admin-delete\" data-delete-job=\""+escapeHTML(job.id)+"\">O‘chirish</button>";list.appendChild(row);});const apps=$("#adminApplicationsList");if(apps){const all=getApplications();apps.innerHTML=all.length?"":'<p class="smart-note">Hozircha ariza kelib tushmagan.</p>';all.forEach(app=>{const row=document.createElement("div");row.className="admin-job-row";row.innerHTML='<div><b>'+escapeHTML(app.jobTitle)+'</b><small>'+escapeHTML(app.name)+' · '+escapeHTML(app.phone)+' · '+escapeHTML(app.email||"Email yo‘q")+"</small><small>"+escapeHTML(app.status)+"</small></div>";apps.appendChild(row);});}}
 if(document.body.classList.contains("admin-page")&&$("#adminPanel")){
  renderAdminCategoryOptions();
@@ -249,7 +249,7 @@ function searchJobs(query, region, page=1, scroll=true) {
   activeJobSearch={query:String(query||""),region:String(region||""),page:Math.max(1,Number(page)||1)};
   const q=normalize(query), r=normalize(region), terms=jobSearchTerms(query);
   const internal=getAllJobs().filter(job=>!job.external).filter(job=>{
-    const text=normalize([job.title,job.company,job.region,job.category,job.description,job.requirements].join(" "));
+    const text=normalize([job.title,job.company,job.region,job.category,job.description,job.requirements,...Object.values(job.i18n||{}).flatMap(field=>Object.values(field||{}))].join(" "));
     const queryMatch=!q||terms.some(term=>text.includes(term)||term.split(" ").some(word=>word.length>2&&text.includes(word)));
     return queryMatch&&(!r||normalize(job.region).includes(r));
   });
