@@ -226,89 +226,128 @@ $("#saveSiteAbout")?.addEventListener("click",()=>{try{localStorage.setItem(SITE
 function renderSiteAbout(){const el=$("#siteAboutContent");if(!el)return;try{const value=localStorage.getItem(SITE_ABOUT_KEY);if(value)el.textContent=value;}catch{}}
 renderSiteAbout();if($("#adminSiteAbout")){try{$("#adminSiteAbout").value=localStorage.getItem(SITE_ABOUT_KEY)||"";}catch{}}
 
-function searchJobs(query, region) {
-  const grid = $("#resultsGrid");
-  const intro = $("#resultsIntro");
-
-  if (!grid || !intro) return;
-
-  const q = normalize(query);
-  const r = normalize(region);
-
-  const filtered = getAllJobs().filter(job => !job.external).filter(job => {
-    const jobText = normalize(
-      job.title + " " + job.company + " " + job.region + " " + (job.category||"") + " " + (job.description||"")
-    );
-
-    const queryWords = q.split(" ").filter(Boolean);
-    const matchesQuery = !q || queryWords.some(word => jobText.includes(word));
-    const matchesRegion = !r || normalize(job.region).includes(r);
-
-    return matchesQuery && matchesRegion;
-  });
-
-  intro.innerHTML = `
-    <span class="results-symbol">✓</span>
-    <div>
-      <b>“${escapeHTML(query || "Barcha ishlar")}” bo‘yicha qidiruv</b>
-      <small>
-        ${escapeHTML(region || "Barcha hududlar")} ·
-        ${filtered.length} ta namunaviy natija
-      </small>
-    </div>
-  `;
-
-  grid.innerHTML = "";
-
-  // Namunaviy vakansiyalar
-  filtered.forEach(job => {
-    const source = SOURCES[job.source] || SOURCES.hh;
-
-    const card = document.createElement("article");
-    card.className = "job-card";
-
-    card.innerHTML = `
-      <div class="job-top">
-        <div class="job-source">
-          <span class="source-logo ishtop">
-            ${source.logo}
-          </span>
-          <span>IshTop.uz</span>
-        </div>
-
-        <span class="job-badge">${job.demo ? "NAMUNAVIY E’LON" : "ISHTOP E’LONI"}</span>
-      </div>
-
-      <h3>${escapeHTML(job.title)}</h3>
-
-      <div class="job-company">
-        ${escapeHTML(job.company)}
-      </div>
-
-      <div class="job-details">
-        <span>⌖ ${escapeHTML(job.region)}</span>
-        <span>◷ ${escapeHTML(job.type)}</span>
-      </div>
-
-      <div class="job-salary">
-        ${escapeHTML(job.salary)}
-        <small>${job.custom ? "/ oy (admin kiritgan)" : "/ oy (namunaviy)"}</small>
-      </div>
-
-      <div class="job-actions"><small>${escapeHTML(job.category || "Umumiy")}</small><button class="job-detail-btn" type="button" data-job-details="${escapeHTML(job.id||job.title)}">Ish haqida batafsil ↗</button></div>
-    `;
-
-    grid.appendChild(card);
-  });
-
-  SAMPLE_JOBS.forEach((job,index)=>{const ext={...job,id:"external-"+job.source+"-"+index,external:true,demo:true,url:SOURCES[job.source]?.search(job.title)||"#"};const text=normalize(ext.title+" "+ext.company+" "+ext.region);const words=q.split(" ").filter(Boolean);if((!q||words.some(word=>text.includes(word)))&&(!r||normalize(ext.region).includes(r))){const source=SOURCES[ext.source]||SOURCES.hh;const card=document.createElement("article");card.className="job-card external-job-card";card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>'+escapeHTML(source.name)+'</span></div><span class="job-badge external-badge">TASHQI SAYT</span></div><h3>'+escapeHTML(ext.title)+'</h3><div class="job-company">'+escapeHTML(ext.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(ext.region)+'</span><span>◷ '+escapeHTML(ext.type)+'</span></div><div class="job-salary">'+escapeHTML(ext.salary)+' <small>/ oy (namunaviy)</small></div><div class="job-actions"><small>Bu aniq e’lon emas — manbada shu lavozimni qidiring.</small><a class="job-detail-btn external-job-link" href="'+escapeHTML(ext.url)+'" target="_blank" rel="noopener noreferrer">Manbada qidirish ↗</a></div>';grid.appendChild(card);}});
-  const total=filtered.length+grid.querySelectorAll(".external-job-card").length;intro.querySelector("small").textContent=(region||"Barcha hududlar")+" · "+total+" ta natija (IshTop va tashqi qidiruvlar)";
-
-  $("#jobs").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+const JOBS_PER_PAGE = 6;
+let activeJobSearch = { query: "", region: "", page: 1 };
+const SEARCH_ALIASES = {
+  "developer": ["dasturchi", "frontend", "backend"],
+  "programmer": ["dasturchi", "dasturlash"],
+  "frontend": ["frontend dasturchi", "dasturchi"],
+  "backend": ["backend dasturchi", "dasturchi"],
+  "accountant": ["buxgalter", "hisobchi"],
+  "designer": ["dizayner", "grafik dizayner"],
+  "teacher": ["o'qituvchi", "ustoz"],
+  "sales": ["savdo", "sotuvchi"],
+  "operator": ["operator", "call center"],
+  "driver": ["haydovchi"],
+  "manager": ["menejer", "boshqaruv"],
+  "marketing": ["marketing", "smm"],
+  "nurse": ["hamshira", "tibbiyot"],
+  "cook": ["oshpaz"],
+  "cashier": ["kassir", "sotuvchi-kassir"]
+};
+function jobSearchTerms(query) {
+  const normalized = normalize(query);
+  const aliases = SEARCH_ALIASES[normalized] || [];
+  return [normalized, ...aliases.map(normalize)].filter(Boolean);
+}
+function getExternalSearchCards(query) {
+  const roles = [
+    ["Frontend dasturchi","IT va dasturlash","8–15 mln so‘m","Toshkent shahri","hh"],
+    ["Backend dasturchi","IT va dasturlash","10–18 mln so‘m","Toshkent shahri","hh"],
+    ["QA tester","IT va dasturlash","6–12 mln so‘m","Masofaviy","hh"],
+    ["Grafik dizayner","Dizayn va kreativ","5–10 mln so‘m","Samarqand","olx"],
+    ["SMM mutaxassisi","Marketing va SMM","4–9 mln so‘m","Toshkent shahri","olx"],
+    ["Marketing menejeri","Marketing va SMM","7–14 mln so‘m","Toshkent shahri","hh"],
+    ["Buxgalter","Moliya va buxgalteriya","5–10 mln so‘m","Buxoro","hh"],
+    ["Savdo menejeri","Savdo va chakana savdo","5–12 mln so‘m","Andijon","olx"],
+    ["Sotuvchi-kassir","Savdo va chakana savdo","3–6 mln so‘m","Farg‘ona","olx"],
+    ["Call-markaz operatori","Mijozlar bilan ishlash","3–7 mln so‘m","Toshkent shahri","ishkop"],
+    ["Ingliz tili o‘qituvchisi","Ta’lim va repetitorlik","5–12 mln so‘m","Samarqand","hh"],
+    ["Boshlang‘ich sinf o‘qituvchisi","Ta’lim va repetitorlik","4–8 mln so‘m","Namangan","ishbor"],
+    ["Hamshira","Tibbiyot va farmatsiya","3–7 mln so‘m","Toshkent shahri","hh"],
+    ["Farmatsevt","Tibbiyot va farmatsiya","4–9 mln so‘m","Buxoro","olx"],
+    ["Oshpaz","Restoran va mehmonxona","4–10 mln so‘m","Toshkent shahri","olx"],
+    ["Ofitsiant","Restoran va mehmonxona","3–7 mln so‘m","Samarqand","ishkop"],
+    ["Haydovchi","Transport va logistika","5–12 mln so‘m","Toshkent viloyati","olx"],
+    ["Ombor mudiri","Transport va logistika","5–9 mln so‘m","Toshkent viloyati","hh"],
+    ["HR mutaxassisi","Kadrlar va HR","6–12 mln so‘m","Toshkent shahri","hh"],
+    ["Ofis menejeri","Ma’muriy ishlar","4–8 mln so‘m","Toshkent shahri","ishbor"],
+    ["Qurilish ustasi","Qurilish va muhandislik","6–15 mln so‘m","Toshkent shahri","olx"],
+    ["Elektrik","Qurilish va muhandislik","5–11 mln so‘m","Qarshi","olx"],
+    ["Tikuvchi","Ishlab chiqarish","3–7 mln so‘m","Namangan","ishkop"],
+    ["Kontent-menejer","Media va kontent","4–9 mln so‘m","Masofaviy","hh"],
+    ["Kuryer","Yetkazib berish","3–8 mln so‘m","Toshkent shahri","olx"],
+    ["Laborant","Tibbiyot va farmatsiya","4–8 mln so‘m","Nukus","ishbor"],
+    ["Yurist yordamchisi","Huquq va yuridik xizmatlar","5–10 mln so‘m","Toshkent shahri","hh"],
+    ["Data analyst","IT va dasturlash","8–16 mln so‘m","Masofaviy","hh"],
+    ["Mobil ilova dasturchisi","IT va dasturlash","10–20 mln so‘m","Masofaviy","hh"],
+    ["Mehmonxona administratori","Restoran va mehmonxona","4–9 mln so‘m","Samarqand","ishbor"]
+  ];
+  const terms = jobSearchTerms(query);
+  return roles.map((item,index)=>({
+    id: "external-search-"+index, title:item[0], category:item[1], salary:item[2],
+    region:item[3], source:item[4], type:(index%4===0?"Masofaviy":index%3===0?"Yarim stavka":"To‘liq stavka"),
+    company:"Tashqi platformadagi vakansiyalar", demo:true, external:true,
+    description:"Bu karta "+(SOURCES[item[4]]?.name||"tashqi platforma")+" saytida ushbu kasb bo‘yicha qidiruvni ochadi. Bu sayt ichida tasdiqlangan alohida ish e’loni emas.",
+    url:SOURCES[item[4]]?.search(item[0])||"#"
+  })).filter(job=>{
+    const full=normalize([job.title,job.category,job.region,job.type].join(" "));
+    const match=!terms.length||terms.some(term=>!term||full.includes(term)||term.split(" ").some(w=>w.length>2&&full.includes(w)));
+    const region=normalize(activeJobSearch.region);
+    return match&&(!region||normalize(job.region).includes(region));
   });
 }
+function ensurePaginationElement() {
+  let el=$("#resultsPagination");
+  const grid=$("#resultsGrid");
+  if(!el&&grid){el=document.createElement("nav");el.id="resultsPagination";el.className="results-pagination";el.setAttribute("aria-label","Vakansiyalar sahifalari");grid.insertAdjacentElement("afterend",el);}
+  return el;
+}
+function renderPagination(total,page,totalPages) {
+  const el=ensurePaginationElement();if(!el)return;
+  if(totalPages<=1){el.innerHTML="";el.hidden=true;return;}
+  el.hidden=false;
+  const start=Math.max(1,Math.min(page-2,totalPages-4));
+  const end=Math.min(totalPages,start+4);
+  let pages="";
+  for(let n=start;n<=end;n++)pages+='<button type="button" class="pagination-page '+(n===page?'active':'')+'" data-page="'+n+'" aria-current="'+(n===page?'page':'false')+'">'+n+'</button>';
+  el.innerHTML='<button type="button" class="pagination-nav" data-page="'+(page-1)+'" '+(page===1?'disabled':'')+'>← Oldingi</button><span class="pagination-pages">'+pages+'</span><button type="button" class="pagination-nav" data-page="'+(page+1)+'" '+(page===totalPages?'disabled':'')+'>Keyingi →</button><small>'+total+' ta natija · '+page+'/'+totalPages+'-sahifa</small>';
+  el.querySelectorAll("[data-page]").forEach(btn=>btn.addEventListener("click",()=>{const next=Number(btn.dataset.page);if(next>=1&&next<=totalPages){activeJobSearch.page=next;searchJobs(activeJobSearch.query,activeJobSearch.region,next,false);}}));
+}
+function searchJobs(query, region, page=1, scroll=true) {
+  const grid=$("#resultsGrid"), intro=$("#resultsIntro");
+  if(!grid||!intro)return;
+  activeJobSearch={query:String(query||""),region:String(region||""),page:Math.max(1,Number(page)||1)};
+  const q=normalize(query), r=normalize(region), terms=jobSearchTerms(query);
+  const internal=getAllJobs().filter(job=>!job.external).filter(job=>{
+    const text=normalize([job.title,job.company,job.region,job.category,job.description,job.requirements].join(" "));
+    const queryMatch=!q||terms.some(term=>text.includes(term)||term.split(" ").some(word=>word.length>2&&text.includes(word)));
+    return queryMatch&&(!r||normalize(job.region).includes(r));
+  });
+  const external=getExternalSearchCards(query).filter(job=>!r||normalize(job.region).includes(r));
+  const combined=[...internal.map(job=>({...job,external:false})),...external];
+  const totalPages=Math.max(1,Math.ceil(combined.length/JOBS_PER_PAGE));
+  const current=Math.min(activeJobSearch.page,totalPages);activeJobSearch.page=current;
+  const pageItems=combined.slice((current-1)*JOBS_PER_PAGE,current*JOBS_PER_PAGE);
+  intro.innerHTML='<span class="results-symbol">✓</span><div><b>“'+escapeHTML(query||"Barcha ishlar")+'” bo‘yicha qidiruv</b><small>'+escapeHTML(region||"Barcha hududlar")+' · '+internal.length+' ta IshTop e’loni · '+external.length+' ta tashqi qidiruv havolasi</small></div>';
+  grid.innerHTML="";
+  if(!pageItems.length){grid.innerHTML='<div class="no-jobs-result"><h3>Hozircha mos vakansiya topilmadi</h3><p>Boshqa kasb yoki hudud bilan qidirib ko‘ring.</p></div>';}
+  pageItems.forEach(job=>{
+    const card=document.createElement("article");
+    card.className="job-card "+(job.external?"external-job-card":"internal-job-card");
+    if(job.external){
+      const source=SOURCES[job.source]||SOURCES.hh;
+      card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo '+escapeHTML(source.cls)+'">'+escapeHTML(source.logo)+'</span><span>'+escapeHTML(source.name)+'</span></div><span class="job-badge external-badge">TASHQI SAYT</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.category)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span></div><div class="job-salary">'+escapeHTML(job.salary)+' <small>/ oy · namunaviy diapazon</small></div><p class="external-job-description">'+escapeHTML(job.description)+'</p><div class="job-actions"><small>Haqiqiy e’lon va shartlarni tashqi saytda tekshiring.</small><a class="job-detail-btn external-job-link" href="'+escapeHTML(job.url)+'" target="_blank" rel="noopener noreferrer">Vakansiyalarni ko‘rish ↗</a></div>';
+    } else {
+      const source=SOURCES.ishtop;
+      card.innerHTML='<div class="job-top"><div class="job-source"><span class="source-logo ishtop">IT</span><span>IshTop.uz</span></div><span class="job-badge">'+(job.demo?"NAMUNAVIY E’LON":"ISHTOP E’LONI")+'</span></div><h3>'+escapeHTML(job.title)+'</h3><div class="job-company">'+escapeHTML(job.company)+'</div><div class="job-details"><span>⌖ '+escapeHTML(job.region)+'</span><span>◷ '+escapeHTML(job.type)+'</span><span>▦ '+escapeHTML(job.category||"Umumiy")+'</span></div><div class="job-salary">'+escapeHTML(job.salary||"Kelishiladi")+' <small>/ oy</small></div><p class="internal-job-description">'+escapeHTML(job.description||"Vakansiya tafsilotlari ish beruvchi tomonidan kiritiladi.")+'</p><div class="job-actions"><small>'+(job.demo?"Namunaviy e’lon — shartlari tasdiqlanmagan":"IshTop.uz ichidagi e’lon")+'</small><button class="job-detail-btn" type="button" data-job-details="'+escapeHTML(job.id||job.title)+'">Ish haqida batafsil ↗</button></div>';
+    }
+    grid.appendChild(card);
+  });
+  renderPagination(combined.length,current,totalPages);
+  if(scroll)$("#jobs")?.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
 
 // Qidiruv formasi
 $("#searchForm")?.addEventListener("submit", event => {
